@@ -282,7 +282,8 @@
         .col-receive-pay-cell { position: relative; }
         .col-receive-pay-edit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; padding: 2px; border: 1px solid #3498db; border-radius: 3px; background: #fff; text-align: center; }
         .payment-table1 .col-seq { text-align: center; color: #2c3e50; font-weight: 600; }
-        .payment-table1 .col-nick { display: inline-block; font-weight: 600; border: none; background: transparent; text-align: center; width: 100%; }
+        .payment-table1 .col-nick { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; font-weight: 600; border: none; background: transparent; text-align: center; }
+        .payment-table1 td:nth-child(2) { white-space: nowrap; }
     </style>
 </head>
 <body>
@@ -1272,7 +1273,7 @@ function initPaymentTables() {
         seq++;
         html += `<tr>
             <td class="col-seq">${seq}</td>
-            <td><span class="col-nick" data-category="${escapeHtml(item.category)}" style="color:${color};">${escapeHtml(item.nick)}</span></td>
+            <td><span class="col-nick" data-category="${escapeHtml(item.category)}" title="${escapeHtml(item.nick)}" style="color:${color};">${escapeHtml(item.nick)}</span></td>
             <td><input type="text" class="col-profit ${profitCls}" value="${item.profit}" readonly></td>
             <td><input type="text" class="col-accumulate" value="${escapeHtml(accValue)}" ${ro}></td>
             <td class="col-receive-pay-cell">
