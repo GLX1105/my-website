@@ -15,7 +15,7 @@
         .login-box h2 { color: #2c3e50; margin-bottom: 20px; font-size: 1.5rem; }
         .login-input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
         .login-btn { background: linear-gradient(to right, #3498db, #2980b9); color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; margin-top: 15px; transition: all 0.3s; }
-        .login-btn:hover { background: linear-gradient(to right, #2980b9, #2573a7); transform: translateY(-2px); }
+        .login-btn:hover { background: linear-gradient(to right, #2980b9, #2573a7); }
         .login-error { color: #e74c3c; margin-top: 10px; display: none; }
         .main-content { flex: 7; min-width: 0; padding-left: 0; }
         .user-sidebar { flex: 3; background: rgba(255,255,255,0.6); border-radius: 10px; padding: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; margin-right: 0; min-width: 0; }
@@ -51,10 +51,8 @@
         .navbar-brand i { font-size: 1.3rem; color: #3498db; }
         .nav-buttons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .nav-btn { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.2); padding: 7px 14px; font-size: 0.8rem; font-weight: 500; border-radius: 20px; cursor: pointer; transition: all 0.25s ease; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-        .nav-btn i { font-size: 0.85rem; transition: transform 0.25s ease; }
-        .nav-btn:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.4); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-        .nav-btn:hover i { transform: scale(1.15); }
-        .nav-btn:active { transform: translateY(0); }
+        .nav-btn i { font-size: 0.85rem; }
+        .nav-btn:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.4); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
         .recycle-bin-btn { position: relative; }
         .recycle-badge { position: absolute; top: -6px; right: -6px; background: #e74c3c; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 2px solid #2c3e50; box-shadow: 0 2px 6px rgba(231,76,60,0.4); }
         .input-section { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 20px; margin-top: 10px; margin-bottom: 15px; }
@@ -66,31 +64,31 @@
         #orderData:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 2px rgba(52,152,219,0.2); }
         .category-button-group { display: flex; flex-direction: column; gap: 8px; width: 35%; min-width: 180px; }
         .category-btn { padding: 8px 12px; border: 2px solid #ddd; border-radius: 6px; background: white; color: #555; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 4px; justify-content: center; }
-        .category-btn:hover { border-color: #3498db; color: #3498db; transform: translateY(-1px); }
+        .category-btn:hover { border-color: #3498db; color: #3498db; }
         .category-btn.active { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-color: #667eea; box-shadow: 0 2px 6px rgba(102,126,234,0.3); }
         .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
         .btn { padding: 10px 16px; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px; }
         .btn-primary { background: linear-gradient(to right, #3498db, #2980b9); color: white; box-shadow: 0 2px 6px rgba(52,152,219,0.3); }
-        .btn-primary:hover { background: linear-gradient(to right, #2980b9, #2573a7); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(52,152,219,0.4); }
+        .btn-primary:hover { background: linear-gradient(to right, #2980b9, #2573a7); box-shadow: 0 4px 8px rgba(52,152,219,0.4); }
         .btn-primary.loading { position: relative; pointer-events: none; opacity: 0.7; }
         .btn-primary.loading::after { content: ""; position: absolute; right: 10px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         .btn-secondary { background: linear-gradient(to right, #2ecc71, #27ae60); color: white; box-shadow: 0 2px 6px rgba(46,204,113,0.3); }
-        .btn-secondary:hover { background: linear-gradient(to right, #27ae60, #219653); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(46,204,113,0.4); }
+        .btn-secondary:hover { background: linear-gradient(to right, #27ae60, #219653); box-shadow: 0 4px 8px rgba(46,204,113,0.4); }
         .btn-warning { background: linear-gradient(to right, #e74c3c, #c0392b); color: white; box-shadow: 0 2px 6px rgba(231,76,60,0.3); }
-        .btn-warning:hover { background: linear-gradient(to right, #c0392b, #a93226); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(231,76,60,0.4); }
+        .btn-warning:hover { background: linear-gradient(to right, #c0392b, #a93226); box-shadow: 0 4px 8px rgba(231,76,60,0.4); }
         .message { padding: 10px; border-radius: 6px; margin: 12px 0; text-align: center; font-weight: 500; display: none; font-size: 0.9rem; }
         .success { background: rgba(46,204,113,0.15); color: #27ae60; border: 1px solid #2ecc71; }
         .error { background: rgba(231,76,60,0.15); color: #c0392b; border: 1px solid #e74c3c; }
         .history-section { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 18px; margin-top: 15px; }
         .history-controls { display: flex; justify-content: space-between; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; align-items: center; }
         .history-container { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
-        .history-card { background: #f8f9fa; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); overflow: hidden; transition: transform 0.2s ease; width: 100%; position: relative; }
-        .history-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.08); }
+        .history-card { background: #f8f9fa; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); overflow: hidden; width: 100%; position: relative; }
+
         .history-header { background: #2c3e50; color: white; padding: 10px 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
         .history-time { font-size: 0.75rem; opacity: 0.85; }
         .delete-btn { background: rgba(231,76,60,0.3); color: white; border: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; }
-        .delete-btn:hover { background: rgba(231,76,60,0.8); transform: scale(1.1); }
+        .delete-btn:hover { background: rgba(231,76,60,0.8); }
         .screenshot-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 0.8rem; }
         .screenshot-btn:hover { background: rgba(255,255,255,0.4); }
         .history-body { padding: 12px; }
@@ -104,9 +102,9 @@
         .profit-tag { font-weight: bold; margin-left: 15px; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
         .pay-me { background-color: rgba(46,204,113,0.2); color: #27ae60; }
         .pay-you { background-color: rgba(231,76,60,0.2); color: #c0392b; }
-        .user-card { background: white; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); padding: 12px; margin-bottom: 12px; border: 1px solid #eef0f2; transition: all 0.3s ease; width: calc(33.333% - 10px); min-width: 0; display: flex; flex-direction: column; }
+        .user-card { background: white; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); padding: 12px; margin-bottom: 12px; border: 1px solid #eef0f2; width: calc(33.333% - 10px); min-width: 0; display: flex; flex-direction: column; }
         .user-card:last-child { margin-bottom: 0; }
-        .user-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.08); }
+
         .user-card-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 0.85rem; }
         .user-card-name { font-weight: 600; color: #2c3e50; font-size: 0.95rem; }
         .user-card-period { font-weight: 600; color: #2980b9; font-size: 0.85rem; }
@@ -218,7 +216,7 @@
         .password-content h3 { color: #2c3e50; margin-bottom: 20px; }
         .password-input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
         .password-btn { background: linear-gradient(to right, #3498db, #2980b9); color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; margin-top: 10px; transition: all 0.3s; }
-        .password-btn:hover { background: linear-gradient(to right, #2980b9, #2573a7); transform: translateY(-2px); }
+        .password-btn:hover { background: linear-gradient(to right, #2980b9, #2573a7); }
         .password-cancel { background: #95a5a6; }
         .password-cancel:hover { background: #7f8c8d; }
         .password-error { color: #e74c3c; margin-top: 10px; display: none; }
@@ -249,7 +247,7 @@
         .format-content h3 { color: #2c3e50; margin-bottom: 20px; }
         .format-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
         .format-option { padding: 12px; border: 2px solid #ddd; border-radius: 6px; background: white; font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .format-option:hover { border-color: #3498db; color: #3498db; transform: translateY(-1px); }
+        .format-option:hover { border-color: #3498db; color: #3498db; }
         .format-option.selected { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-color: #667eea; box-shadow: 0 2px 6px rgba(102,126,234,0.3); }
         .format-buttons { display: flex; gap: 10px; justify-content: center; }
         .format-btn { padding: 10px 20px; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
@@ -272,7 +270,6 @@
         .payment-table .col-receive-pay-display { cursor: pointer; min-height: 20px; white-space: normal; word-break: break-all; overflow-wrap: break-word; width: 100%; }
         .payment-table1 .col-receive-pay { min-width: 250px; color: #3498db; font-weight: normal; }
         .payment-table1 .col-profit, .payment-table1 .col-total, .payment-table1 .col-balance, .payment-table1 .col-accumulate { font-weight: bold; }
-        .payment-table2 .col-profit-auto { font-weight: bold; }
         .payment-table1 th.col-receive-pay { color: #000; font-weight: bold; }
         .section-title-row th { background: #e8f0fe; font-weight: 700; text-align: left; padding: 6px 8px; }
         .resize-handle { position: absolute; bottom: 0; right: 0; width: 20px; height: 20px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, #ccc 50%); }
@@ -281,11 +278,11 @@
         .profit-color-negative { color: #e74c3c; }
         .btn-small { padding: 3px 8px; font-size: 0.75rem; border-radius: 4px; border: 1px solid #ccc; background: white; cursor: pointer; }
         .btn-small:hover { background: #f0f0f0; }
-        .payment-table2 .col-no { width: 60px; }
-        .payment-table2 .col-remark { width: 70px; }
-        .payment-table2 .col-user { width: 80px; white-space: nowrap; }
-        .payment-table2 .col-profit-auto { width: 70px; white-space: nowrap; }
-        .payment-table2 td.col-user, .payment-table2 td.col-profit-auto { white-space: nowrap; }
+        .payment-blank-row td { height: 10px; padding: 0; border-left: none; border-right: none; background: transparent; }
+        .col-receive-pay-cell { position: relative; }
+        .col-receive-pay-edit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; padding: 2px; border: 1px solid #3498db; border-radius: 3px; background: #fff; text-align: center; }
+        .payment-table1 .col-seq { text-align: center; color: #2c3e50; font-weight: 600; }
+        .payment-table1 .col-nick { display: inline-block; font-weight: 600; border: none; background: transparent; text-align: center; width: 100%; }
     </style>
 </head>
 <body>
@@ -358,11 +355,6 @@
                 <thead id="table1Head"></thead>
                 <tbody id="table1Body"></tbody>
             </table>
-            <div style="width: 20px; flex-shrink: 0;"></div>
-            <table class="payment-table payment-table2" id="paymentTable2">
-                <thead id="table2Head"></thead>
-                <tbody id="table2Body"></tbody>
-            </table>
         </div>
     </div>
     <div class="resize-handle" id="resizeHandle"></div>
@@ -376,6 +368,8 @@
         <button class="nav-btn" onclick="showFormatSelector()"><i class="fas fa-file-export"></i> 导出订单</button>
         <button class="nav-btn" onclick="importAllData()"><i class="fas fa-database"></i> 导入数据</button>
         <button class="nav-btn" onclick="exportAllData()"><i class="fas fa-download"></i> 导出数据</button>
+        <button class="nav-btn" onclick="DataFile.connect()"><i class="fas fa-folder-open"></i> 数据文件<span id="dataFileState" style="margin-left:4px;font-size:0.72rem;opacity:0.85;">未连接</span></button>
+        <button class="nav-btn" onclick="DataFile.saveAs()"><i class="fas fa-hdd"></i> 存为文件</button>
         <button class="nav-btn recycle-bin-btn" onclick="toggleRecyclePanel()"><i class="fas fa-trash-restore"></i> 回收站<span class="recycle-badge" id="recycleBadge">0</span></button>
         <button class="nav-btn" onclick="requestClearPassword()"><i class="fas fa-trash-alt"></i> 清空</button>
     </div>
@@ -521,6 +515,159 @@ async function getAllFromDatabase(storeName) { if (!db) await openDatabase(); re
 async function deleteFromDatabase(storeName, id) { if (!db) await openDatabase(); return new Promise((resolve, reject) => { const tx = db.transaction(storeName, 'readwrite'); tx.objectStore(storeName).delete(id).onsuccess = () => resolve(); tx.onerror = () => reject(tx.error); }); }
 async function clearDatabase(storeName) { if (!db) await openDatabase(); return new Promise((resolve, reject) => { const tx = db.transaction(storeName, 'readwrite'); tx.objectStore(storeName).clear().onsuccess = () => resolve(); tx.onerror = () => reject(tx.error); }); }
 async function getDatabaseSize() { if (!db) await openDatabase(); return new Promise((resolve, reject) => { const tx = db.transaction([STORE_NAME, RECYCLE_STORE_NAME], 'readonly'); let totalSize = 0, recordCount = 0; tx.objectStore(STORE_NAME).getAll().onsuccess = (e) => { const records = e.target.result || []; recordCount += records.length; records.forEach(r => totalSize += JSON.stringify(r).length); tx.objectStore(RECYCLE_STORE_NAME).getAll().onsuccess = (e) => { const recycles = e.target.result || []; recordCount += recycles.length; recycles.forEach(r => totalSize += JSON.stringify(r).length); resolve({ size: totalSize, count: recordCount }); }; }; }); }
+/* ===== 数据文件：数据存到本地文件，不再绑定打开它的站点 ===== */
+const DataFile = (function () {
+    const META_DB = 'OrderReportMetaDB', META_STORE = 'meta', HANDLE_KEY = 'dataFileHandle';
+    let handle = null, recordsLoaded = false, lastText = '', busy = false, timer = null;
+
+    function supported() { return typeof window.showOpenFilePicker === 'function' && typeof window.showSaveFilePicker === 'function'; }
+    function dlgTypes() { return [{ description: '订单报表数据文件', accept: { 'application/json': ['.json'] } }]; }
+
+    function openMeta() {
+        return new Promise((res, rej) => {
+            const r = indexedDB.open(META_DB, 1);
+            r.onupgradeneeded = e => { const d = e.target.result; if (!d.objectStoreNames.contains(META_STORE)) d.createObjectStore(META_STORE); };
+            r.onsuccess = () => res(r.result);
+            r.onerror = () => rej(r.error);
+        });
+    }
+    async function metaGet(key) {
+        try {
+            const db = await openMeta();
+            return await new Promise((res, rej) => { const rq = db.transaction(META_STORE, 'readonly').objectStore(META_STORE).get(key); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => rej(rq.error); });
+        } catch (e) { return null; }
+    }
+    async function metaPut(key, val) {
+        try {
+            const db = await openMeta();
+            await new Promise((res, rej) => { const tx = db.transaction(META_STORE, 'readwrite'); tx.objectStore(META_STORE).put(val, key); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+        } catch (e) {}
+    }
+
+    function setState(text, ok) {
+        const el = document.getElementById('dataFileState');
+        if (el) { el.textContent = text; el.style.color = ok === true ? '#7bed9f' : (ok === false ? '#ff7675' : ''); }
+    }
+    function collectLocalStorage() {
+        const out = {};
+        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); out[k] = localStorage.getItem(k); }
+        return out;
+    }
+    function buildSnapshot() {
+        return { app: 'OrderReportSystem', version: 1, savedAt: new Date().toISOString(), historyRecords: historyRecords, recycleBin: recycleBin, localStorage: collectLocalStorage() };
+    }
+    async function readHandle(fh) { const file = await fh.getFile(); const text = await file.text(); return text.trim() ? JSON.parse(text) : null; }
+
+    async function refreshUI() {
+        try { await loadFromDatabase(); } catch (e) {}
+        try { updateHistoryDisplay(); } catch (e) {}
+        try { updateUserCardsDisplay(); } catch (e) {}
+        try { updateSummaryDisplay(); } catch (e) {}
+        try { updateMyAccountCards(); } catch (e) {}
+        try { updateRecycleBadge(); } catch (e) {}
+        try { populateFilterOptions(); } catch (e) {}
+        try { updateStorageIndicator(); } catch (e) {}
+        try { initPaymentTables(); } catch (e) {}
+    }
+
+    async function applySnapshot(snap) {
+        if (!snap) return 0;
+        if (snap.localStorage && typeof snap.localStorage === 'object') {
+            for (const k in snap.localStorage) { try { localStorage.setItem(k, snap.localStorage[k]); } catch (e) {} }
+        }
+        if (snap.localStorage && snap.localStorage.paymentTable2Data) { try { localStorage.removeItem('paymentTable2Data'); } catch (e) {} }
+        try { globalAccumulate = JSON.parse(localStorage.getItem('paymentTable1AccumulateGlobal') || '[]'); } catch (e) { globalAccumulate = []; }
+        const recs = Array.isArray(snap.historyRecords) ? snap.historyRecords : [];
+        const bins = Array.isArray(snap.recycleBin) ? snap.recycleBin : [];
+        await clearDatabase(STORE_NAME);
+        await clearDatabase(RECYCLE_STORE_NAME);
+        for (const r of recs) { try { await saveToDatabase(STORE_NAME, r); } catch (e) {} }
+        for (const r of bins) { try { await saveToDatabase(RECYCLE_STORE_NAME, r); } catch (e) {} }
+        if (recordsLoaded) { await refreshUI(); lastText = JSON.stringify(buildSnapshot()); }
+        return recs.length;
+    }
+
+    async function writeNow(force) {
+        if (!handle || busy || !recordsLoaded) return;
+        busy = true;
+        try {
+            const text = JSON.stringify(buildSnapshot());
+            if (!force && text === lastText) return;
+            const w = await handle.createWritable();
+            await w.write(text);
+            await w.close();
+            lastText = text;
+            setState('已同步 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false }), true);
+        } catch (e) {
+            setState('写入失败', false);
+            if (force) showToast('写入数据文件失败：' + (e && e.message ? e.message : e), 'error');
+        } finally { busy = false; }
+    }
+
+    async function connect() {
+        if (!supported()) { showToast('当前浏览器不支持数据文件（请用 Chrome/Edge，并通过 https 或 localhost 打开）', 'error'); return; }
+        try {
+            const picked = await window.showOpenFilePicker({ multiple: false, types: dlgTypes() });
+            const fh = picked && picked[0];
+            if (!fh) return;
+            const snap = await readHandle(fh);
+            if (snap && recordsLoaded && historyRecords.length > 0) {
+                const fileCount = Array.isArray(snap.historyRecords) ? snap.historyRecords.length : 0;
+                if (!window.confirm('数据文件里有 ' + fileCount + ' 条记录，当前站点有 ' + historyRecords.length + ' 条记录。\n\n确定用数据文件覆盖当前站点吗？')) return;
+            }
+            handle = fh;
+            await metaPut(HANDLE_KEY, fh);
+            const count = snap ? await applySnapshot(snap) : 0;
+            setState('已连接 ' + fh.name, true);
+            if (snap) showToast('已连接数据文件，载入 ' + count + ' 条记录', 'success');
+            else { await writeNow(true); showToast('已连接空数据文件，当前数据已写入', 'success'); }
+        } catch (e) {
+            if (e && e.name === 'AbortError') return;
+            setState('连接失败', false);
+            showToast('连接数据文件失败：' + (e && e.message ? e.message : e), 'error');
+        }
+    }
+
+    async function saveAs() {
+        if (!supported()) { showToast('当前浏览器不支持数据文件（请用 Chrome/Edge，并通过 https 或 localhost 打开）', 'error'); return; }
+        try {
+            const fh = await window.showSaveFilePicker({ suggestedName: '订单报表数据_' + getChinaToday() + '.json', types: dlgTypes() });
+            handle = fh;
+            await metaPut(HANDLE_KEY, fh);
+            if (recordsLoaded) await writeNow(true);
+            setState('已连接 ' + fh.name, true);
+            showToast('已保存到数据文件：' + fh.name, 'success');
+        } catch (e) {
+            if (e && e.name === 'AbortError') return;
+            setState('保存失败', false);
+            showToast('保存数据文件失败：' + (e && e.message ? e.message : e), 'error');
+        }
+    }
+
+    async function init() {
+        if (!supported()) { setState('浏览器不支持', false); return; }
+        const fh = await metaGet(HANDLE_KEY);
+        if (!fh) { setState('未连接', null); return; }
+        handle = fh;
+        try {
+            const perm = await fh.queryPermission({ mode: 'readwrite' });
+            if (perm !== 'granted') { setState('待确认', null); return; }
+            const snap = await readHandle(fh);
+            if (snap) await applySnapshot(snap);
+            setState('已连接 ' + fh.name, true);
+        } catch (e) { setState('文件不可用', false); }
+    }
+
+    function startAuto() {
+        if (timer) return;
+        timer = setInterval(() => { writeNow(false); }, 3000);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) writeNow(false); });
+        window.addEventListener('pagehide', () => { writeNow(false); });
+    }
+
+    return { init, connect, saveAs, writeNow, startAuto, supported, markLoaded: () => { recordsLoaded = true; } };
+})();
+
 let historyRecords = [], recycleBin = [], currentDeleteId = null, pendingRecord = null;
 let selectedCategory = '澳门下家', summaryCache = {}, selectedHistoryIds = new Set(), selectedRecycleIds = new Set();
 let currentOperation = null, exportFormat = 'json', pendingImportRecords = [];
@@ -529,6 +676,8 @@ let daysFilterActive = false, daysForwardValue = null, customTagValue = '';
 window.onload = async function() {
     try {
         await openDatabase();
+        await DataFile.init();
+        DataFile.startAuto();
         document.getElementById('loginOverlay').style.display = 'flex';
         document.getElementById('mainContainer').style.display = 'none';
         document.getElementById('mainNavbar').style.display = 'none';
@@ -567,7 +716,7 @@ async function checkAccessPassword() {
         initSystem();
     } else { document.getElementById('loginError').style.display = 'block'; document.getElementById('accessPassword').value = ''; document.getElementById('accessPassword').focus(); }
 }
-async function loadFromDatabase() { try { historyRecords = await getAllFromDatabase(STORE_NAME) || []; recycleBin = await getAllFromDatabase(RECYCLE_STORE_NAME) || []; } catch (e) { historyRecords = []; recycleBin = []; } }
+async function loadFromDatabase() { try { historyRecords = await getAllFromDatabase(STORE_NAME) || []; recycleBin = await getAllFromDatabase(RECYCLE_STORE_NAME) || []; } catch (e) { historyRecords = []; recycleBin = []; } DataFile.markLoaded(); }
 function initSystem() { initDatePickers(); initDaysFilterEvents(); updateHistoryDisplay(); updateUserCardsDisplay(); updateSummaryDisplay(); updateMyAccountCards(); updateRecycleBadge(); populateFilterOptions(); setInitialCategory(); updateStorageIndicator(); }
 function initDaysFilterEvents() {
     const daysInput = document.getElementById('daysForwardInput');
@@ -633,6 +782,46 @@ function updateHistoryUserFilter() {
 }
 function setInitialCategory() { document.querySelectorAll('.category-btn').forEach(btn => { btn.classList.toggle('active', btn.dataset.category === selectedCategory); }); }
 function selectCategory(btn, category) { document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); selectedCategory = category; }
+const CATEGORY_KEYWORDS = ['澳门上家', '澳门下家', '粤港上家', '粤港下家'];
+function detectCategoryFromText(input) {
+    if (!input) return null;
+    let best = null, bestIdx = -1;
+    CATEGORY_KEYWORDS.forEach(cat => {
+        const idx = input.indexOf(cat);
+        if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) { best = cat; bestIdx = idx; }
+    });
+    return best;
+}
+function applyCategory(category) {
+    selectedCategory = category;
+    document.querySelectorAll('.category-btn').forEach(b => b.classList.toggle('active', b.dataset.category === category));
+}
+function splitOrderBlocks(input) {
+    if (!input) return [];
+    const catLineRe = /^\s*(澳门上家|澳门下家|粤港上家|粤港下家)\s*$/;
+    const sepLineRe = /^\s*[-—_─━=＝*＊·~～.。,，]{3,}\s*$/;
+    const headLineRe = /^\s*[-—─━]{3,}/;
+    const cleanLines = arr => arr.filter(l => l.trim() && !sepLineRe.test(l) && !headLineRe.test(l));
+    const lines = input.split('\n');
+    const pushBlock = (arr, out) => {
+        const kept = cleanLines(arr);
+        if (!kept.length) return;
+        const text = kept.join('\n').trim();
+        if (!text.includes('申报人：') && !text.includes('订单金额明细：')) return;
+        out.push(text);
+    };
+    let byCategory = [], cur = [];
+    lines.forEach(line => { if (catLineRe.test(line)) { pushBlock(cur, byCategory); cur = []; } cur.push(line); });
+    pushBlock(cur, byCategory);
+    if (byCategory.length > 1) return byCategory;
+    if (byCategory.length === 1 && byCategory[0].split('\n').some(l => catLineRe.test(l))) return byCategory;
+    let byApplicant = [], chunk = [];
+    lines.forEach(line => { if (/^\s*申报人：/.test(line) && chunk.some(l => l.trim())) { pushBlock(chunk, byApplicant); chunk = []; } chunk.push(line); });
+    pushBlock(chunk, byApplicant);
+    if (byApplicant.length) return byApplicant;
+    const kept = cleanLines(lines);
+    return kept.length ? [kept.join('\n').trim()] : [];
+}
 function populateFilterOptions() {
     const userFilter = document.getElementById('userFilter');
     userFilter.innerHTML = '<option value="">所有用户</option>';
@@ -657,20 +846,25 @@ async function saveRecord() {
     const dateInput = document.getElementById('reportDate');
     customTagValue = document.getElementById('customTag').value.trim();
     try {
-        const validation = DataValidator.validateOrderData(orderDataInput);
+        const blocks = splitOrderBlocks(orderDataInput);
+        if (blocks.length > 1) { await saveMultipleRecords(blocks, dateInput); return; }
+        const singleInput = blocks.length ? blocks[0] : orderDataInput;
+        const validation = DataValidator.validateOrderData(singleInput);
         if (!validation.isValid) throw new Error(`数据验证失败：${validation.errors.join(', ')}`);
         let applicant = "未知申报人";
-        const appMatch = orderDataInput.match(/申报人：([^\n]+)/); if (appMatch) applicant = appMatch[1].trim();
-        const detailStart = orderDataInput.indexOf("订单金额明细："); if (detailStart === -1) throw new Error('未找到"订单金额明细："关键词');
-        const detailEnd = orderDataInput.indexOf("=", detailStart); if (detailEnd === -1) throw new Error('未找到"="符号');
-        const amountDetail = orderDataInput.substring(detailStart + "订单金额明细：".length, detailEnd).trim();
+        const appMatch = singleInput.match(/申报人：([^\n]+)/); if (appMatch) applicant = appMatch[1].trim();
+        const detailStart = singleInput.indexOf("订单金额明细："); if (detailStart === -1) throw new Error('未找到"订单金额明细："关键词');
+        const detailEnd = singleInput.indexOf("=", detailStart); if (detailEnd === -1) throw new Error('未找到"="符号');
+        const amountDetail = singleInput.substring(detailStart + "订单金额明细：".length, detailEnd).trim();
         if (!amountDetail) throw new Error("订单金额明细内容为空");
         const filteredData = amountDetail.replace(/[^0-9+]/g, ''); if (!filteredData) throw new Error("无有效数字和加号");
         const orderData = parseOrderData(filteredData); const dataCount = orderData.length;
         let selectedDate = dateInput.value || getChinaToday();
-        const extractedData = extractOrderData(orderDataInput, applicant);
-        if (checkDuplicate(selectedDate, applicant, orderDataInput)) { showDuplicateWarning(selectedDate, applicant, orderDataInput); saveBtn.classList.remove('loading'); return; }
-        await directSaveRecord(selectedDate, selectedCategory, applicant, orderDataInput, orderData, dataCount, extractedData);
+        const extractedData = extractOrderData(singleInput, applicant);
+        if (checkDuplicate(selectedDate, applicant, singleInput)) { showDuplicateWarning(selectedDate, applicant, singleInput); saveBtn.classList.remove('loading'); return; }
+        const detectedCategory = detectCategoryFromText(singleInput);
+        if (detectedCategory) applyCategory(detectedCategory);
+        await directSaveRecord(selectedDate, selectedCategory, applicant, singleInput, orderData, dataCount, extractedData);
     } catch (e) { errorMsg.textContent = e.message; errorMsg.style.display = 'block'; successMsg.style.display = 'none'; showToast(e.message, 'error'); saveBtn.classList.remove('loading'); }
 }
 function extractOrderData(input, applicant) {
@@ -687,6 +881,8 @@ function showDuplicateWarning(date, applicant, input) { document.getElementById(
 function hideDuplicateDialog() { document.getElementById('duplicateDialog').classList.remove('show'); pendingRecord = null; }
 async function forceSaveRecord() {
     if (!pendingRecord) return; const { date, applicant, orderDataInput } = pendingRecord;
+    const detectedCategory = detectCategoryFromText(orderDataInput);
+    if (detectedCategory) applyCategory(detectedCategory);
     const detailStart = orderDataInput.indexOf("订单金额明细："); const detailEnd = orderDataInput.indexOf("=", detailStart);
     const amountDetail = orderDataInput.substring(detailStart + "订单金额明细：".length, detailEnd).trim();
     const filteredData = amountDetail.replace(/[^0-9+]/g, ''); const orderData = parseOrderData(filteredData);
@@ -706,6 +902,51 @@ async function directSaveRecord(date, category, applicant, input, orderData, dat
         errorMsg.style.display = 'none'; successMsg.style.display = 'block'; showToast('报表已成功保存！', 'success');
         setTimeout(() => { successMsg.style.display = 'none'; saveBtn.classList.remove('loading'); }, 3000);
     } catch (e) { errorMsg.textContent = e.message; errorMsg.style.display = 'block'; successMsg.style.display = 'none'; showToast(e.message, 'error'); saveBtn.classList.remove('loading'); }
+}
+async function saveMultipleRecords(blocks, dateInput) {
+    const errorMsg = document.getElementById('errorMsg'), successMsg = document.getElementById('successMsg'), saveBtn = document.getElementById('saveBtn');
+    const selectedDate = dateInput.value || getChinaToday();
+    let saved = 0, firstCategory = null; const dups = [], errs = [];
+    for (let i = 0; i < blocks.length; i++) {
+        const block = blocks[i];
+        try {
+            const validation = DataValidator.validateOrderData(block);
+            if (!validation.isValid) throw new Error(validation.errors.join('、'));
+            const appMatch = block.match(/申报人：([^\n]+)/);
+            const applicant = appMatch ? appMatch[1].trim() : '未知申报人';
+            const detailStart = block.indexOf("订单金额明细："); if (detailStart === -1) throw new Error('未找到"订单金额明细："关键词');
+            const detailEnd = block.indexOf("=", detailStart); if (detailEnd === -1) throw new Error('未找到"="符号');
+            const amountDetail = block.substring(detailStart + "订单金额明细：".length, detailEnd).trim();
+            const filteredData = amountDetail.replace(/[^0-9+]/g, ''); if (!filteredData) throw new Error('无有效数字和加号');
+            const orderData = parseOrderData(filteredData);
+            const category = detectCategoryFromText(block) || selectedCategory;
+            if (!firstCategory) firstCategory = category;
+            if (checkDuplicate(selectedDate, applicant, block)) { dups.push(applicant); continue; }
+            const record = { id: Date.now() + i / 1000, timestamp: selectedDate, category, applicant, originalData: block, tableHTML: createDynamicTableHTML(orderData, orderData.length, true), compensationCardHTML: createCompensationCardHTML(block, category), dataCount: orderData.length, extractedData: extractOrderData(block, applicant), customTag: customTagValue, createdAt: new Date().toISOString() };
+            const recordCheck = DataValidator.validateRecord(record); if (!recordCheck.valid) throw new Error(recordCheck.message);
+            historyRecords.unshift(record);
+            try { await saveToDatabase(STORE_NAME, record); } catch (e) {}
+            saved++;
+        } catch (e) { errs.push('第 ' + (i + 1) + ' 单：' + (e && e.message ? e.message : e)); }
+    }
+    if (firstCategory) applyCategory(firstCategory);
+    try { updateSummaryCache(); updateHistoryDisplay(); updateUserCardsDisplay(); updateSummaryDisplay(); updateMyAccountCards(); } catch (e) {}
+    try { populateFilterOptions(); } catch (e) {}
+    try { updateRecycleBadge(); updateStorageIndicator(); } catch (e) {}
+    if (saved > 0) document.getElementById('orderData').value = '';
+    let msg = '已保存 ' + saved + ' 条订单';
+    if (dups.length) msg += '，跳过重复 ' + dups.length + ' 条（' + dups.join('、') + '）';
+    if (errs.length) msg += '，失败 ' + errs.length + ' 条';
+    if (saved === 0 && errs.length) {
+        errorMsg.textContent = errs.join('；'); errorMsg.style.display = 'block'; successMsg.style.display = 'none';
+        showToast(errs[0], 'error');
+    } else {
+        errorMsg.style.display = 'none'; successMsg.style.display = 'block';
+        successMsg.innerHTML = '<i class="fas fa-check-circle"></i> ' + msg;
+        showToast(msg, (dups.length || errs.length) ? 'info' : 'success');
+    }
+    saveBtn.classList.remove('loading');
+    setTimeout(() => { successMsg.style.display = 'none'; }, 3000);
 }
 function createDynamicTableHTML(data, count, showAll = false) {
     const isMobile = window.innerWidth <= 768, isSmall = window.innerWidth <= 480;
@@ -728,7 +969,7 @@ function createCompensationCardHTML(input, category) {
     content.forEach(line => {
         if (line.includes('盈亏情况：')) {
             const match = line.match(/盈亏情况：([\d.-]+)/);
-            if (match) { let amt = match[1], num = parseFloat(amt); if (!isNaN(num)) amt = Math.trunc(num).toString(); const cls = num >= 0 ? 'profit-positive' : 'profit-negative'; const sign = ''; let tag = ''; if (category.includes('下家')) tag = num > 0 ? '<span class="profit-tag pay-me">付我</span>' : num < 0 ? '<span class="profit-tag pay-you">付你</span>' : ''; else tag = num > 0 ? '<span class="profit-tag pay-you">付你</span>' : num < 0 ? '<span class="profit-tag pay-me">付我</span>' : ''; processed.push(line.replace(/(盈亏情况：)([\d.-]+)/, `$1<span class="${cls}">${sign}${amt}</span>${tag}`)); }
+            if (match) { let amt = match[1], num = parseFloat(amt); if (!isNaN(num)) amt = Math.trunc(num).toString(); const cls = num >= 0 ? 'profit-positive' : 'profit-negative'; const sign = ''; let tag = ''; if (category.includes('下家')) tag = num > 0 ? '<span class="profit-tag pay-me">付我</span>' : num < 0 ? '<span class="profit-tag pay-you">付你</span>' : ''; else tag = num > 0 ? '<span class="profit-tag pay-you">付你</span>' : num < 0 ? '<span class="profit-tag pay-me">付我</span>' : ''; const cleanedLine = line.replace(/\s*[（(]?\s*(付我|付你)\s*[)）]?/g, ''); processed.push(cleanedLine.replace(/(盈亏情况：)([\d.-]+)/, `$1<span class="${cls}">${sign}${amt}</span>${tag}`)); }
             else processed.push(line);
         } else { let newLine = line.replace(/(赔:)([\d.]+)/g, (m, p1, p2) => { const num = parseFloat(p2); return p1 + `<span class="compensation-amount">${isNaN(num)?p2:Math.trunc(num)}</span>`; }); newLine = newLine.replace(/(\d+\.\d+)/g, m => { const num = parseFloat(m); return isNaN(num)?m:Math.trunc(num); }).replace(/(-\d+\.\d+)/g, m => { const num = parseFloat(m); return isNaN(num)?m:Math.trunc(num); }); processed.push(newLine); }
     });
@@ -900,32 +1141,25 @@ function exportAllRecords() { if (historyRecords.length === 0) { showToast('没�
 function exportToTXT() { let content = ''; historyRecords.forEach((r, i) => { content += `=== 订单报表 #${i+1} (${r.timestamp}) [${r.category}] 申报人：${r.applicant} ===\n${r.originalData}\n\n`; }); const blob = new Blob([content], { type: 'text/plain' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `订单报表_${new Date().toISOString().slice(0,10)}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 0); showToast('TXT导出成功！', 'success'); }
 function exportToCSV() { let csv = "ID,日期,分类,申报人,订单总额,盈亏情况,中奖情况,开奖号码,原始数据\n"; historyRecords.forEach(r => { const d = r.extractedData; const total = Math.trunc(parseFloat(d.totalAmount || 0)); const profit = Math.trunc(parseFloat(d.profitLoss || 0)); const winnings = Object.entries(d.winnings).map(([t,a]) => `${t}:${Math.trunc(parseFloat(a||0))}`).join('; '); csv += `${r.id},${r.timestamp},${r.category},${r.applicant},${total},${profit},"${winnings}","${r.customTag || ''}","${r.originalData.replace(/"/g, '""')}"\n`; }); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `订单报表_${new Date().toISOString().slice(0,10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 0); showToast('CSV导出成功！', 'success'); }
 function exportToJSON() { const blob = new Blob([JSON.stringify(historyRecords, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `订单报表_${new Date().toISOString().slice(0,10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 0); showToast('JSON导出成功！', 'success'); }
-function applyFilters() { if (daysFilterActive && daysForwardValue !== null) updateDaysRangeInfo(); updateHistoryUserFilter(); updateStorageIndicator(); refreshRightSidePanels(); updateHistoryDisplay(); if (document.getElementById('paymentDialog').classList.contains('active')) refreshTable2UserData(); }
+function applyFilters() { if (daysFilterActive && daysForwardValue !== null) updateDaysRangeInfo(); updateHistoryUserFilter(); updateStorageIndicator(); refreshRightSidePanels(); updateHistoryDisplay(); }
 document.getElementById('historyUserFilter').addEventListener('change', updateHistoryDisplay);
 document.getElementById('accessPassword').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkAccessPassword(); });
 document.getElementById('operationPassword').addEventListener('keypress', (e) => { if (e.key === 'Enter') verifyOperationPassword(); });
 
 /* ========== 收付弹窗功能 ========== */
 let paymentTable1Data = [];
-let paymentTable2Rows = JSON.parse(localStorage.getItem('paymentTable2Data') || '[]');
 let globalAccumulate = JSON.parse(localStorage.getItem('paymentTable1AccumulateGlobal') || '[]');
+const PAY_CATEGORY_ORDER = ['澳门下家', '澳门上家', '粤港下家', '粤港上家'];
+const PAY_CATEGORY_COLORS = { '澳门下家': '#e67e22', '澳门上家': '#c0392b', '粤港下家': '#2980b9', '粤港上家': '#16a085' };
 function getCurrentDate() { return document.getElementById('dateFilter').value || getChinaToday(); }
 function loadTable1Data() {
     const key = 'paymentTable1Data_' + getCurrentDate();
     paymentTable1Data = JSON.parse(localStorage.getItem(key) || '[]');
-    paymentTable1Data = paymentTable1Data.map((row, i) => {
-        const acc = globalAccumulate.find(a => a.index === i);
-        if (acc) row.accumulate = acc.accumulate;
-        return row;
-    });
 }
 function saveTable1DataToStorage() {
     const key = 'paymentTable1Data_' + getCurrentDate();
-    localStorage.setItem(key, JSON.stringify(paymentTable1Data.map(row => {
-        const { accumulate, ...rest } = row;
-        return rest;
-    })));
-    const accData = paymentTable1Data.map(row => ({ index: row.index, accumulate: row.accumulate || '' }));
+    localStorage.setItem(key, JSON.stringify(paymentTable1Data.map(row => { const { accumulate, ...rest } = row; return rest; })));
+    const accData = paymentTable1Data.filter(row => row.nick).map(row => ({ nick: row.nick, index: row.index, accumulate: row.accumulate || '' }));
     localStorage.setItem('paymentTable1AccumulateGlobal', JSON.stringify(accData));
     globalAccumulate = accData;
 }
@@ -948,18 +1182,6 @@ function setAllTable1Data(dataObj) {
     for (const [date, data] of Object.entries(dataObj)) {
         localStorage.setItem('paymentTable1Data_' + date, JSON.stringify(data));
     }
-}
-function loadTable2RowsData() { paymentTable2Rows = JSON.parse(localStorage.getItem('paymentTable2Data') || '[]'); }
-function saveTable2RowsData() {
-    const rows = document.querySelectorAll('#table2Body tr');
-    const data = Array.from(rows).map((row, i) => {
-        const no = row.querySelector('.col-no')?.value || '';
-        const remark = row.querySelector('.col-remark')?.value || '';
-        const locked = row.querySelector('.col-no')?.hasAttribute('readonly') || false;
-        return { index: i, no, remark, locked };
-    });
-    localStorage.setItem('paymentTable2Data', JSON.stringify(data));
-    paymentTable2Rows = data;
 }
 function openPaymentDialog() { const dialog = document.getElementById('paymentDialog'); dialog.classList.add('active'); initPaymentTables(); updateTableButtons(); }
 function closePaymentDialog() { document.getElementById('paymentDialog').classList.remove('active'); }
@@ -985,176 +1207,87 @@ document.addEventListener('mouseup', () => { isResizing = false; });
 // 通用回车跳下一行函数 - 事件委托方式
 function setupTableEnterNavigation() {
     const table1Body = document.getElementById('table1Body');
-    const table2Body = document.getElementById('table2Body');
-
-    if (table1Body._enterBound) return;
+    if (!table1Body || table1Body._enterBound) return;
     table1Body._enterBound = true;
-
     table1Body.addEventListener('keydown', function(e) {
         if (e.key !== 'Enter') return;
         const target = e.target;
         if (target.tagName !== 'INPUT') return;
-        if (target.classList.contains('col-total') || target.classList.contains('col-balance')) return;
+        if (target.classList.contains('col-total') || target.classList.contains('col-balance') || target.classList.contains('col-profit')) return;
         if (target.classList.contains('col-receive-pay')) return;
         if (target.hasAttribute('readonly')) return;
         e.preventDefault();
         const currentRow = target.closest('tr');
-        const nextRow = currentRow.nextElementSibling;
+        let nextRow = currentRow.nextElementSibling;
+        while (nextRow && nextRow.classList.contains('payment-blank-row')) nextRow = nextRow.nextElementSibling;
         if (!nextRow) return;
         const colClass = Array.from(target.classList).find(c => c.startsWith('col-'));
         if (!colClass) return;
         const nextInput = nextRow.querySelector('.' + colClass);
-        if (nextInput && !nextInput.hasAttribute('readonly')) {
-            nextInput.focus();
-            nextInput.select();
-        }
-    });
-
-    table2Body.addEventListener('keydown', function(e) {
-        if (e.key !== 'Enter') return;
-        const target = e.target;
-        if (target.tagName !== 'INPUT') return;
-        if (target.hasAttribute('readonly')) return;
-        e.preventDefault();
-        const currentRow = target.closest('tr');
-        const nextRow = currentRow.nextElementSibling;
-        if (!nextRow) return;
-        const colClass = Array.from(target.classList).find(c => c.startsWith('col-'));
-        if (!colClass) return;
-        const nextInput = nextRow.querySelector('.' + colClass);
-        if (nextInput && !nextInput.hasAttribute('readonly')) {
-            nextInput.focus();
-            nextInput.select();
-        }
+        if (nextInput && !nextInput.hasAttribute('readonly')) { nextInput.focus(); nextInput.select(); }
     });
 }
 
+function collectCategoryUsers(records, cat) {
+    const order = [], sums = new Map();
+    records.forEach(r => {
+        if ((r.category || '') !== cat) return;
+        const p = parseFloat((r.extractedData || {}).profitLoss || 0);
+        if (!sums.has(r.applicant)) { sums.set(r.applicant, 0); order.push(r.applicant); }
+        sums.set(r.applicant, sums.get(r.applicant) + (isNaN(p) ? 0 : p));
+    });
+    return order.map(name => ({ type: 'user', category: cat, nick: name, profit: Math.trunc(sums.get(name)) }));
+}
+function buildPaymentRowPlan() {
+    const records = getFilteredRecords().slice().reverse();
+    const cats = PAY_CATEGORY_ORDER.slice();
+    records.forEach(r => { const c = r.category || ''; if (c && cats.indexOf(c) === -1) cats.push(c); });
+    const plan = [];
+    cats.forEach(cat => {
+        const users = collectCategoryUsers(records, cat);
+        if (!users.length) return;
+        if (plan.length) plan.push({ type: 'blank' });
+        users.forEach(u => plan.push(u));
+    });
+    return plan;
+}
 function initPaymentTables() {
     loadTable1Data();
-    loadTable2RowsData();
     globalAccumulate = JSON.parse(localStorage.getItem('paymentTable1AccumulateGlobal') || '[]');
     const head1 = document.getElementById('table1Head');
     const body1 = document.getElementById('table1Body');
-    const head2 = document.getElementById('table2Head');
-    const body2 = document.getElementById('table2Body');
-    const records = getFilteredRecords();
-    const matchedUsers = new Set();
-    paymentTable2Rows.forEach(r => { if (r.remark && records.find(rec => rec.applicant === r.remark.trim())) matchedUsers.add(r.remark.trim()); });
-    const remainingUsers = records.filter(r => !matchedUsers.has(r.applicant));
     head1.innerHTML = `<tr class="section-title-row"><th colspan="7">收付明细表 <button class="btn-small" id="btnEditTable1" onclick="setTable1Editable()">修改</button> <button class="btn-small" id="btnSaveTable1" onclick="saveTable1Data()">保存</button></th></tr>
         <tr><th>序号</th><th>昵称</th><th>盈亏</th><th>累计</th><th class="col-receive-pay">收付</th><th>收付合计</th><th>结余</th></tr>`;
-    let html1 = '';
-    for (let i = 0; i < 118; i++) {
-        const saved = paymentTable1Data.find(r => r.index === i) || {};
-        const locked = saved.locked || false;
-        const accData = globalAccumulate.find(a => a.index === i);
+    const plan = buildPaymentRowPlan();
+    let seq = 0, html = '';
+    plan.forEach(item => {
+        if (item.type === 'blank') { html += '<tr class="payment-blank-row"><td colspan="7"></td></tr>'; return; }
+        const saved = paymentTable1Data.find(r => r.nick && r.nick === item.nick) || {};
+        const accData = globalAccumulate.find(a => a.nick === item.nick);
         const accValue = accData ? accData.accumulate : (saved.accumulate || '');
-        html1 += `<tr>
-            <td><input type="text" class="col-index" value="${escapeHtml(saved.indexVal || '')}" oninput="handleTable1IndexChange(this)" ${locked ? 'readonly' : ''}></td>
-            <td><input type="text" class="col-nick" value="${escapeHtml(saved.nick || '')}" ${locked ? 'readonly' : ''}></td>
-            <td><input type="text" class="col-profit" value="" oninput="updateProfitColor(this); updateRowCalculations(this.closest('tr'))" ${locked ? 'readonly' : ''}></td>
-            <td><input type="text" class="col-accumulate" value="${escapeHtml(accValue)}" oninput="updateProfitColor(this)" ${locked ? 'readonly' : ''}></td>
+        const color = PAY_CATEGORY_COLORS[item.category] || '#2c3e50';
+        const locked = saved.locked || false;
+        const ro = locked ? 'readonly' : '';
+        const profitCls = item.profit > 0 ? 'profit-color-positive' : (item.profit < 0 ? 'profit-color-negative' : '');
+        seq++;
+        html += `<tr>
+            <td class="col-seq">${seq}</td>
+            <td><span class="col-nick" data-category="${escapeHtml(item.category)}" style="color:${color};">${escapeHtml(item.nick)}</span></td>
+            <td><input type="text" class="col-profit ${profitCls}" value="${item.profit}" readonly></td>
+            <td><input type="text" class="col-accumulate" value="${escapeHtml(accValue)}" ${ro}></td>
             <td class="col-receive-pay-cell">
                 <div class="col-receive-pay-display" data-raw="${escapeHtml(saved.receivePay || '')}" ${locked ? '' : 'onclick="editReceivePay(this)"'}>${formatReceivePay(saved.receivePay || '')}</div>
             </td>
             <td><input type="text" class="col-total" value="" readonly></td>
             <td><input type="text" class="col-balance" value="" readonly></td>
         </tr>`;
-    }
-    body1.innerHTML = html1;
-    head2.innerHTML = `<tr class="section-title-row"><th colspan="4">用户盈亏明细 <button class="btn-small" id="btnEditTable2" onclick="setTable2Editable()">修改</button> <button class="btn-small" id="btnSaveTable2" onclick="saveTable2Data()">保存</button></th></tr>
-        <tr><th>编号</th><th>备注</th><th>用户</th><th>盈亏</th></tr>`;
-    let html2 = '';
-    let remainingIdx = 0;
-    for (let i = 0; i < 118; i++) {
-        const saved = paymentTable2Rows.find(r => r.index === i) || {};
-        const noVal = saved.no || '';
-        const remarkVal = saved.remark || '';
-        const locked = saved.locked || false;
-        let user = '', profit = '';
-        if (remarkVal.trim() !== '') {
-            const matched = records.find(r => r.applicant === remarkVal.trim());
-            if (matched) { user = matched.applicant; profit = Math.trunc(parseFloat(matched.extractedData.profitLoss || 0)); }
-        } else {
-            if (remainingIdx < remainingUsers.length) {
-                const ru = remainingUsers[remainingIdx];
-                user = ru.applicant;
-                profit = Math.trunc(parseFloat(ru.extractedData.profitLoss || 0));
-                remainingIdx++;
-            }
-        }
-        html2 += `<tr>
-            <td><input type="text" class="col-no" value="${escapeHtml(noVal)}" oninput="onTable2InputChange(this)" ${locked ? 'readonly' : ''}></td>
-            <td><input type="text" class="col-remark" value="${escapeHtml(remarkVal)}" oninput="onTable2RemarkChange(this)" ${locked ? 'readonly' : ''}></td>
-            <td class="col-user">${escapeHtml(user)}</td>
-            <td class="col-profit-auto">${profit !== '' ? '<span class="' + (profit >= 0 ? 'profit-color-positive' : 'profit-color-negative') + '">' + profit + '</span>' : ''}</td>
-        </tr>`;
-    }
-    body2.innerHTML = html2;
-    table1Body._enterBound = false;
-    table2Body._enterBound = false;
+    });
+    body1.innerHTML = html;
+    body1._enterBound = false;
     setupTableEnterNavigation();
-    refreshTable1ProfitFromTable2();
     document.querySelectorAll('#table1Body tr').forEach(row => updateRowCalculations(row));
-    document.querySelectorAll('#table1Body .col-profit, #table1Body .col-accumulate').forEach(inp => updateProfitColor(inp));
+    document.querySelectorAll('#table1Body .col-accumulate').forEach(inp => updateProfitColor(inp));
     updateTableButtons();
-}
-function refreshTable1ProfitFromTable2() {
-    const rows1 = document.querySelectorAll('#table1Body tr');
-    const rows2 = document.querySelectorAll('#table2Body tr');
-    rows1.forEach(row1 => {
-        const idxInput = row1.querySelector('.col-index');
-        if (!idxInput) return;
-        const val = idxInput.value.trim();
-        if (!val) return;
-        for (const row2 of rows2) {
-            const noInput = row2.querySelector('.col-no');
-            if (noInput && noInput.value.trim() === val) {
-                const remarkInput = row2.querySelector('.col-remark');
-                if (remarkInput) {
-                    const nickInput = row1.querySelector('.col-nick');
-                    if (nickInput) nickInput.value = remarkInput.value;
-                }
-                const profitCell = row2.querySelector('.col-profit-auto');
-                if (profitCell) {
-                    const span = profitCell.querySelector('span');
-                    if (span) {
-                        const profitInput = row1.querySelector('.col-profit');
-                        profitInput.value = span.textContent.trim();
-                        updateProfitColor(profitInput);
-                    }
-                }
-                break;
-            }
-        }
-    });
-}
-function refreshTable2UserData() {
-    const rows = document.querySelectorAll('#table2Body tr');
-    const records = getFilteredRecords();
-    const matchedUsers = new Set();
-    rows.forEach(row => { const remark = row.querySelector('.col-remark')?.value.trim() || ''; if (remark && records.find(r => r.applicant === remark)) matchedUsers.add(remark); });
-    const remainingUsers = records.filter(r => !matchedUsers.has(r.applicant));
-    let remainingIndex = 0;
-    rows.forEach((row, i) => {
-        const remark = row.querySelector('.col-remark')?.value.trim() || '';
-        let user = '', profit = '';
-        if (remark !== '') {
-            const matched = records.find(r => r.applicant === remark);
-            if (matched) { user = matched.applicant; profit = Math.trunc(parseFloat(matched.extractedData.profitLoss || 0)); }
-        } else {
-            if (remainingIndex < remainingUsers.length) {
-                const ru = remainingUsers[remainingIndex];
-                user = ru.applicant;
-                profit = Math.trunc(parseFloat(ru.extractedData.profitLoss || 0));
-                remainingIndex++;
-            }
-        }
-        const userCell = row.querySelector('.col-user');
-        const profitCell = row.querySelector('.col-profit-auto');
-        if (userCell) userCell.textContent = user;
-        if (profitCell) profitCell.innerHTML = profit !== '' ? `<span class="${profit >= 0 ? 'profit-color-positive' : 'profit-color-negative'}">${profit}</span>` : '';
-    });
 }
 function formatReceivePay(raw) {
     if (!raw) return '';
@@ -1167,34 +1300,28 @@ function formatReceivePay(raw) {
     });
 }
 function editReceivePay(div) {
-    if (div.querySelector('input')) return;
-    const raw = div.getAttribute('data-raw') || '';
+    if (div.getAttribute('data-editing') === '1') return;
+    const cell = div.closest('td');
+    if (!cell) return;
+    div.setAttribute('data-editing', '1');
+    div.style.visibility = 'hidden';
     const input = document.createElement('input');
     input.type = 'text';
-    input.value = raw;
-    input.className = 'col-receive-pay';
-    input.style.width = '100%';
-    input.style.minHeight = '20px';
-    input.style.lineHeight = '20px';
-    input.style.whiteSpace = 'normal';
-    input.style.wordBreak = 'break-all';
-    input.style.overflowWrap = 'break-word';
+    input.className = 'col-receive-pay col-receive-pay-edit';
+    input.value = div.getAttribute('data-raw') || '';
     input.addEventListener('blur', function() {
         const newRaw = this.value;
-        const displayDiv = document.createElement('div');
-        displayDiv.className = 'col-receive-pay-display';
-        displayDiv.setAttribute('data-raw', newRaw);
-        displayDiv.innerHTML = formatReceivePay(newRaw);
-        displayDiv.onclick = function() { editReceivePay(this); };
-        displayDiv.style.width = '100%';
-        displayDiv.style.minHeight = '20px';
-        displayDiv.style.lineHeight = '20px';
-        this.parentNode.replaceChild(displayDiv, this);
-        updateRowCalculations(displayDiv.closest('tr'));
+        div.setAttribute('data-raw', newRaw);
+        div.innerHTML = formatReceivePay(newRaw);
+        div.style.visibility = '';
+        div.removeAttribute('data-editing');
+        if (this.parentNode) this.parentNode.removeChild(this);
+        updateRowCalculations(div.closest('tr'));
     });
-    input.addEventListener('keydown', function(e) { if (e.key === 'Enter') { this.blur(); } });
-    div.parentNode.replaceChild(input, div);
+    input.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === 'Escape') this.blur(); });
+    cell.appendChild(input);
     input.focus();
+    input.select();
 }
 function updateRowCalculations(row) {
     const receivePayDiv = row.querySelector('.col-receive-pay-display');
@@ -1233,34 +1360,6 @@ function updateRowCalculations(row) {
         }
     }
 }
-function handleTable1IndexChange(input) {
-    const val = input.value.trim();
-    const row = input.closest('tr');
-    const nickInput = row.querySelector('.col-nick');
-    const profitInput = row.querySelector('.col-profit');
-    nickInput.value = '';
-    profitInput.value = '';
-    profitInput.classList.remove('profit-color-positive', 'profit-color-negative');
-    if (!val) { updateRowCalculations(row); return; }
-    const rows2 = document.querySelectorAll('#table2Body tr');
-    for (const r2 of rows2) {
-        const noInput = r2.querySelector('.col-no');
-        if (noInput && noInput.value.trim() === val) {
-            const remarkInput = r2.querySelector('.col-remark');
-            if (remarkInput) nickInput.value = remarkInput.value;
-            const profitCell = r2.querySelector('.col-profit-auto');
-            if (profitCell) {
-                const span = profitCell.querySelector('span');
-                if (span) {
-                    profitInput.value = span.textContent.trim();
-                    updateProfitColor(profitInput);
-                }
-            }
-            break;
-        }
-    }
-    updateRowCalculations(row);
-}
 function updateProfitColor(input) {
     const val = input.value.trim();
     input.classList.remove('profit-color-positive', 'profit-color-negative');
@@ -1270,33 +1369,31 @@ function updateProfitColor(input) {
     else if (num < 0) input.classList.add('profit-color-negative');
 }
 function saveTable1Data() {
-    const rows = document.querySelectorAll('#table1Body tr');
+    const rows = document.querySelectorAll('#table1Body tr:not(.payment-blank-row)');
     const data = [];
     let anyFilled = false;
     rows.forEach((row, i) => {
-        const indexVal = row.querySelector('.col-index')?.value || '';
-        const nick = row.querySelector('.col-nick')?.value || '';
+        const nick = (row.querySelector('.col-nick')?.textContent || '').trim();
         const accumulate = row.querySelector('.col-accumulate')?.value || '';
         const receivePayDiv = row.querySelector('.col-receive-pay-display');
         const receivePay = receivePayDiv ? receivePayDiv.getAttribute('data-raw') || '' : '';
-        const hasContent = indexVal || nick || accumulate || receivePay;
-        if (hasContent) {
+        if (accumulate || receivePay) {
             anyFilled = true;
-            row.querySelectorAll('input').forEach(inp => { if (!inp.classList.contains('col-total') && !inp.classList.contains('col-balance')) inp.setAttribute('readonly', 'readonly'); });
+            const acc = row.querySelector('.col-accumulate');
+            if (acc) acc.setAttribute('readonly', 'readonly');
             if (receivePayDiv) receivePayDiv.onclick = null;
         }
-        data.push({ index: i, indexVal, nick, accumulate, receivePay, locked: !!hasContent });
+        data.push({ index: i, nick, accumulate, receivePay, locked: !!(accumulate || receivePay) });
     });
     paymentTable1Data = data;
     saveTable1DataToStorage();
     updateTableButtons();
-    if (!anyFilled) showToast('没有需要保存的数据', 'warning');
-    else showToast('收付明细表已保存', 'success');
+    showToast(anyFilled ? '收付明细表已保存' : '没有需要保存的数据', anyFilled ? 'success' : 'warning');
 }
 function setTable1Editable() {
-    const rows = document.querySelectorAll('#table1Body tr');
-    rows.forEach(row => {
-        row.querySelectorAll('input').forEach(inp => { inp.removeAttribute('readonly'); });
+    document.querySelectorAll('#table1Body tr:not(.payment-blank-row)').forEach(row => {
+        const acc = row.querySelector('.col-accumulate');
+        if (acc) acc.removeAttribute('readonly');
         const div = row.querySelector('.col-receive-pay-display');
         if (div) div.onclick = function() { editReceivePay(this); };
     });
@@ -1304,110 +1401,23 @@ function setTable1Editable() {
     saveTable1DataToStorage();
     updateTableButtons();
 }
-function onTable2InputChange(input) {}
-function onTable2RemarkChange(input) {
-    const row = input.closest('tr');
-    const remark = input.value.trim();
-    const records = getFilteredRecords();
-    const rows = document.querySelectorAll('#table2Body tr');
-    const matchedUsers = new Set();
-    rows.forEach(r => { const rem = r.querySelector('.col-remark')?.value.trim() || ''; if (rem && records.find(rec => rec.applicant === rem)) matchedUsers.add(rem); });
-    const remainingUsers = records.filter(r => !matchedUsers.has(r.applicant));
-    let remainingIndex = 0;
-    rows.forEach((r, i) => {
-        const rem = r.querySelector('.col-remark')?.value.trim() || '';
-        let user = '', profit = '';
-        if (rem !== '') {
-            const matched = records.find(rec => rec.applicant === rem);
-            if (matched) { user = matched.applicant; profit = Math.trunc(parseFloat(matched.extractedData.profitLoss || 0)); }
-        } else {
-            if (remainingIndex < remainingUsers.length) {
-                const ru = remainingUsers[remainingIndex];
-                user = ru.applicant;
-                profit = Math.trunc(parseFloat(ru.extractedData.profitLoss || 0));
-                remainingIndex++;
-            }
-        }
-        const userCell = r.querySelector('.col-user');
-        const profitCell = r.querySelector('.col-profit-auto');
-        if (userCell) userCell.textContent = user;
-        if (profitCell) profitCell.innerHTML = profit !== '' ? `<span class="${profit >= 0 ? 'profit-color-positive' : 'profit-color-negative'}">${profit}</span>` : '';
-    });
-    const noVal = row.querySelector('.col-no')?.value.trim() || '';
-    if (noVal) {
-        const rows1 = document.querySelectorAll('#table1Body tr');
-        rows1.forEach(r1 => {
-            const idxInput = r1.querySelector('.col-index');
-            if (idxInput && idxInput.value.trim() === noVal) {
-                const nickInput = r1.querySelector('.col-nick');
-                if (nickInput) nickInput.value = remark;
-                const currentProfitCell = row.querySelector('.col-profit-auto span');
-                if (currentProfitCell) {
-                    const profitInput = r1.querySelector('.col-profit');
-                    if (profitInput) {
-                        profitInput.value = currentProfitCell.textContent.trim();
-                        updateProfitColor(profitInput);
-                        updateRowCalculations(r1);
-                    }
-                }
-            }
-        });
-    }
-}
-function saveTable2Data() {
-    const rows = document.querySelectorAll('#table2Body tr');
-    let anyFilled = false;
-    rows.forEach(row => {
-        const no = row.querySelector('.col-no').value.trim();
-        const remark = row.querySelector('.col-remark').value.trim();
-        if (no || remark) {
-            anyFilled = true;
-            row.querySelector('.col-no').setAttribute('readonly', 'readonly');
-            row.querySelector('.col-remark').setAttribute('readonly', 'readonly');
-        }
-    });
-    saveTable2RowsData();
-    updateTableButtons();
-    if (!anyFilled) showToast('没有需要保存的行', 'warning');
-    else showToast('已保存并锁定有内容的行', 'success');
-}
-function setTable2Editable() {
-    const rows = document.querySelectorAll('#table2Body tr');
-    rows.forEach(row => { row.querySelector('.col-no').removeAttribute('readonly'); row.querySelector('.col-remark').removeAttribute('readonly'); });
-    paymentTable2Rows = paymentTable2Rows.map(r => ({ ...r, locked: false }));
-    saveTable2RowsData();
-    updateTableButtons();
-}
 function updateTableButtons() {
-    const anyLocked1 = document.querySelector('#table1Body input[readonly]') !== null;
+    const anyLocked1 = document.querySelector('#table1Body .col-accumulate[readonly]') !== null;
     const btnEdit1 = document.getElementById('btnEditTable1');
     const btnSave1 = document.getElementById('btnSaveTable1');
     if (btnEdit1) btnEdit1.style.display = anyLocked1 ? 'inline-block' : 'none';
     if (btnSave1) btnSave1.style.display = 'inline-block';
-    const anyLocked2 = document.querySelector('#table2Body input[readonly]') !== null;
-    const btnEdit2 = document.getElementById('btnEditTable2');
-    const btnSave2 = document.getElementById('btnSaveTable2');
-    if (btnEdit2) btnEdit2.style.display = anyLocked2 ? 'inline-block' : 'none';
-    if (btnSave2) btnSave2.style.display = 'inline-block';
 }
 function escapeHtml(text) { const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'}; return String(text).replace(/[&<>"']/g, m => map[m]); }
 function getPaymentData() {
-    const table1Rows = document.querySelectorAll('#table1Body tr');
-    const table1Data = Array.from(table1Rows).map(row => ({
-        indexVal: row.querySelector('.col-index')?.value || '',
-        nick: row.querySelector('.col-nick')?.value || '',
-        accumulate: row.querySelector('.col-accumulate')?.value || '',
-        receivePay: (row.querySelector('.col-receive-pay-display')?.getAttribute('data-raw')) || ''
-    }));
-    return { table1ByDate: getAllTable1Data(), table2: paymentTable2Rows };
+    return { table1ByDate: getAllTable1Data() };
 }
 function applyPaymentData(data) {
     if (!data) return;
     if (data.table1ByDate) { setAllTable1Data(data.table1ByDate); loadTable1Data(); initPaymentTables(); }
-    if (data.table2) { localStorage.setItem('paymentTable2Data', JSON.stringify(data.table2)); paymentTable2Rows = data.table2; initPaymentTables(); }
 }
 async function exportAllData() {
-    if (historyRecords.length === 0 && paymentTable2Rows.length === 0 && Object.keys(getAllTable1Data()).length === 0) { showToast('没有数据可导出！', 'error'); return; }
+    if (historyRecords.length === 0 && Object.keys(getAllTable1Data()).length === 0) { showToast('没有数据可导出！', 'error'); return; }
     const paymentData = getPaymentData();
     const exportObj = { historyRecords, paymentData };
     const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
