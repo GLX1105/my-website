@@ -7,144 +7,206 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: #e8ecf1; color: #333; min-height: 100vh; padding: 0; display: block; }
-        .container { max-width: 100%; width: 100%; margin: 0 auto; display: flex; gap: 15px; padding: 0 8px; }
-        .login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 10000; }
-        .login-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 25px rgba(0,0,0,0.5); text-align: center; width: 350px; }
-        .login-box h2 { color: #2c3e50; margin-bottom: 20px; font-size: 1.5rem; }
-        .login-input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
-        .login-btn { background: linear-gradient(to right, #3498db, #2980b9); color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; margin-top: 15px; transition: all 0.3s; }
-        .login-btn:hover { background: linear-gradient(to right, #2980b9, #2573a7); }
-        .login-error { color: #e74c3c; margin-top: 10px; display: none; }
-        .main-content { flex: 7; min-width: 0; padding-left: 0; }
-        .user-sidebar { flex: 3; background: rgba(255,255,255,0.6); border-radius: 10px; padding: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; margin-right: 0; min-width: 0; }
-        .big-user-card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; margin-bottom: 15px; width: 100%; }
-        .big-card-header { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 10px 14px; font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-        .big-card-content { padding: 12px; max-height: none; overflow-y: visible; }
-        .filter-card { background: #fff; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 3px solid #667eea; }
-        .filter-card .base-date-info { font-size: 0.75rem; color: #7f8c8d; margin-bottom: 10px; display: flex; align-items: center; gap: 4px; }
-        .filter-card .base-date-info strong { color: #3498db; }
+        /* 全局字体与基础色：对齐桌面版 QSS（Microsoft YaHei UI / 13px / #2c3e50） */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI', sans-serif; }
+        body { background: #eef2f6; color: #2c3e50; font-size: 13px; min-height: 100vh; padding: 0; display: block; }
+        /* 滚动条：10px 细条，滑块 #c6d2db（对齐桌面版 QScrollBar） */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-thumb { background: #c6d2db; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a9b8c4; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::selection { background: #aed6f1; }
+        /* 主容器：左侧导航固定 130px，容器整体右移；卡片外边距统一 4px，左右两列间隙 4px */
+        .container { margin-left: 130px; height: 100vh; display: flex; gap: 4px; padding: 4px; align-items: stretch; overflow: hidden; }
+        /* 登录覆盖层：底色用桌面版登录窗渐变（EEF3F8 → D9E2EC → C3D2E2） */
+        .login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #EEF3F8 0%, #D9E2EC 45%, #C3D2E2 100%); display: flex; justify-content: center; align-items: center; z-index: 10000; }
+        /* 白色登录面板：460×430（与桌面版窗口等大），白底四边贴满，内边距 40/48/26 */
+        .login-box { width: 460px; height: 430px; background: #ffffff; border: none; border-radius: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.18); padding: 40px 48px 26px; text-align: center; display: flex; flex-direction: column; }
+        /* 顶部圆形徽标：76×76、蓝底白字 */
+        .login-badge { width: 76px; height: 76px; border-radius: 38px; background: #2980b9; color: #ffffff; font-size: 15px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; flex: 0 0 auto; }
+        .login-title { font-size: 22px; font-weight: 700; color: #2c3e50; }
+        .login-subtitle { font-size: 13px; color: #8fa0b0; margin-top: 6px; margin-bottom: 24px; }
+        .login-input { width: 100%; height: 46px; padding: 0 12px; border: 1px solid #D6E0E8; border-radius: 8px; background: #F7FAFC; font-size: 17px; letter-spacing: 4px; color: #2c3e50; text-align: center; outline: none; }
+        .login-input:focus { border-color: #3498db; background: #ffffff; }
+        .login-error { color: #e74c3c; font-size: 12px; height: 18px; line-height: 18px; margin-top: 8px; display: none; }
+        .login-btn { width: 100%; height: 46px; margin-top: 10px; background: #2980b9; color: #ffffff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; }
+        .login-btn:hover { background: #3498db; }
+        .login-btn:active { background: #2471a3; }
+        .login-version { margin-top: auto; color: #b3c2d0; font-size: 11px; }
+        /* 左侧列：只放历史记录卡片，卡片撑满整列高度（与右侧列底部齐平） */
+        .main-content { flex: 3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+        /* 右侧面板：白底、圆角 8px、内边距 14/12/14（对齐桌面版 SidePanel 14,12,14,14） */
+        .user-sidebar { flex: 2 1 0; min-width: 0; background: #ffffff; border: 1px solid #e1e8ed; border-radius: 8px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+        .big-user-card { background: #ffffff; border: 1px solid #e1e8ed; border-radius: 8px; overflow: hidden; margin-bottom: 0; width: 100%; padding: 10px 12px 12px; flex: 0 0 auto; }
+        /* 卡片标题：桌面版 14px / 700 / #2c3e50，无图标 */
+        .big-card-header { background: transparent; color: #2c3e50; padding: 0 0 8px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+        .big-card-content { padding: 0; max-height: none; overflow-y: visible; }
+        /* 筛选卡：桌面版是透明面板（PlainCard），无底色无边框 */
+        .filter-card { background: transparent; border: none; border-radius: 0; padding: 0; margin-bottom: 0; box-shadow: none; flex: 0 0 auto; }
+        /* 筛选卡第一行：标题「筛选」+ 日期 / 分类 / 用户 三个控件（对齐桌面版 head 行，间距 8px） */
+        .filter-card .filter-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .filter-card .filter-head .section-title { margin: 0; white-space: nowrap; }
+        /* 基于日期行：文案「基于日期：」+ 蓝色加粗日期（含农历） */
+        .filter-card .base-date-info { font-size: 13px; color: #2c3e50; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
+        .filter-card .base-date-info strong { color: #2980b9; font-weight: 700; }
+        /* 天数筛选行：往前 + 输入框（64px）+ 天 + 应用 + 清除 */
         .filter-card .days-input-wrapper { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-        .filter-card .days-input-group { display: flex; align-items: center; gap: 6px; }
-        .filter-card .days-input-group label { font-weight: 600; color: #2c3e50; margin: 0; font-size: 0.82rem; white-space: nowrap; }
-        .filter-card .days-number-input { width: 60px; padding: 5px 6px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 0.85rem; text-align: center; height: 24px; background: white; }
-        .filter-card .days-number-input:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 2px rgba(52,152,219,0.15); }
-        .filter-card .clear-days-btn { background: #fff; color: #7f8c8d; border: 1px solid #d1d5db; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.78rem; transition: all 0.2s; display: flex; align-items: center; gap: 3px; height: 30px; }
-        .filter-card .clear-days-btn:hover { background: #f0f0f0; border-color: #b0b0b0; }
-        .filter-card .days-range-info { font-size: 0.72rem; color: #27ae60; background: #eafaf1; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
-        .filter-card .filter-divider { border: none; border-top: 1px dashed #e1e8f0; margin: 10px 0; }
-        .filter-card .filter-group { display: flex; gap: 10px; flex-wrap: wrap; }
-        .filter-card .filter-item { display: flex; flex-direction: column; gap: 3px; }
-        .filter-card .filter-label { font-size: 0.72rem; color: #7f8c8d; font-weight: 500; }
-        .filter-card .filter-select, .filter-card .filter-date { padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 0.8rem; background: white; min-width: 110px; height: 30px; }
-        .filter-card .filter-date { width: 125px; }
+        .filter-card .days-input-group { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #2c3e50; white-space: nowrap; }
+        .filter-card .days-number-input { width: 64px; padding: 5px 8px; border: 1px solid #d6e0e8; border-radius: 6px; font-size: 13px; text-align: left; height: 28px; background: #fbfdff; color: #2c3e50; }
+        .filter-card .days-number-input:focus { outline: none; border-color: #3498db; }
+        /* 范围提示：桌面版 Hint 样式（12px / #95a5a6，无底色） */
+        .filter-card .days-range-info { font-size: 12px; color: #95a5a6; display: block; margin-bottom: 8px; }
+        .filter-card .filter-divider { border: none; border-top: 1px solid #eef2f6; margin: 8px 0 0; }
+        /* 日期 / 分类 / 用户控件：桌面版 padding 5px 8px、圆角 6px、浅底 #fbfdff */
+        .filter-card .filter-select, .filter-card .filter-date { flex: 1 1 0; min-width: 90px; padding: 5px 8px; border: 1px solid #d6e0e8; border-radius: 6px; font-size: 13px; background: #fbfdff; color: #2c3e50; height: 28px; }
+        .filter-card .filter-date { cursor: pointer; }
         .filter-card .filter-select:focus, .filter-card .filter-date:focus { outline: none; border-color: #3498db; }
-        .label-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-        .label-row label { margin-bottom: 0; white-space: nowrap; }
-        .tag-input-inline { display: inline-flex; align-items: center; gap: 4px; }
-        .tag-input-inline label { font-size: 0.8rem; color: #666; font-weight: 500; margin: 0; white-space: nowrap; }
-        .tag-input-inline .tag-input { width: 65px; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 0.85rem; height: 24px; background: white; }
-        .tag-input-inline .tag-input:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 2px rgba(52,152,219,0.15); }
-        .navbar { background: linear-gradient(135deg, #2c3e50, #34495e); color: white; padding: 10px 20px; margin: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); position: relative; z-index: 100; }
-        .navbar-brand { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px; }
-        .navbar-brand i { font-size: 1.3rem; color: #3498db; }
-        .nav-buttons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        .nav-btn { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.2); padding: 7px 14px; font-size: 0.8rem; font-weight: 500; border-radius: 20px; cursor: pointer; transition: all 0.25s ease; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-        .nav-btn i { font-size: 0.85rem; }
-        .nav-btn:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.4); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        /* Ghost 按钮（桌面版 QPushButton#Ghost）：透明底、灰字、无边框，悬停变蓝 */
+        .btn-ghost { background: transparent; color: #7f8c8d; border: none; border-radius: 6px; padding: 2px 6px; font-size: 13px; cursor: pointer; }
+        .btn-ghost:hover { color: #2980b9; }
+        /* 左侧竖排导航栏（对齐桌面版 Sidebar） */
+        .navbar { position: fixed; top: 0; left: 0; width: 130px; height: 100vh; background: #F4F7F9; border-right: 1px solid #E4EAF0; display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 4px; z-index: 100; overflow-y: auto; }
+        .nav-buttons { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+        /* 导航按钮：最小高度 38px（桌面版 setMinimumHeight(38)），居中、圆角 6px */
+        .nav-btn { width: 100%; background: transparent; color: #2c3e50; border: 1px solid #E1E8ED; border-radius: 6px; padding: 8px 10px; font-size: 13px; font-weight: 500; text-align: center; cursor: pointer; transition: background 0.15s ease; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; min-height: 38px; }
+        .nav-btn i { font-size: 12px; }
+        .nav-btn:hover { background: #EAF0F6; }
+        .nav-btn:active { background: #DFE8F0; }
         .recycle-bin-btn { position: relative; }
-        .recycle-badge { position: absolute; top: -6px; right: -6px; background: #e74c3c; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 2px solid #2c3e50; box-shadow: 0 2px 6px rgba(231,76,60,0.4); }
-        .input-section { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 20px; margin-top: 10px; margin-bottom: 15px; }
-        .section-title { font-size: 1.1rem; color: #2c3e50; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #3498db; display: flex; align-items: center; gap: 8px; }
-        .section-title i { color: #3498db; font-size: 1rem; }
-        .input-group { margin-bottom: 15px; }
-        .input-with-categories { display: flex; gap: 15px; align-items: flex-start; }
-        #orderData { width: 65%; height: 176px; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.9rem; resize: vertical; transition: border-color 0.3s; color: #333; }
-        #orderData:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 2px rgba(52,152,219,0.2); }
-        .category-button-group { display: flex; flex-direction: column; gap: 8px; width: 35%; min-width: 180px; }
-        .category-btn { padding: 8px 12px; border: 2px solid #ddd; border-radius: 6px; background: white; color: #555; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 4px; justify-content: center; }
-        .category-btn:hover { border-color: #3498db; color: #3498db; }
-        .category-btn.active { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-color: #667eea; box-shadow: 0 2px 6px rgba(102,126,234,0.3); }
-        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
-        .btn { padding: 10px 16px; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px; }
-        .btn-primary { background: linear-gradient(to right, #3498db, #2980b9); color: white; box-shadow: 0 2px 6px rgba(52,152,219,0.3); }
-        .btn-primary:hover { background: linear-gradient(to right, #2980b9, #2573a7); box-shadow: 0 4px 8px rgba(52,152,219,0.4); }
+        .recycle-badge { position: absolute; top: -6px; right: -6px; background: #e74c3c; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 2px solid #F4F7F9; }
+        /* 数据录入弹窗：对齐桌面版 InputDialog（760×640 白底卡片，标题「数据录入」） */
+        .input-dialog { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(44,62,80,0.45); display: none; justify-content: center; align-items: center; z-index: 4500; }
+        .input-dialog.active { display: flex; }
+        .input-dialog-card { width: 760px; height: 640px; min-width: 600px; min-height: 480px; background: #ffffff; border: 1px solid #d6e0e8; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+        .input-dialog-head { display: flex; align-items: center; justify-content: space-between; }
+        .input-dialog-head h3 { font-size: 15px; font-weight: 700; color: #2c3e50; }
+        .input-dialog-close { background: transparent; border: none; color: #7f8c8d; cursor: pointer; font-size: 15px; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+        .input-dialog-close:hover { background: #e8eef3; color: #2980b9; }
+        /* 顶部行：报表日期（130px）+ 农历提示 + 右侧开奖号码（170px） */
+        .input-top { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #2c3e50; }
+        .input-top .date-input { width: 130px; }
+        .input-top .lunar-hint { font-size: 12px; color: #7f8c8d; }
+        .input-top .tag-wrap { margin-left: auto; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .input-top .tag-input { width: 170px; padding: 5px 8px; border: 1px solid #d6e0e8; border-radius: 6px; font-size: 13px; background: #fbfdff; color: #2c3e50; }
+        .input-top .tag-input:focus { outline: none; border-color: #3498db; }
+        .section-title { font-size: 15px; font-weight: 700; color: #2c3e50; margin: 0 0 10px; padding: 0; border-bottom: none; display: flex; align-items: center; gap: 6px; }
+        .section-title i { color: #2980b9; font-size: 13px; }
+        /* 文本域与分类按钮：文本框占满剩余宽度，分类按钮竖排 110px、文字左对齐 */
+        .input-with-categories { flex: 1 1 auto; min-height: 0; display: flex; gap: 8px; align-items: stretch; }
+        #orderData { flex: 1 1 auto; min-width: 0; padding: 5px 8px; border: 1px solid #d6e0e8; border-radius: 6px; font-size: 13px; resize: none; color: #2c3e50; background: #fbfdff; font-family: inherit; line-height: 1.5; }
+        #orderData:focus { outline: none; border-color: #3498db; }
+        .category-button-group { display: flex; flex-direction: column; gap: 6px; width: 110px; min-width: 110px; }
+        .category-btn { padding: 8px 10px; border: 1px solid #d6e0e8; border-radius: 6px; background: #ffffff; color: #34495e; font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; }
+        .category-btn:hover { border-color: #3498db; }
+        .category-btn.active { background: #2980b9; color: #ffffff; border-color: #2980b9; }
+        .input-actions { display: flex; gap: 10px; }
+        .input-actions .btn { min-height: 36px; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .btn { padding: 8px 16px; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-primary { background: #2980b9; color: white; box-shadow: none; }
+        .btn-primary:hover { background: #3498db; box-shadow: none; }
         .btn-primary.loading { position: relative; pointer-events: none; opacity: 0.7; }
         .btn-primary.loading::after { content: ""; position: absolute; right: 10px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
-        .btn-secondary { background: linear-gradient(to right, #2ecc71, #27ae60); color: white; box-shadow: 0 2px 6px rgba(46,204,113,0.3); }
-        .btn-secondary:hover { background: linear-gradient(to right, #27ae60, #219653); box-shadow: 0 4px 8px rgba(46,204,113,0.4); }
-        .btn-warning { background: linear-gradient(to right, #e74c3c, #c0392b); color: white; box-shadow: 0 2px 6px rgba(231,76,60,0.3); }
-        .btn-warning:hover { background: linear-gradient(to right, #c0392b, #a93226); box-shadow: 0 4px 8px rgba(231,76,60,0.4); }
-        .message { padding: 10px; border-radius: 6px; margin: 12px 0; text-align: center; font-weight: 500; display: none; font-size: 0.9rem; }
-        .success { background: rgba(46,204,113,0.15); color: #27ae60; border: 1px solid #2ecc71; }
-        .error { background: rgba(231,76,60,0.15); color: #c0392b; border: 1px solid #e74c3c; }
-        .history-section { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 18px; margin-top: 15px; }
-        .history-controls { display: flex; justify-content: space-between; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; align-items: center; }
-        .history-container { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
-        .history-card { background: #f8f9fa; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); overflow: hidden; width: 100%; position: relative; }
-
-        .history-header { background: #2c3e50; color: white; padding: 10px 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
-        .history-time { font-size: 0.75rem; opacity: 0.85; }
-        .delete-btn { background: rgba(231,76,60,0.3); color: white; border: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; }
-        .delete-btn:hover { background: rgba(231,76,60,0.8); }
-        .screenshot-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 0.8rem; }
-        .screenshot-btn:hover { background: rgba(255,255,255,0.4); }
-        .history-body { padding: 12px; }
-        .history-content { font-size: 0.85rem; line-height: 1.5; min-width: 0; }
-        .compensation-card { background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); padding: 10px; margin-top: 8px; border: 1px solid #e1e8f0; }
-        .compensation-header { background: #f1f6fd; color: #2c3e50; padding: 6px 8px; font-weight: 600; border-bottom: 1px solid #e1e8f0; font-size: 0.85rem; border-radius: 4px 4px 0 0; }
-        .compensation-content { padding: 8px; font-family: monospace; white-space: pre-wrap; word-break: break-word; line-height: 1.4; font-size: 1rem; font-weight: 700; color: #2c3e50; }
-        .compensation-amount { color: #e74c3c; font-weight: bold; }
-        .profit-positive { color: #27ae60; font-weight: bold; }
-        .profit-negative { color: #e74c3c; font-weight: bold; }
-        .profit-tag { font-weight: bold; margin-left: 15px; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
-        .pay-me { background-color: rgba(46,204,113,0.2); color: #27ae60; }
-        .pay-you { background-color: rgba(231,76,60,0.2); color: #c0392b; }
-        .user-card { background: white; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); padding: 12px; margin-bottom: 12px; border: 1px solid #eef0f2; width: calc(33.333% - 10px); min-width: 0; display: flex; flex-direction: column; }
+        .btn-secondary { background: #f4f7f9; color: #2c3e50; border: 1px solid #d6e0e8; box-shadow: none; }
+        .btn-secondary:hover { background: #e8eef3; box-shadow: none; }
+        .btn-warning { background: #e74c3c; color: white; box-shadow: none; }
+        .btn-warning:hover { background: #ec7063; box-shadow: none; }
+        .btn-danger { background: #e74c3c; color: white; box-shadow: none; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+        .btn-danger:hover { background: #ec7063; }
+        /* 录入结果提示：桌面版是纯文字提示（13px / 600 / 无底色底框） */
+        .message { padding: 0; border-radius: 0; margin: 12px 0; text-align: left; font-weight: 600; display: none; font-size: 13px; background: transparent; border: none; }
+        .success { color: #27ae60; }
+        .error { color: #e74c3c; }
+        /* 历史记录卡：撑满左侧列高度，卡片内上下留白 12/12，列表区独立滚动 */
+        .history-section { background: #ffffff; border: 1px solid #e1e8ed; border-radius: 8px; box-shadow: none; padding: 12px 14px; margin: 0; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+        .history-controls { display: flex; justify-content: space-between; margin-bottom: 0; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .history-controls .section-title { margin-bottom: 0; }
+        .history-container { display: flex; flex-direction: column; gap: 10px; margin-top: 0; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 6px; padding-bottom: 12px; }
+        .history-card { background: #ffffff; border: 1px solid #e1e8ed; border-radius: 8px; box-shadow: none; overflow: hidden; width: 100%; position: relative; flex: 0 0 auto; }
+        /* 卡片头：对齐桌面版 HistoryCard 头部（勾选框 + 申报人胶囊 + 分类标签 + 日期 + 复制/删除文字按钮） */
+        .history-header { background: transparent; color: #2c3e50; padding: 10px 12px 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-bottom: none; gap: 8px; }
+        .history-header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .history-time { font-size: 12px; color: #7f8c8d; }
+        .history-actions { display: flex; align-items: center; gap: 8px; }
+        /* 复制 / 删除：桌面版是 Ghost 文字按钮（删除为红色字） */
+        .delete-btn { background: transparent; color: #e74c3c; border: none; border-radius: 6px; padding: 2px 6px; cursor: pointer; font-size: 13px; }
+        .delete-btn:hover { color: #c0392b; }
+        .screenshot-btn { background: transparent; color: #7f8c8d; border: none; border-radius: 6px; padding: 2px 6px; cursor: pointer; font-size: 13px; }
+        .screenshot-btn:hover { color: #2980b9; }
+        .history-body { padding: 8px 12px 12px; }
+        /* 开奖号码行：桌面版在卡片底部单独一行（12px / #7f8c8d） */
+        .history-tag { padding: 0 12px 10px; color: #7f8c8d; font-size: 12px; }
+        .history-content { font-size: 13px; line-height: 1.5; min-width: 0; }
+        /* 赔付明细块：与序/下单表格同属一个外框，只保留顶部一条分隔线 */
+        .compensation-card { background: #ffffff; border: none; border-top: 1px solid #E6EDF3; border-radius: 0; box-shadow: none; padding: 9px 12px; margin-top: 0; }
+        .compensation-content { padding: 0; font-family: inherit; white-space: pre-wrap; word-break: break-word; line-height: 1.5; font-size: 13px; font-weight: 400; color: #2c3e50; }
+        /* 赔: 后面的金额：桌面版橙色 #e67e22 */
+        .compensation-amount { color: #e67e22; font-weight: 600; }
+        .profit-positive { color: #27ae60; font-weight: 700; }
+        .profit-negative { color: #e74c3c; font-weight: 700; }
+        /* 付我 / 付你：桌面版是同色文字（前置 3 个空格），无底框 */
+        .profit-tag { font-weight: 600; margin-left: 0; padding: 0; border-radius: 0; font-size: 13px; }
+        .pay-me { background: none; color: #27ae60; }
+        .pay-you { background: none; color: #e74c3c; }
+        .user-card { background: #fbfdff; border-radius: 6px; box-shadow: none; padding: 7px 9px 8px; margin-bottom: 0; border: 1px solid #e8eef3; width: auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
         .user-card:last-child { margin-bottom: 0; }
 
-        .user-card-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 0.85rem; }
-        .user-card-name { font-weight: 600; color: #2c3e50; font-size: 0.95rem; }
-        .user-card-period { font-weight: 600; color: #2980b9; font-size: 0.85rem; }
-        .user-card-category { font-size: 0.8rem; padding: 2px 6px; border-radius: 4px; display: inline-block; }
-        .user-card-tag { font-size: 0.8rem; padding: 2px 8px; border-radius: 4px; display: inline-block; background: rgba(155,89,182,0.15); color: #8e44ad; font-weight: 500; }
-        .user-card-date { font-size: 0.75rem; color: #7f8c8d; }
-        .user-info-row { display: flex; justify-content: space-between; margin: 4px 0; font-size: 0.85rem; }
-        .info-label { font-weight: 500; color: #555; }
-        .info-value { font-weight: 600; color: #2980b9; }
-        .winning-section { margin-top: 8px; }
-        .winning-title { font-weight: 600; color: #2c3e50; margin-bottom: 4px; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; }
-        .winning-item { display: flex; justify-content: space-between; padding: 2px 0; font-size: 0.8rem; }
-        .winning-type { color: #555; }
-        .winning-amount { color: #e74c3c; font-weight: 600; }
-        .profit-loss { font-weight: 600; padding: 2px 5px; border-radius: 3px; font-size: 0.8rem; margin-top: auto; text-align: right; padding-top: 6px; border-top: 1px solid #eee; }
-        .dynamic-table-container { margin-top: 10px; width: 100%; overflow: auto; }
-        .dynamic-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; table-layout: auto; border: 1px solid #e1e8f0; border-radius: 6px; overflow: hidden; }
-        .dynamic-table th, .dynamic-table td { border: 1px solid #e1e8f0; padding: 6px 4px; text-align: center; word-break: break-all; }
-        .dynamic-table th { background: #f1f6fd; font-weight: 600; color: #2c3e50; position: sticky; top: 0; }
-        .dynamic-table tr:nth-child(even) { background-color: #f8fafd; }
-        .serial-number { color: #2980b9; font-weight: 600; }
+        .user-card-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; font-size: 11px; gap: 4px; }
+        .user-card-name { font-weight: 700; color: #2c3e50; font-size: 13px; }
+        .user-card-period { color: #95a5a6; font-size: 11px; }
+        .user-card-category { font-size: 11px; }
+        .user-card-tag { font-size: 11px; color: #e67e22; background: none; padding: 0; border-radius: 0; display: inline-block; font-weight: 400; }
+        .user-card-date { font-size: 11px; color: #95a5a6; }
+        .user-info-row { display: flex; justify-content: space-between; margin: 0; font-size: 11px; }
+        .info-label { font-weight: 400; color: #000000; font-size: 11px; }
+        .info-value { font-weight: 700; color: #2980B9; font-size: 12px; }
+        .winning-section { margin-top: 0; }
+        /* 中奖情况：标题金色 #b7950b，类型标签黑色，金额红色 700（对齐桌面版） */
+        .winning-title { font-weight: 600; color: #b7950b; margin-bottom: 0; font-size: 11px; }
+        .winning-item { display: flex; justify-content: space-between; padding: 0; font-size: 11px; }
+        .winning-type { color: #000000; font-size: 11px; }
+        .winning-amount { color: #E74C3C; font-weight: 700; font-size: 11px; }
+        /* 盈亏行：桌面版是左对齐的纯文字（无底框、无上边框、无图标） */
+        .profit-loss { font-weight: 700; padding: 0; border-radius: 0; font-size: 12px; margin-top: 0; text-align: left; border-top: none; }
+        /* 序/下单表格：外框 #D6E0E8（底边由赔付明细的顶线接上），表头 12px、单元格 4px 2px */
+        .dynamic-table-container { margin-top: 0; width: 100%; overflow: auto; border: 1px solid #D6E0E8; border-bottom: none; }
+        .dynamic-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+        .dynamic-table th, .dynamic-table td { border: none; border-top: 1px solid #ecf0f1; padding: 4px 2px; text-align: center; word-break: break-all; }
+        .dynamic-table th { background: #F2F6FA; font-weight: 600; color: #2C3E50; font-size: 12px; border-top: none; border-bottom: 1px solid #E6EDF3; position: sticky; top: 0; padding: 5px 3px; }
+        /* 序列表头/单元格固定 36px（与桌面版 setFixedWidth(36) 一致） */
+        .dynamic-table th:nth-child(odd), .dynamic-table td:nth-child(odd) { width: 36px; }
+        .dynamic-table td.cell-seq { background: #ffffff; color: #2471A3; font-size: 11px; }
+        .dynamic-table td.cell-amt { background: #ffffff; color: #2c3e50; font-size: 13px; font-weight: 600; }
+        .serial-number { color: #2471A3; font-weight: 400; }
         .order-amount { font-weight: 600; color: #2c3e50; }
         .small-font { font-size: 0.75em; line-height: 1.2; word-break: break-all; }
-        .empty-history { text-align: center; padding: 20px; color: #7f8c8d; font-style: italic; font-size: 0.9rem; }
-        .counter { background: #e74c3c; color: white; border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; margin-left: 5px; }
-        .category-tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
-        .category-macau-up { background: rgba(52,152,219,0.2); color: #2980b9; }
-        .category-macau-down { background: rgba(46,204,113,0.2); color: #27ae60; }
-        .category-guangdong-up { background: rgba(155,89,182,0.2); color: #8e44ad; }
-        .category-guangdong-down { background: rgba(241,196,15,0.2); color: #f39c12; }
+        /* 空状态：桌面版无图标、非斜体，灰字 #bdc3c7 */
+        .empty-history { text-align: center; padding: 18px 0; color: #bdc3c7; font-style: normal; font-size: 13px; }
+        /* 历史条数徽标：浅蓝底深蓝字（桌面版 counter_label） */
+        .counter { background: #eaf4fd; color: #2471a3; border-radius: 9px; padding: 0 8px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; margin-left: 5px; }
+        /* 分类标签：对齐桌面版 category_tag_style（浅底深字 + 1px 边框 + 圆角 10px） */
+        .category-tag { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 12px; font-weight: 600; border: 1px solid transparent; }
+        .category-macau-up { background: #eaf4fd; color: #2980b9; border-color: #aed6f1; }
+        .category-macau-down { background: #eafaf1; color: #27ae60; border-color: #a9dfbf; }
+        .category-guangdong-up { background: #f5eef8; color: #8e44ad; border-color: #d7bde2; }
+        .category-guangdong-down { background: #fef9e7; color: #b7950b; border-color: #f9e79f; }
         .file-input { display: none; }
         .confirm-dialog { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; }
         .confirm-dialog.show { display: flex; opacity: 1; }
         .confirm-content { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); max-width: 500px; width: 90%; text-align: center; transform: translateY(-20px); transition: transform 0.3s ease; }
         .confirm-dialog.show .confirm-content { transform: translateY(0); }
         .confirm-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
-        .confirm-btn { padding: 8px 16px; border: none; border-radius: 4px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
-        .confirm-yes { background: #2ecc71; color: white; }
-        .confirm-no { background: #e74c3c; color: white; }
-        .confirm-cancel { background: #95a5a6; color: white; }
+        /* 确认框按钮：确定=主色蓝（危险操作改红），取消=次要浅灰（对齐桌面版按钮配色习惯） */
+        .confirm-btn { padding: 8px 16px; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .confirm-yes { background: #2980b9; color: #ffffff; }
+        .confirm-yes:hover { background: #3498db; }
+        .confirm-yes.danger { background: #e74c3c; }
+        .confirm-yes.danger:hover { background: #ec7063; }
+        .confirm-no { background: #f4f7f9; color: #2c3e50; border: 1px solid #d6e0e8; }
+        .confirm-no:hover { background: #e8eef3; }
+        .confirm-cancel { background: #f4f7f9; color: #2c3e50; border: 1px solid #d6e0e8; }
+        .confirm-cancel:hover { background: #e8eef3; }
         .import-preview-dialog { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 2000; }
         .import-preview-content { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 25px rgba(0,0,0,0.5); width: 90%; max-width: 700px; max-height: 80vh; overflow-y: auto; text-align: left; }
         .import-preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
@@ -162,80 +224,94 @@
         .status-new { background: rgba(46,204,113,0.2); color: #27ae60; }
         .status-duplicate { background: rgba(231,76,60,0.2); color: #c0392b; }
         .import-preview-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
-        .summary-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .summary-card { background: white; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); padding: 12px; border: 1px solid #eef0f2; display: flex; flex-direction: column; }
-        .summary-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
-        .summary-title { font-weight: 600; color: #2c3e50; font-size: 1rem; }
-        .summary-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-        .summary-table th, .summary-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #eee; }
-        .summary-table th { background: #f1f6fd; font-weight: 600; color: #2c3e50; width: 60%; }
+        /* 汇总 / 账户卡片：与用户卡同一套子卡片样式（#fbfdff 底、#e8eef3 边框、圆角 6px） */
+        .summary-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .summary-card { background: #fbfdff; border-radius: 6px; box-shadow: none; padding: 7px 9px 8px; border: 1px solid #e8eef3; display: flex; flex-direction: column; gap: 3px; }
+        .summary-header { display: block; margin: 0; padding: 0; border-bottom: none; }
+        .summary-title { font-weight: 700; color: #2c3e50; font-size: 12px; }
+        /* 订单总额行：改用 flex 两栏（左黑标签 11px / 右蓝数值 12px 700），不再用带底色的表头单元格 */
+        .summary-table { display: block; width: 100%; border-collapse: collapse; font-size: 11px; }
+        .summary-table tr { display: flex; justify-content: space-between; align-items: center; }
+        .summary-table th, .summary-table td { padding: 0; border: none; background: transparent; text-align: left; }
+        .summary-table th { font-weight: 400; color: #000000; font-size: 11px; width: auto; }
         .summary-table tr:last-child td { border-bottom: none; }
-        .summary-value { font-weight: 600; color: #2980b9; }
+        .summary-value { font-weight: 700; color: #2980B9; font-size: 12px; text-align: right; }
         .summary-profit-positive { color: #27ae60; }
         .summary-profit-negative { color: #e74c3c; }
-        .winning-summary { margin-top: 8px; }
-        .winning-summary-title { font-weight: 600; color: #2c3e50; margin-bottom: 4px; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; }
-        .winning-summary-item { display: flex; justify-content: space-between; padding: 2px 0; font-size: 0.8rem; }
-        .winning-summary-type { color: #555; }
-        .winning-summary-amount { font-weight: 600; color: #e74c3c; }
-        .summary-profit-row { margin-top: auto; padding-top: 8px; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
-        .summary-profit-label { font-weight: 600; color: #2c3e50; }
-        .summary-profit-value { font-weight: 600; font-size: 0.9rem; }
-        #userCardsContainer { display: flex; flex-wrap: wrap; gap: 15px; align-items: stretch; }
-        .my-account-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .history-user-selector { display: flex; align-items: center; gap: 8px; background: #f8f9fa; padding: 6px 12px; border-radius: 6px; }
-        .history-user-select { background: white; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 0.85rem; color: #333; cursor: pointer; min-width: 120px; }
-        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 2000; }
-        .toast { background: white; color: #2c3e50; padding: 12px 20px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; transform: translateX(120%); transition: transform 0.3s ease; }
-        .toast.show { transform: translateX(0); }
-        .toast.success { border-left: 4px solid #2ecc71; }
-        .toast.error { border-left: 4px solid #e74c3c; }
-        .toast.warning { border-left: 4px solid #f39c12; }
-        .toast i { font-size: 1.2rem; }
-        .recycle-panel { position: fixed; top: 0; right: -400px; width: 380px; height: 100vh; background: white; box-shadow: -2px 0 10px rgba(0,0,0,0.1); z-index: 1500; transition: right 0.3s ease; padding: 20px; overflow-y: auto; }
-        .recycle-panel.open { right: 0; }
-        .recycle-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
-        .close-recycle-panel { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #7f8c8d; }
-        .recycle-item { background: #f8f9fa; border-radius: 6px; padding: 10px; margin-bottom: 10px; border: 1px solid #eee; }
-        .recycle-item-header { display: flex; justify-content: space-between; margin-bottom: 5px; }
-        .restore-btn, .delete-permanently-btn { background: none; border: none; cursor: pointer; font-size: 0.8rem; padding: 2px 5px; border-radius: 3px; }
-        .restore-btn { color: #27ae60; }
-        .restore-btn:hover { background: rgba(39,174,96,0.1); }
-        .delete-permanently-btn { color: #e74c3c; }
-        .delete-permanently-btn:hover { background: rgba(231,76,60,0.1); }
-        .batch-operations { background: white; border-radius: 6px; padding: 10px 15px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: none; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .winning-summary { margin-top: 0; }
+        .winning-summary-title { font-weight: 600; color: #b7950b; margin-bottom: 0; font-size: 11px; }
+        .winning-summary-item { display: flex; justify-content: space-between; padding: 0; font-size: 11px; }
+        .winning-summary-type { color: #000000; font-size: 11px; }
+        .winning-summary-amount { font-weight: 700; color: #E74C3C; font-size: 11px; }
+        .summary-profit-row { margin-top: 0; padding-top: 0; border-top: none; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+        .summary-profit-label { font-weight: 400; color: #7f8c8d; font-size: 11px; }
+        .summary-profit-value { font-weight: 700; font-size: 12px; }
+        #userCardsContainer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: stretch; }
+        .my-account-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        /* 选择用户：桌面版只是普通下拉框（宽 150px），无灰底容器 */
+        .history-user-selector { display: flex; align-items: center; gap: 8px; background: transparent; padding: 0; border-radius: 0; font-size: 13px; color: #2c3e50; }
+        .history-user-select { background: #fbfdff; border: 1px solid #d6e0e8; border-radius: 6px; padding: 5px 8px; font-size: 13px; color: #2c3e50; cursor: pointer; width: 150px; min-width: 150px; }
+        /* Toast：对齐桌面版状态栏提示（贴窗口底部、浅灰底 #f4f7f9、灰字 #7f8c8d、12px） */
+        .toast-container { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 9000; }
+        .toast { background: #f4f7f9; color: #7f8c8d; padding: 3px 10px; border-radius: 0; box-shadow: none; margin: 0; display: block; font-size: 12px; transform: none; transition: none; }
+        .toast.show { transform: none; }
+        .toast.success, .toast.error, .toast.warning { border-left: none; }
+        .toast i { display: none; }
+        /* 回收站：对齐桌面版独立窗口（780×600 居中白底卡片，不再用右侧抽屉） */
+        .recycle-panel { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(44,62,80,0.45); z-index: 1500; padding: 0; display: none; justify-content: center; align-items: center; }
+        .recycle-panel.open { display: flex; }
+        .recycle-window { width: 780px; height: 600px; min-width: 560px; min-height: 420px; background: #ffffff; border: 1px solid #d6e0e8; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+        .recycle-panel-header { display: flex; align-items: center; gap: 8px; margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .recycle-panel-header h3 { font-size: 15px; font-weight: 700; color: #2c3e50; }
+        .recycle-count { font-size: 12px; color: #7f8c8d; }
+        .close-recycle-panel { background: none; border: none; font-size: 15px; cursor: pointer; color: #7f8c8d; width: 24px; height: 24px; border-radius: 6px; margin-left: auto; }
+        .close-recycle-panel:hover { background: #e8eef3; color: #2980b9; }
+        .recycle-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+        /* 回收站条目：白底 + #e1e8ed 边框 + 圆角 8px（对齐桌面版每行卡片） */
+        .recycle-item { background: #ffffff; border-radius: 8px; padding: 8px 12px; margin-bottom: 0; border: 1px solid #e1e8ed; }
+        .recycle-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; gap: 10px; }
+        .recycle-item-info { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: #2c3e50; }
+        .recycle-item-name { font-weight: 700; }
+        .recycle-item-deleted { color: #bdc3c7; font-size: 12px; }
+        .recycle-item-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+        .recycle-item-content { margin-top: 8px; }
+        .batch-operations { background: transparent; border-radius: 0; padding: 0; margin-bottom: 0; box-shadow: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .batch-operations.show { display: flex; }
-        .batch-info { font-weight: 600; color: #2c3e50; margin-right: 10px; }
-        .select-all-checkbox { margin-right: 10px; }
-        .history-card-select { position: absolute; top: 8px; left: 8px; z-index: 10; }
-        .recycle-item-select { margin-right: 8px; }
-        .highlight-applicant { color: #ffeb3b !important; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
-        .highlight-category { color: #00ff7f !important; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        .batch-info { font-weight: 400; color: #7f8c8d; margin-right: 0; font-size: 12px; }
+        .select-all-checkbox { margin-right: 0; }
+        .recycle-item-select { margin-right: 0; }
+        .highlight-applicant { color: #2471a3 !important; background: #eaf4fd; border: 1px solid #aed6f1; border-radius: 10px; padding: 1px 9px; font-weight: 600; text-shadow: none; display: inline-flex; align-items: center; gap: 4px; }
+        .highlight-category { text-shadow: none; font-weight: 600; }
         .password-dialog { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 2000; }
-        .password-content { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 25px rgba(0,0,0,0.5); text-align: center; width: 350px; }
-        .password-content h3 { color: #2c3e50; margin-bottom: 20px; }
-        .password-input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
-        .password-btn { background: linear-gradient(to right, #3498db, #2980b9); color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; margin-top: 10px; transition: all 0.3s; }
-        .password-btn:hover { background: linear-gradient(to right, #2980b9, #2573a7); }
-        .password-cancel { background: #95a5a6; }
-        .password-cancel:hover { background: #7f8c8d; }
-        .password-error { color: #e74c3c; margin-top: 10px; display: none; }
-        .storage-indicator { position: fixed; bottom: 20px; right: 20px; background: transparent; color: #2c3e50; padding: 10px 14px; border-radius: 6px; font-size: 0.82rem; z-index: 1000; min-width: 160px; }
-        .storage-row { display: flex; justify-content: space-between; align-items: center; padding: 2px 0; }
-        .storage-label { color: #333; }
-        .storage-value { color: #e74c3c; font-weight: 600; text-align: right; }
-        @media (max-width: 1400px) { .container { flex-direction: column; } .user-sidebar { width: 100%; flex: none; } }
-        @media (max-width: 1200px) { .summary-container, .my-account-container { grid-template-columns: repeat(2, 1fr); } .user-card { width: calc(50% - 8px); } }
+        /* 操作密码弹窗：浏览器没有原生输入框弹窗，用同色系自定义弹窗替代（见清单「不可对齐」项） */
+        .password-content { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); text-align: center; width: 350px; }
+        .password-content h3 { color: #2c3e50; margin-bottom: 12px; font-size: 15px; font-weight: 700; }
+        .password-content p { font-size: 13px; color: #2c3e50; }
+        .password-input { width: 100%; height: 34px; padding: 5px 8px; margin: 10px 0; border: 1px solid #d6e0e8; border-radius: 6px; font-size: 13px; background: #fbfdff; color: #2c3e50; outline: none; }
+        .password-input:focus { border-color: #3498db; background: #ffffff; }
+        .password-btn { background: #2980b9; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; width: 100%; margin-top: 8px; }
+        .password-btn:hover { background: #3498db; }
+        .password-cancel { background: #f4f7f9; color: #2c3e50; border: 1px solid #d6e0e8; }
+        .password-cancel:hover { background: #e8eef3; }
+        .password-error { color: #e74c3c; margin-top: 8px; font-size: 12px; display: none; }
+        /* 侧栏底部统计：随导航栏一起贴在左下角（桌面版行间距 5px、值右对齐红色 11px 700） */
+        .storage-indicator { position: static; margin-top: auto; background: transparent; color: #2c3e50; padding: 0 2px 4px; font-size: 11px; z-index: auto; min-width: 0; width: 100%; }
+        .storage-row { display: flex; justify-content: space-between; align-items: center; padding: 2.5px 0; }
+        .storage-label { color: #5d6d7e; font-size: 11px; }
+        .storage-value { color: #e74c3c; font-weight: 700; font-size: 11px; text-align: right; }
+        @media (max-width: 1400px) { .user-sidebar { flex: 2 1 0; } }
+        @media (max-width: 1200px) { .summary-container, .my-account-container, #userCardsContainer { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 992px) { .input-with-categories { flex-direction: column; } #orderData, .category-button-group { width: 100%; } .category-button-group { flex-direction: row; flex-wrap: wrap; } .category-btn { flex: 1; min-width: 120px; } }
         @media (max-width: 768px) {
-            .btn-group, .navbar, .history-container, .summary-container, .my-account-container { flex-direction: column; }
+            .btn-group, .history-container, .summary-container, .my-account-container, #userCardsContainer { flex-direction: column; }
             .user-card { width: 100%; }
-            .recycle-panel { width: 100%; right: -100%; }
+            .recycle-window { width: 100%; height: 100%; border-radius: 0; }
+            .input-dialog-card { width: 100%; height: 100%; border-radius: 0; }
             .history-controls { flex-direction: column; align-items: flex-start; }
-            .history-user-selector { margin-left: 0; margin-top: 10px; width: 100%; }
-            .dynamic-table th, .dynamic-table td { padding: 3px 2px; font-size: 0.75rem; white-space: nowrap; }
-            .serial-number { font-size: 0.65rem; }
-            .order-amount { font-size: 0.8rem; }
+            .history-user-selector { margin-left: 0; width: 100%; }
+            .dynamic-table th, .dynamic-table td { padding: 3px 2px; font-size: 12px; white-space: nowrap; }
+            .serial-number { font-size: 11px; }
+            .order-amount { font-size: 12px; }
             .payment-dialog { top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; min-width: 100% !important; min-height: 100% !important; border-radius: 0; }
             .payment-dialog-body { padding: 5px; }
             .merged-table-wrapper { display: flex; flex-direction: row; gap: 20px; overflow: auto; }
@@ -253,58 +329,121 @@
         .format-btn { padding: 10px 20px; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
         .format-confirm { background: linear-gradient(to right, #2ecc71, #27ae60); color: white; }
         .format-cancel { background: linear-gradient(to right, #95a5a6, #7f8c8d); color: white; }
-        .payment-dialog { position: fixed; top: 60px; left: 60px; width: 1000px; height: 700px; min-width: 400px; min-height: 300px; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-radius: 8px; z-index: 5000; display: none; flex-direction: column; overflow: hidden; }
+        /* 收付弹窗：尺寸对齐桌面版 1020×640；标题栏为浏览器自制（系统标题栏见清单「不可对齐」项） */
+        .payment-dialog { position: fixed; top: 60px; left: 60px; width: 1020px; height: 640px; min-width: 400px; min-height: 300px; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-radius: 8px; z-index: 5000; display: none; flex-direction: column; overflow: hidden; }
         .payment-dialog.active { display: flex; }
         .payment-dialog-header { background: #2c3e50; color: white; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; cursor: move; user-select: none; }
-        .payment-dialog-header h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+        .payment-dialog-header h3 { font-size: 13px; font-weight: 600; margin: 0; }
         .payment-dialog-actions { display: flex; gap: 8px; }
         .payment-dialog-btn { background: rgba(255,255,255,0.2); border: none; color: white; width: 30px; height: 30px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
         .payment-dialog-btn:hover { background: rgba(255,255,255,0.4); }
-        .payment-dialog-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; padding: 10px; }
-        .merged-table-wrapper { flex: 1; display: flex; flex-direction: row; gap: 20px; overflow: auto; }
-        .payment-table { border-collapse: collapse; font-size: 0.8rem; table-layout: auto; }
-        .payment-table th, .payment-table td { border: 1px solid #d1d5db; padding: 2px 4px; text-align: center; }
-        .payment-table th { background: #f1f6fd; font-weight: 600; color: #2c3e50; position: sticky; top: 0; z-index: 2; }
-        .payment-table input { border: none; background: transparent; text-align: center; font-size: 0.8rem; padding: 2px; outline: none; min-width: 0; width: 100%; }
-        .payment-table input:focus { background: transparent !important; }
+        /* 表体留白 14/10/14/8（对齐桌面版 layout margins） */
+        .payment-dialog-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; padding: 10px 14px 8px; gap: 8px; }
+        .merged-table-wrapper { flex: 1 1 auto; min-height: 0; overflow: auto; }
+        .payment-table { border-collapse: collapse; font-size: 12px; table-layout: fixed; width: 100%; }
+        /* 列宽对齐桌面版：序号56 / 昵称120 / 盈亏96 / 累计104 / 收付占满剩余 / 合计96 / 结余96 */
+        .payment-table th:nth-child(1) { width: 56px; }
+        .payment-table th:nth-child(2) { width: 120px; }
+        .payment-table th:nth-child(3) { width: 96px; }
+        .payment-table th:nth-child(4) { width: 104px; }
+        .payment-table th:nth-child(6) { width: 96px; }
+        .payment-table th:nth-child(7) { width: 96px; }
+        /* 网格线 #eef2f6、单元格内边距 4px 6px、行高 32px（对齐桌面版 QTableWidget） */
+        .payment-table th, .payment-table td { border: 1px solid #eef2f6; padding: 4px 6px; text-align: center; height: 32px; }
+        /* 表头：深蓝底白字（桌面版 QHeaderView::section #3d566e） */
+        .payment-table th { background: #3d566e; font-weight: 600; color: #ffffff; position: sticky; top: 0; z-index: 2; border: none; padding: 6px; }
+        .payment-table input { border: none; background: transparent; text-align: center; font-size: 12px; padding: 2px; outline: none; min-width: 0; width: 100%; }
+        /* 去掉单元格虚线焦点框（focus 时不留 outline） */
+        .payment-table input:focus, .payment-table input:active { background: transparent !important; outline: none !important; box-shadow: none !important; }
+        .payment-table td { outline: none; }
         .payment-table .col-receive-pay-display { cursor: pointer; min-height: 20px; white-space: normal; word-break: break-all; overflow-wrap: break-word; width: 100%; }
-        .payment-table1 .col-receive-pay { min-width: 250px; color: #3498db; font-weight: normal; }
-        .payment-table1 .col-profit, .payment-table1 .col-total, .payment-table1 .col-balance, .payment-table1 .col-accumulate { font-weight: bold; }
-        .payment-table1 th.col-receive-pay { color: #000; font-weight: bold; }
-        .section-title-row th { background: #e8f0fe; font-weight: 700; text-align: left; padding: 6px 8px; }
+        /* 收付列：桌面版整格按合计正负着色（不逐数字着色） */
+        .payment-table1 td.col-receive-pay { min-width: 250px; color: #2c3e50; font-weight: normal; }
+        .payment-table1 .col-receive-pay-display.profit-color-positive { color: #27ae60; }
+        .payment-table1 .col-receive-pay-display.profit-color-negative { color: #e74c3c; }
+        /* 盈亏 / 累计 / 收付合计 / 结余：桌面版只用颜色区分，不加粗 */
+        .payment-table1 .col-profit, .payment-table1 .col-total, .payment-table1 .col-balance, .payment-table1 .col-accumulate { font-weight: 400; }
+        /* 单元格选中高亮：浅蓝底 + 深色字 */
+        .payment-table td.cell-selected { background: #eaf4fd; color: #2c3e50; }
+        .payment-table td.cell-selected input, .payment-table td.cell-selected div { color: #2c3e50; }
+        #paymentTable1 *:focus { outline: none !important; }
+        .payment-table1 .col-accumulate { cursor: default; }
         .resize-handle { position: absolute; bottom: 0; right: 0; width: 20px; height: 20px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, #ccc 50%); }
         .payment-dialog.fullscreen { top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; min-width: 100% !important; min-height: 100% !important; border-radius: 0; }
         .profit-color-positive { color: #27ae60; }
         .profit-color-negative { color: #e74c3c; }
-        .btn-small { padding: 3px 8px; font-size: 0.75rem; border-radius: 4px; border: 1px solid #ccc; background: white; cursor: pointer; }
-        .btn-small:hover { background: #f0f0f0; }
-        .payment-blank-row td { height: 10px; padding: 0; border-left: none; border-right: none; background: transparent; }
+        /* 分组空行：高 14px、浅灰底（对齐桌面版 setRowHeight(14) + #f8f9fa） */
+        .payment-blank-row td { height: 14px; padding: 0; border-left: none; border-right: none; background: #f8f9fa; user-select: none; -webkit-user-select: none; }
+        .payment-blank-row { cursor: default; }
         .col-receive-pay-cell { position: relative; }
-        .col-receive-pay-edit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; padding: 2px; border: 1px solid #3498db; border-radius: 3px; background: #fff; text-align: center; }
-        .payment-table1 .col-seq { text-align: center; color: #2c3e50; font-weight: 600; }
-        .payment-table1 .col-nick { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; font-weight: 600; border: none; background: transparent; text-align: center; }
-        .payment-table1 td:nth-child(2) { white-space: nowrap; }
+        .col-receive-pay-edit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; padding: 2px; border: 1px solid #3498db; border-radius: 3px; background: #fff; text-align: center; outline: none; }
+        /* 序号列：桌面版为普通居中文本（#2c3e50，不加粗） */
+        .payment-table1 .col-seq { text-align: center; color: #2c3e50; font-weight: 400; background: #ffffff; }
+        .payment-table1 .col-nick { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; font-weight: 400; border: none; background: transparent; text-align: center; }
+        /* 列宽对齐桌面版：序号 56 / 昵称 120 / 盈亏 96 / 累计 104 / 收付合计 96 / 结余 96（收付列自适应） */
+        .payment-table1 th:nth-child(1), .payment-table1 td:nth-child(1) { width: 56px; }
+        .payment-table1 th:nth-child(2), .payment-table1 td:nth-child(2) { white-space: nowrap; width: 120px; min-width: 120px; max-width: 120px; }
+        .payment-table1 th:nth-child(3), .payment-table1 td:nth-child(3) { width: 96px; }
+        .payment-table1 th:nth-child(4), .payment-table1 td:nth-child(4) { width: 104px; }
+        .payment-table1 th:nth-child(6), .payment-table1 td:nth-child(6) { width: 96px; }
+        .payment-table1 th:nth-child(7), .payment-table1 td:nth-child(7) { width: 96px; }
+        /* 收付表底部单行栏：提示 + 撤销/截图按钮 + 保存状态 */
+        .payment-footer { flex: 0 0 auto; height: 28px; display: flex; align-items: center; gap: 8px; }
+        .payment-footer .payment-hint { color: #95a5a6; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .payment-footer .payment-footer-spacer { flex: 1 1 auto; }
+        .pay-mini-btn { height: 24px; padding: 0 10px; font-size: 12px; color: #2c3e50; background: #f4f7f9; border: 1px solid #d6e0e8; border-radius: 6px; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+        .pay-mini-btn:hover { background: #e8eef3; }
+        .pay-mini-btn:disabled { color: #b8ccd8; cursor: not-allowed; }
+        .payment-save-status { font-size: 12px; color: #27ae60; white-space: nowrap; }
+        .payment-undo-status { font-size: 12px; color: #e67e22; white-space: nowrap; }
+        /* ===== 日期输入框 + 自写农历日历弹层 ===== */
+        .date-selector-container { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+        .date-selector-container label { font-size: 13px; color: #2c3e50; display: inline-flex; align-items: center; gap: 4px; }
+        .date-input { width: 140px; padding: 5px 8px; border: 1px solid #d6e0e8; border-radius: 6px; font-size: 13px; background: #fbfdff; color: #2c3e50; cursor: pointer; }
+        .date-input:focus, .filter-card .filter-date:focus { outline: none; border-color: #3498db; }
+        .lunar-picker { position: fixed; z-index: 6000; width: 306px; background: #ffffff; border: 1px solid #d6e0e8; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 8px; display: none; user-select: none; }
+        .lunar-picker.show { display: block; }
+        .lunar-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 2px 2px 8px; }
+        .lunar-picker-title { flex: 1 1 auto; text-align: center; font-size: 13px; font-weight: 700; color: #2c3e50; }
+        .lunar-picker-title small { display: block; font-size: 11px; font-weight: 500; color: #95a5a6; margin-top: 2px; }
+        .lunar-nav-btn { width: 24px; height: 24px; border: 1px solid #d6e0e8; background: #f4f7f9; border-radius: 6px; cursor: pointer; color: #2c3e50; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+        .lunar-nav-btn:hover { background: #e8eef3; }
+        .lunar-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 2px; }
+        .lunar-week span { text-align: center; font-size: 11px; color: #95a5a6; padding: 2px 0; }
+        .lunar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+        .lunar-cell { height: 40px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; line-height: 1.1; }
+        .lunar-cell:hover { background: #EAF0F6; }
+        .lunar-cell .lunar-day { font-size: 13px; font-weight: 600; color: #2c3e50; }
+        .lunar-cell .lunar-sub { font-size: 10px; color: #93a2b1; margin-top: 1px; }
+        .lunar-cell.out-month .lunar-day { color: #c3ccd5; font-weight: 400; }
+        .lunar-cell.out-month .lunar-sub { color: #d5dbe2; }
+        .lunar-cell.today .lunar-day { color: #2980b9; }
+        .lunar-cell.selected { background: #2980B9; }
+        .lunar-cell.selected .lunar-day { color: #ffffff; }
+        .lunar-cell.selected .lunar-sub { color: #d6e8f8; }
     </style>
 </head>
 <body>
-<!-- 登录覆盖层 -->
+<!-- 登录覆盖层（对齐桌面版 LoginDialog：460×430 白底面板、圆形徽标、22px 标题） -->
 <div class="login-overlay" id="loginOverlay">
     <div class="login-box">
-        <h2><i class="fas fa-lock"></i> 系统访问受限</h2>
-        <p>请输入访问密码以继续使用订单报表系统</p>
-        <input type="password" id="accessPassword" class="login-input" placeholder="输入访问密码">
-        <div class="login-error" id="loginError">密码错误，请重试！</div>
+        <div class="login-badge">订单报表</div>
+        <div class="login-title">订单报表系统</div>
+        <div class="login-subtitle">请输入访问密码</div>
+        <input type="password" id="accessPassword" class="login-input" placeholder="访问密码">
+        <div class="login-error" id="loginError">密码错误，请重试</div>
         <button class="login-btn" onclick="checkAccessPassword()">进入系统</button>
+        <div class="login-version">v1.0.0</div>
     </div>
 </div>
-<!-- 密码弹窗 -->
+<!-- 密码弹窗（对齐桌面版清空操作 QInputDialog 的标题「操作验证」） -->
 <div class="password-dialog" id="passwordDialog">
     <div class="password-content">
-        <h3><i class="fas fa-shield-alt"></i> 操作需要密码验证</h3>
-        <p id="passwordPromptText">请输入操作密码</p>
+        <h3>操作验证</h3>
+        <p id="passwordPromptText">请输入密码</p>
         <input type="password" id="operationPassword" class="password-input" placeholder="输入密码">
-        <div class="password-error" id="passwordError">密码错误，请重试！</div>
-        <button class="password-btn" id="passwordSubmitBtn" onclick="verifyOperationPassword()">确认</button>
+        <div class="password-error" id="passwordError">密码错误，请重试</div>
+        <button class="password-btn" id="passwordSubmitBtn" onclick="verifyOperationPassword()">确定</button>
         <button class="password-btn password-cancel" onclick="closePasswordDialog()">取消</button>
     </div>
 </div>
@@ -334,17 +473,10 @@
 </div>
 <!-- Toast 容器 -->
 <div class="toast-container" id="toastContainer"></div>
-<!-- 存储指示器 -->
-<div class="storage-indicator" id="storageIndicator">
-    <div class="storage-row"><span class="storage-label">今日数量:</span><span class="storage-value" id="storageTodayCount">0</span></div>
-    <div class="storage-row"><span class="storage-label">全部数量:</span><span class="storage-value" id="storageTotalCount">0</span></div>
-    <div class="storage-row"><span class="storage-label">已用空间:</span><span class="storage-value" id="storageUsed">0KB</span></div>
-    <div class="storage-row"><span class="storage-label">剩余空间:</span><span class="storage-value" id="storageFree">50MB</span></div>
-</div>
 <!-- 收付弹窗 -->
 <div class="payment-dialog" id="paymentDialog">
     <div class="payment-dialog-header" id="paymentDialogHeader">
-        <h3><i class="fas fa-hand-holding-usd"></i> 收付管理</h3>
+        <h3 id="paymentDialogTitle">收付明细表</h3>
         <div class="payment-dialog-actions">
             <button class="payment-dialog-btn" onclick="toggleFullscreenPayment()" title="全屏/还原"><i class="fas fa-expand"></i></button>
             <button class="payment-dialog-btn" onclick="closePaymentDialog()" title="关闭"><i class="fas fa-times"></i></button>
@@ -357,83 +489,109 @@
                 <tbody id="table1Body"></tbody>
             </table>
         </div>
+        <!-- 底部单行栏：提示 + 状态 + 截图/撤销按钮（按钮顺序对齐桌面版：截图在前、撤销在后） -->
+        <div class="payment-footer">
+            <span class="payment-hint">提示：累计与收付修改后立即自动保存，可撤销上次修改。</span>
+            <span class="payment-undo-status" id="paymentUndoStatus"></span>
+            <span class="payment-footer-spacer"></span>
+            <button class="pay-mini-btn" id="btnShotTable1" onclick="screenshotPaymentTable()">截图</button>
+            <button class="pay-mini-btn" id="btnUndoTable1" onclick="undoLastTable1Edit()" disabled>撤销上次修改</button>
+            <span class="payment-save-status" id="paymentSaveStatus"></span>
+        </div>
     </div>
     <div class="resize-handle" id="resizeHandle"></div>
 </div>
-<!-- 导航栏 -->
+<!-- 左侧导航栏（竖排，顺序对齐桌面版：录入 → 收付 → 导入订单 → 导出订单 → 导入数据 → 导出数据 → 回收站 → 清空） -->
 <div class="navbar" id="mainNavbar" style="display: none;">
-    <div class="navbar-brand"><i class="fas fa-file-invoice-dollar"></i><span>订单报表系统</span></div>
     <div class="nav-buttons">
-        <button class="nav-btn" onclick="openPaymentDialog()"><i class="fas fa-hand-holding-usd"></i> 收付</button>
-        <button class="nav-btn" onclick="document.getElementById('fileInput').click()"><i class="fas fa-file-import"></i> 导入订单</button>
-        <button class="nav-btn" onclick="showFormatSelector()"><i class="fas fa-file-export"></i> 导出订单</button>
-        <button class="nav-btn" onclick="importAllData()"><i class="fas fa-database"></i> 导入数据</button>
-        <button class="nav-btn" onclick="exportAllData()"><i class="fas fa-download"></i> 导出数据</button>
-        <button class="nav-btn" onclick="DataFile.connect()"><i class="fas fa-folder-open"></i> 数据文件<span id="dataFileState" style="margin-left:4px;font-size:0.72rem;opacity:0.85;">未连接</span></button>
-        <button class="nav-btn" onclick="DataFile.saveAs()"><i class="fas fa-hdd"></i> 存为文件</button>
-        <button class="nav-btn recycle-bin-btn" onclick="toggleRecyclePanel()"><i class="fas fa-trash-restore"></i> 回收站<span class="recycle-badge" id="recycleBadge">0</span></button>
-        <button class="nav-btn" onclick="requestClearPassword()"><i class="fas fa-trash-alt"></i> 清空</button>
+        <button class="nav-btn" onclick="openInputDialog()">录入</button>
+        <button class="nav-btn" onclick="openPaymentDialog()">收付</button>
+        <button class="nav-btn" onclick="document.getElementById('fileInput').click()">导入订单</button>
+        <button class="nav-btn" onclick="showFormatSelector()">导出订单</button>
+        <button class="nav-btn" onclick="importAllData()">导入数据</button>
+        <button class="nav-btn" onclick="exportAllData()">导出数据</button>
+        <button class="nav-btn" onclick="DataFile.saveAs()">存为文件</button>
+        <button class="nav-btn recycle-bin-btn" id="recycleNavBtn" onclick="toggleRecyclePanel()">回收站<span class="recycle-badge" id="recycleBadge">0</span></button>
+        <button class="nav-btn" onclick="requestClearPassword()">清空</button>
+    </div>
+    <!-- 底部四项统计（贴侧栏底部，右对齐，红色数值；文案与桌面版一致，不带冒号） -->
+    <div class="storage-indicator" id="storageIndicator">
+        <div class="storage-row"><span class="storage-label">今日数量</span><span class="storage-value" id="storageTodayCount">0</span></div>
+        <div class="storage-row"><span class="storage-label">全部数量</span><span class="storage-value" id="storageTotalCount">0</span></div>
+        <div class="storage-row"><span class="storage-label">已用空间</span><span class="storage-value" id="storageUsed">0KB</span></div>
+        <div class="storage-row"><span class="storage-label">剩余空间</span><span class="storage-value" id="storageFree">50MB</span></div>
     </div>
 </div>
-<!-- 主容器 -->
-<div class="container" id="mainContainer" style="display: none;">
-    <div class="main-content">
-        <div class="input-section">
-            <h2 class="section-title"><i class="fas fa-edit"></i> 数据录入</h2>
-            <div class="date-selector-container"><label for="reportDate"><i class="fas fa-calendar-alt"></i> 报表日期：</label><input type="date" id="reportDate" class="date-input"></div>
-            <div class="input-group">
-                <div class="label-row"><label for="orderData">订单数据录入</label><span class="tag-input-inline"><label for="customTag">开奖号码：</label><input type="text" id="customTag" class="tag-input" placeholder="" autocomplete="off"></span></div>
-                <div class="input-with-categories">
-                    <textarea id="orderData"></textarea>
-                    <div class="category-button-group">
-                        <button class="category-btn" data-category="澳门上家" onclick="selectCategory(this, '澳门上家')"><i class="fas fa-arrow-up"></i> 澳门上家</button>
-                        <button class="category-btn active" data-category="澳门下家" onclick="selectCategory(this, '澳门下家')"><i class="fas fa-arrow-down"></i> 澳门下家</button>
-                        <button class="category-btn" data-category="粤港上家" onclick="selectCategory(this, '粤港上家')"><i class="fas fa-arrow-up"></i> 粤港上家</button>
-                        <button class="category-btn" data-category="粤港下家" onclick="selectCategory(this, '粤港下家')"><i class="fas fa-arrow-down"></i> 粤港下家</button>
-                    </div>
-                </div>
-            </div>
-            <div class="message success" id="successMsg"><i class="fas fa-check-circle"></i> 报表已成功保存！</div>
-            <div class="message error" id="errorMsg"><i class="fas fa-exclamation-circle"></i> 未找到"订单金额明细："或"="，请按格式输入！</div>
-            <div class="btn-group">
-                <button class="btn btn-primary" id="saveBtn" onclick="saveRecord()"><i class="fas fa-save"></i> 保存报表</button>
-                <button class="btn btn-secondary" onclick="clearInput()"><i class="fas fa-broom"></i> 清空输入</button>
+<!-- 数据录入弹窗（对齐桌面版 InputDialog：独立弹窗、760×640、标题「数据录入」） -->
+<div class="input-dialog" id="inputDialog">
+    <div class="input-dialog-card">
+        <div class="input-dialog-head"><h3>数据录入</h3><button class="input-dialog-close" onclick="closeInputDialog()" title="关闭"><i class="fas fa-times"></i></button></div>
+        <div class="input-top">
+            <label for="reportDate">报表日期：</label>
+            <input type="text" id="reportDate" class="date-input" readonly autocomplete="off">
+            <span class="lunar-hint" id="reportDateLunar"></span>
+            <span class="tag-wrap"><label for="customTag">开奖号码：</label><input type="text" id="customTag" class="tag-input" placeholder="可选" autocomplete="off"></span>
+        </div>
+        <div class="input-with-categories">
+            <textarea id="orderData" placeholder="粘贴订单原文，支持一次粘贴多单（按分类词或“申报人：”自动拆分）"></textarea>
+            <div class="category-button-group">
+                <button class="category-btn" data-category="澳门上家" onclick="selectCategory(this, '澳门上家')">澳门上家</button>
+                <button class="category-btn active" data-category="澳门下家" onclick="selectCategory(this, '澳门下家')">澳门下家</button>
+                <button class="category-btn" data-category="粤港上家" onclick="selectCategory(this, '粤港上家')">粤港上家</button>
+                <button class="category-btn" data-category="粤港下家" onclick="selectCategory(this, '粤港下家')">粤港下家</button>
             </div>
         </div>
+        <div class="message success" id="successMsg">报表已成功保存！</div>
+        <div class="message error" id="errorMsg">未找到"订单金额明细："或"="，请按格式输入！</div>
+        <div class="input-actions">
+            <button class="btn btn-primary" id="saveBtn" onclick="saveRecord()"><i class="fas fa-save"></i> 保存报表</button>
+            <button class="btn btn-secondary" onclick="clearInput()"><i class="fas fa-broom"></i> 清空输入</button>
+        </div>
+    </div>
+</div>
+<!-- 主容器（左侧只放历史记录卡片，录入已改为弹窗） -->
+<div class="container" id="mainContainer" style="display: none;">
+    <div class="main-content">
         <div class="history-section">
             <div class="history-controls">
-                <h2 class="section-title"><i class="fas fa-history"></i> 历史记录 <span class="counter" id="recordCounter">0</span></h2>
-                <div class="history-user-selector"><label for="historyUserFilter"><i class="fas fa-user"></i> 选择用户：</label><select id="historyUserFilter" class="history-user-select"><option value="">所有用户</option></select></div>
+                <h2 class="section-title">历史记录 <span class="counter" id="recordCounter">0</span></h2>
+                <div class="history-user-selector"><label for="historyUserFilter">选择用户：</label><select id="historyUserFilter" class="history-user-select"><option value="">所有用户</option></select></div>
             </div>
-            <div class="batch-operations" id="historyBatchOperations"><span class="batch-info">已选择 <span id="selectedCount">0</span> 项</span><input type="checkbox" class="select-all-checkbox" id="selectAllHistory" onchange="toggleSelectAll('history')"><label for="selectAllHistory">全选</label><button class="btn btn-danger" onclick="batchDelete('history')"><i class="fas fa-trash"></i> 批量删除</button><button class="btn btn-warning" onclick="batchMoveToRecycle('history')"><i class="fas fa-trash-alt"></i> 批量移至回收站</button></div>
-            <div class="history-container" id="historyContainer"><div class="empty-history"><i class="fas fa-clock" style="font-size: 2.5rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>暂无历史记录，请先录入并保存订单数据</p></div></div>
+            <!-- 批量操作行：桌面版常显（已选择 N 项 + 全选 + 批量删除） -->
+            <div class="batch-operations" id="historyBatchOperations"><span class="batch-info">已选择 <span id="selectedCount">0</span> 项</span><input type="checkbox" class="select-all-checkbox" id="selectAllHistory" onchange="toggleSelectAll('history')"><label for="selectAllHistory">全选</label><button class="btn btn-secondary" onclick="batchDelete('history')">批量删除</button><button class="btn btn-secondary" onclick="batchMoveToRecycle('history')">批量移至回收站</button></div>
+            <div class="history-container" id="historyContainer"><div class="empty-history">暂无记录</div></div>
         </div>
     </div>
     <div class="user-sidebar">
         <div class="filter-card">
-            <div class="base-date-info"><i class="fas fa-calendar-check"></i><span>基于日期：<strong id="baseDateDisplay">-</strong></span></div>
+            <div class="filter-head">
+                <h2 class="section-title">筛选</h2>
+                <input type="text" id="dateFilter" class="filter-date" readonly autocomplete="off" onchange="applyFilters()">
+                <select id="categoryFilter" class="filter-select" onchange="applyFilters()"><option value="">所有分类</option><option value="澳门上家">澳门上家</option><option value="澳门下家">澳门下家</option><option value="粤港上家">粤港上家</option><option value="粤港下家">粤港下家</option></select>
+                <select id="userFilter" class="filter-select" onchange="applyFilters()"><option value="">所有用户</option></select>
+            </div>
+            <div class="base-date-info"><span>基于日期：</span><strong id="baseDateDisplay">-</strong></div>
             <div class="days-input-wrapper">
-                <div class="days-input-group"><label><i class="fas fa-hourglass-half"></i> 往前</label><input type="text" id="daysForwardInput" class="days-number-input" inputmode="numeric" value=""><span>天</span></div>
-                <button class="clear-days-btn" onclick="clearDaysFilter()"><i class="fas fa-times"></i> 清除</button>
+                <div class="days-input-group"><label for="daysForwardInput">往前</label><input type="text" id="daysForwardInput" class="days-number-input" inputmode="numeric" placeholder="天数"><span>天</span></div>
+                <button class="btn btn-secondary" onclick="applyDaysFilter()">应用</button>
+                <button class="btn-ghost" onclick="clearDaysFilter()">清除</button>
             </div>
-            <div class="days-range-info" id="daysRangeInfo">请输入天数筛选</div>
+            <div class="days-range-info" id="daysRangeInfo">未启用天数筛选</div>
             <hr class="filter-divider">
-            <div class="filter-group">
-                <div class="filter-item"><label class="filter-label">日期</label><input type="date" id="dateFilter" class="filter-date" onchange="applyFilters()"></div>
-                <div class="filter-item"><label class="filter-label">分类</label><select id="categoryFilter" class="filter-select" onchange="applyFilters()"><option value="">所有分类</option><option value="澳门上家">澳门上家</option><option value="澳门下家">澳门下家</option><option value="粤港上家">粤港上家</option><option value="粤港下家">粤港下家</option></select></div>
-                <div class="filter-item"><label class="filter-label">用户</label><select id="userFilter" class="filter-select" onchange="applyFilters()"><option value="">所有用户</option></select></div>
-            </div>
         </div>
-        <div class="big-user-card"><div class="big-card-header"><i class="fas fa-user-circle"></i> 用户信息和中奖情况</div><div class="big-card-content" id="userCardsContainer"><div class="empty-history"><i class="fas fa-user-friends" style="font-size: 2rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>暂无用户数据</p></div></div></div>
-        <div class="big-user-card"><div class="big-card-header"><i class="fas fa-chart-bar"></i> 全部汇总</div><div class="big-card-content" id="summaryContainer"><div class="empty-history"><i class="fas fa-chart-pie" style="font-size: 2rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>暂无汇总数据</p></div></div></div>
-        <div class="big-user-card"><div class="big-card-header"><i class="fas fa-calculator"></i> 我的账户</div><div class="big-card-content"><div class="my-account-container" id="myAccountContainer"><div class="empty-history"><i class="fas fa-coins" style="font-size: 2rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>暂无账户数据</p></div></div></div></div>
+        <div class="big-user-card"><div class="big-card-header">用户信息和中奖情况</div><div class="big-card-content" id="userCardsContainer"><div class="empty-history">没有找到匹配的用户</div></div></div>
+        <div class="big-user-card"><div class="big-card-header">全部汇总</div><div class="big-card-content" id="summaryContainer"><div class="empty-history">暂无汇总数据</div></div></div>
+        <div class="big-user-card"><div class="big-card-header">我的账户</div><div class="big-card-content"><div class="my-account-container" id="myAccountContainer"><div class="empty-history">暂无账户数据</div></div></div></div>
     </div>
 </div>
 <!-- 回收站侧边栏 -->
+<!-- 回收站窗口（对齐桌面版 RecycleDialog：780×600 居中窗口、常显批量行） -->
 <div class="recycle-panel" id="recyclePanel">
-    <div class="recycle-panel-header"><h3><i class="fas fa-trash-restore"></i> 回收站</h3><button class="close-recycle-panel" onclick="toggleRecyclePanel()"><i class="fas fa-times"></i></button></div>
-    <div class="batch-operations" id="recycleBatchOperations"><span class="batch-info">已选择 <span id="recycleSelectedCount">0</span> 项</span><input type="checkbox" class="select-all-checkbox" id="selectAllRecycle" onchange="toggleSelectAll('recycle')"><label for="selectAllRecycle">全选</label><button class="btn btn-secondary" onclick="batchRestore('recycle')"><i class="fas fa-undo"></i> 批量恢复</button><button class="btn btn-danger" onclick="batchDeletePermanent('recycle')"><i class="fas fa-trash"></i> 批量永久删除</button></div>
-    <div id="recycleItemsContainer"><div class="empty-history"><i class="fas fa-trash" style="font-size: 2rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>回收站为空</p></div></div>
+    <div class="recycle-window">
+        <div class="recycle-panel-header"><h3>回收站</h3><span class="recycle-count" id="recycleCount">共 0 条</span><button class="close-recycle-panel" onclick="toggleRecyclePanel()" title="关闭"><i class="fas fa-times"></i></button></div>
+        <div class="batch-operations" id="recycleBatchOperations"><span class="batch-info">已选择 <span id="recycleSelectedCount">0</span> 项</span><input type="checkbox" class="select-all-checkbox" id="selectAllRecycle" onchange="toggleSelectAll('recycle')"><label for="selectAllRecycle">全选</label><button class="btn btn-secondary" onclick="batchRestore('recycle')">批量恢复</button><button class="btn btn-danger" onclick="batchDeletePermanent('recycle')">批量永久删除</button></div>
+        <div class="recycle-list" id="recycleItemsContainer"><div class="empty-history">回收站为空</div></div>
+    </div>
 </div>
 <!-- 文件选择器 -->
 <input type="file" id="fileInput" class="file-input" accept=".txt,.csv,.json" onchange="importData(event)">
@@ -452,6 +610,8 @@
 <div class="confirm-dialog" id="duplicateDialog">
     <div class="confirm-content"><h3>发现重复录入</h3><p id="duplicateMessage">检测到相同日期、相同申报人的相似订单记录。</p><div class="confirm-buttons"><button class="confirm-btn confirm-yes" onclick="forceSaveRecord()"><i class="fas fa-save"></i> 强制保存</button><button class="confirm-btn confirm-cancel" onclick="hideDuplicateDialog()"><i class="fas fa-edit"></i> 修改后再存</button><button class="confirm-btn confirm-no" onclick="hideDuplicateDialog()"><i class="fas fa-times"></i> 取消保存</button></div></div>
 </div>
+<!-- 农历日历弹层（两个日期框共用，动态定位到触发输入框下方） -->
+<div class="lunar-picker" id="lunarPicker"></div>
 <!-- 主体脚本 -->
 <script>
 function getPeriodFromDate(dateStr) {
@@ -460,6 +620,74 @@ function getPeriodFromDate(dateStr) {
     const start = new Date(year, 0, 0);
     const dayOfYear = Math.floor((date - start) / (24 * 60 * 60 * 1000));
     return String(dayOfYear).padStart(2, '0') + '期';
+}
+/* ========== 中奖类型归一 + 固定排序（只影响界面显示，原始数据与导出保持不变） ========== */
+const CN_NUM_VALUE = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
+// 平字辈等常见同义写法，直接映射成固定名字
+const WINNING_ALIAS = {
+    '平特肖': '平特肖', '平特一肖': '平特肖', '平特1肖': '平特肖',
+    '平特肖带主肖': '平特肖带主肖', '平特一肖带主肖': '平特肖带主肖', '平特1肖带主肖': '平特肖带主肖', '平特肖主肖': '平特肖带主肖',
+    '平特尾': '平特尾', '平尾': '平特尾',
+    '平特尾零尾': '平特尾零尾', '平尾零尾': '平特尾零尾', '平特尾带零尾': '平特尾零尾', '平尾带零尾': '平特尾零尾'
+};
+// 汉字数字转阿拉伯数字（支持「五」「十二」「二十三」等写法）
+function cnNumToArabic(text) {
+    return String(text).replace(/[一二三四五六七八九十]+/g, function (seg) {
+        if (seg.indexOf('十') === -1) {
+            return seg.split('').map(function (ch) { return CN_NUM_VALUE[ch] || ''; }).join('');
+        }
+        const parts = seg.split('十');
+        const tens = parts[0] ? (CN_NUM_VALUE[parts[0]] || 0) : 1;
+        const ones = parts[1] ? (CN_NUM_VALUE[parts[1]] || 0) : 0;
+        return String(tens * 10 + ones);
+    });
+}
+// 中奖类型归一：统一同义写法（如 平特一肖 → 平特肖、二连肖 → 2连肖）
+function normalizeWinningType(name) {
+    let text = String(name == null ? '' : name).replace(/\s+/g, '');
+    if (!text) return text;
+    if (Object.prototype.hasOwnProperty.call(WINNING_ALIAS, text)) return WINNING_ALIAS[text];
+    text = cnNumToArabic(text);
+    // 「连尾零尾」补「带」→ 连尾带零尾；「连肖主肖」补「带」→ 连肖带主肖
+    text = text.replace(/^(\d+连尾)零尾$/, '$1带零尾');
+    text = text.replace(/^(\d+连肖)主肖$/, '$1带主肖');
+    // 平特一肖带主肖 / 平特1肖带主肖 / 平特肖主肖 统一成平特肖带主肖
+    text = text.replace(/^平特1?肖(?:带)?主肖$/, '平特肖带主肖');
+    return text;
+}
+// 排序档位：[大类, 档位, N, 同档后缀, 备用, 原名]
+function winningRank(text) {
+    const FIXED = { '特码': 0, '特肖': 1, '平特肖': 2, '平特肖带主肖': 3, '平特尾': 4, '平特尾零尾': 5 };
+    if (Object.prototype.hasOwnProperty.call(FIXED, text)) return [0, FIXED[text], 0, 0, 0, text];
+    let m;
+    if ((m = text.match(/^(\d+)连肖带主肖$/))) return [1, 6, parseInt(m[1], 10), 1, 0, text];
+    if ((m = text.match(/^(\d+)连肖$/))) return [1, 6, parseInt(m[1], 10), 0, 0, text];
+    if ((m = text.match(/^(\d+)连尾带零尾$/))) return [1, 7, parseInt(m[1], 10), 1, 0, text];
+    if ((m = text.match(/^(\d+)连尾$/))) return [1, 7, parseInt(m[1], 10), 0, 0, text];
+    if ((m = text.match(/^(\d+)不中$/))) return [1, 8, parseInt(m[1], 10), 0, 0, text];
+    if ((m = text.match(/^(\d+)中(\d+)$/))) return [1, 9, parseInt(m[1], 10), parseInt(m[2], 10), 0, text];
+    const digits = text.match(/\d+/);
+    if (digits) return [2, parseInt(digits[0], 10), 0, 0, 0, text];
+    return [3, 0, 0, 0, 0, text];
+}
+// 归一 + 同类型金额相加 + 按固定档位排序，返回新的对象
+function sortWinnings(obj) {
+    const merged = {};
+    Object.keys(obj || {}).forEach(function (key) {
+        const name = normalizeWinningType(key);
+        merged[name] = (merged[name] || 0) + Math.trunc(parseFloat(obj[key]) || 0);
+    });
+    const keys = Object.keys(merged).sort(function (a, b) {
+        const ra = winningRank(a), rb = winningRank(b);
+        for (let i = 0; i < ra.length; i++) {
+            if (ra[i] === rb[i]) continue;
+            return ra[i] < rb[i] ? -1 : 1;
+        }
+        return 0;
+    });
+    const result = {};
+    keys.forEach(function (key) { result[key] = merged[key]; });
+    return result;
 }
 let db;
 const DB_NAME = "OrderReportSystemDB", STORE_NAME = "historyRecords", RECYCLE_STORE_NAME = "recycleBin", DB_VERSION = 1;
@@ -719,27 +947,56 @@ async function checkAccessPassword() {
 }
 async function loadFromDatabase() { try { historyRecords = await getAllFromDatabase(STORE_NAME) || []; recycleBin = await getAllFromDatabase(RECYCLE_STORE_NAME) || []; } catch (e) { historyRecords = []; recycleBin = []; } DataFile.markLoaded(); }
 function initSystem() { initDatePickers(); initDaysFilterEvents(); updateHistoryDisplay(); updateUserCardsDisplay(); updateSummaryDisplay(); updateMyAccountCards(); updateRecycleBadge(); populateFilterOptions(); setInitialCategory(); updateStorageIndicator(); }
+/* 天数筛选输入：只允许数字（桌面版 QIntValidator(0,3650)），回车或点「应用」才生效 */
 function initDaysFilterEvents() {
     const daysInput = document.getElementById('daysForwardInput');
-    daysInput.addEventListener('input', function() {
-        let val = parseInt(this.value);
-        if (!isNaN(val) && val >= 1) { daysForwardValue = val; daysFilterActive = true; updateDaysRangeInfo(); refreshRightSidePanels(); }
-        else if (this.value === '') { daysFilterActive = false; daysForwardValue = null; refreshRightSidePanels(); document.getElementById('daysRangeInfo').innerHTML = `请输入天数筛选`; }
-    });
+    if (!daysInput || daysInput._daysBound) return;
+    daysInput._daysBound = true;
+    daysInput.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, ''); });
+    daysInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyDaysFilter(); } });
 }
+// 读取天数输入：空或 0 视为未启用（对齐桌面版 _read_days）
+function readDaysValue() {
+    const text = (document.getElementById('daysForwardInput').value || '').trim();
+    if (!text) return null;
+    const val = parseInt(text, 10);
+    return (!isNaN(val) && val > 0) ? val : null;
+}
+// 应用天数筛选（对齐桌面版「应用」按钮）
+function applyDaysFilter() {
+    daysForwardValue = readDaysValue();
+    daysFilterActive = daysForwardValue !== null;
+    updateDaysRangeInfo();
+    applyFilters();
+}
+// 农历文本：如「农历冬月十七」（对齐桌面版 lunar.lunar_text）
+function lunarTextOf(dateStr) {
+    const d = parseDateValue(dateStr);
+    if (!d) return '';
+    const info = solarToLunar(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    if (!info) return '';
+    return '农历' + (info.isLeap ? '闰' : '') + LUNAR_MONTH_NAMES[info.month - 1] + lunarDayName(info.day);
+}
+// 基于日期 + 范围提示（桌面版文案：未启用天数筛选 / 日期范围：起 ~ 止）
 function updateDaysRangeInfo() {
-    if (!daysFilterActive || daysForwardValue === null) return;
     const baseDate = document.getElementById('dateFilter').value || getChinaToday();
-    document.getElementById('baseDateDisplay').textContent = baseDate;
-    document.getElementById('daysRangeInfo').innerHTML = `<i class="fas fa-chart-line"></i> 当前显示：${getDateBeforeDays(baseDate, daysForwardValue - 1)} ~ ${baseDate} (共${daysForwardValue}天)`;
+    const lunarText = lunarTextOf(baseDate);
+    document.getElementById('baseDateDisplay').textContent = baseDate + (lunarText ? '（' + lunarText + '）' : '');
+    const info = document.getElementById('daysRangeInfo');
+    if (daysFilterActive && daysForwardValue !== null) {
+        info.textContent = '日期范围：' + getDateBeforeDays(baseDate, daysForwardValue) + ' ~ ' + baseDate;
+    } else {
+        info.textContent = '未启用天数筛选';
+    }
 }
 function getDateBeforeDays(dateStr, days) { const date = new Date(dateStr); date.setDate(date.getDate() - days); return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
+// 区间判定：base - days ~ base（含两端，与桌面版 aggregator.is_date_in_range 一致）
 function isDateInRange(recordDate, baseDate, days) {
     const record = new Date(recordDate); const base = new Date(baseDate); const startDate = new Date(base);
-    startDate.setDate(base.getDate() - days + 1); startDate.setHours(0,0,0,0); record.setHours(0,0,0,0); base.setHours(0,0,0,0);
+    startDate.setDate(base.getDate() - days); startDate.setHours(0,0,0,0); record.setHours(0,0,0,0); base.setHours(0,0,0,0);
     return record >= startDate && record <= base;
 }
-function clearDaysFilter() { daysFilterActive = false; daysForwardValue = null; document.getElementById('daysForwardInput').value = ''; refreshRightSidePanels(); document.getElementById('baseDateDisplay').textContent = document.getElementById('dateFilter').value || getChinaToday(); document.getElementById('daysRangeInfo').innerHTML = `请输入天数筛选`; showToast('已清除天数筛选', 'info'); }
+function clearDaysFilter() { daysFilterActive = false; daysForwardValue = null; document.getElementById('daysForwardInput').value = ''; updateDaysRangeInfo(); refreshRightSidePanels(); updateHistoryDisplay(); showToast('已清除天数筛选', 'info'); }
 function refreshRightSidePanels() { updateUserCardsDisplay(); updateSummaryDisplay(); updateMyAccountCards(); }
 function getFilteredRecords() {
     const dateFilterValue = document.getElementById('dateFilter').value;
@@ -764,14 +1021,254 @@ function getHistoryFilteredRecords() {
     if (effectiveUserFilter) { records = records.filter(r => r.applicant === effectiveUserFilter); }
     return records;
 }
-function requestClearPassword() { currentOperation = 'clear'; document.getElementById('passwordPromptText').innerHTML = '清空操作需要密码保护<br>请输入密码'; document.getElementById('passwordDialog').style.display = 'flex'; document.getElementById('operationPassword').value = ''; document.getElementById('passwordError').style.display = 'none'; document.getElementById('operationPassword').focus(); }
+function requestClearPassword() { currentOperation = 'clear'; document.getElementById('passwordPromptText').textContent = '清空操作需要密码保护，请输入密码：'; document.getElementById('passwordDialog').style.display = 'flex'; document.getElementById('operationPassword').value = ''; document.getElementById('passwordError').style.display = 'none'; document.getElementById('operationPassword').focus(); }
 async function verifyOperationPassword() { const pwd = document.getElementById('operationPassword').value; if (currentOperation === 'clear' && pwd === OPERATION_PASSWORD) { closePasswordDialog(); showClearConfirm(); } else { document.getElementById('passwordError').style.display = 'block'; document.getElementById('operationPassword').value = ''; document.getElementById('operationPassword').focus(); } }
 function closePasswordDialog() { document.getElementById('passwordDialog').style.display = 'none'; currentOperation = null; }
 function initDatePickers() {
     const today = getChinaToday();
-    document.getElementById('reportDate').value = today; document.getElementById('reportDate').min = '2020-01-01'; document.getElementById('reportDate').max = '2030-12-31';
-    document.getElementById('dateFilter').value = today; document.getElementById('dateFilter').min = '2020-01-01'; document.getElementById('dateFilter').max = '2030-12-31';
-    document.getElementById('dateFilter').addEventListener('change', function() { if (daysFilterActive && daysForwardValue !== null) updateDaysRangeInfo(); updateStorageIndicator(); refreshRightSidePanels(); updateHistoryDisplay(); });
+    const reportDateInput = document.getElementById('reportDate');
+    const dateFilterInput = document.getElementById('dateFilter');
+    reportDateInput.value = today;
+    dateFilterInput.value = today;
+    // 只绑定一次，避免重复调用 initDatePickers 时叠加监听
+    if (!dateFilterInput._changeBound) {
+        dateFilterInput._changeBound = true;
+        dateFilterInput.addEventListener('change', function() { updateDaysRangeInfo(); updateStorageIndicator(); refreshRightSidePanels(); updateHistoryDisplay(); });
+    }
+    // 录入弹窗里的日期下方显示农历文字（对齐桌面版 lunar_label）
+    if (!reportDateInput._lunarHintBound) {
+        reportDateInput._lunarHintBound = true;
+        reportDateInput.addEventListener('change', updateReportDateLunar);
+    }
+    updateReportDateLunar();
+    updateDaysRangeInfo();
+    initLunarPickers();
+}
+// 刷新录入弹窗的农历提示文字
+function updateReportDateLunar() {
+    const el = document.getElementById('reportDateLunar');
+    if (!el) return;
+    el.textContent = lunarTextOf(document.getElementById('reportDate').value || '');
+}
+/* ===== 数据录入弹窗开关（对齐桌面版导航「录入」按钮） ===== */
+function openInputDialog() {
+    document.getElementById('inputDialog').classList.add('active');
+    const input = document.getElementById('orderData');
+    if (input) setTimeout(function () { input.focus(); }, 50);
+}
+function closeInputDialog() { document.getElementById('inputDialog').classList.remove('active'); }
+/* ========== 农历数据 + 公历转农历（1900-2100） ========== */
+// 每年一个整数：低 4 位 = 闰月月份（0 表示无闰月），0x10000 位 = 闰月是否 30 天，
+// 0x8000~0x10 位依次表示 1~12 月是大月(30 天)还是小月(29 天)
+const LUNAR_INFO = [
+    0x04bd8, 0x04ae0, 0x0a570, 0x054d5, 0x0d260, 0x0d950, 0x16554, 0x056a0, 0x09ad0, 0x055d2,
+    0x04ae0, 0x0a5b6, 0x0a4d0, 0x0d250, 0x1d255, 0x0b540, 0x0d6a0, 0x0ada2, 0x095b0, 0x14977,
+    0x04970, 0x0a4b0, 0x0b4b5, 0x06a50, 0x06d40, 0x1ab54, 0x02b60, 0x09570, 0x052f2, 0x04970,
+    0x06566, 0x0d4a0, 0x0ea50, 0x16a95, 0x05ad0, 0x02b60, 0x186e3, 0x092e0, 0x1c8d7, 0x0c950,
+    0x0d4a0, 0x1d8a6, 0x0b550, 0x056a0, 0x1a5b4, 0x025d0, 0x092d0, 0x0d2b2, 0x0a950, 0x0b557,
+    0x06ca0, 0x0b550, 0x15355, 0x04da0, 0x0a5b0, 0x14573, 0x052b0, 0x0a9a8, 0x0e950, 0x06aa0,
+    0x0aea6, 0x0ab50, 0x04b60, 0x0aae4, 0x0a570, 0x05260, 0x0f263, 0x0d950, 0x05b57, 0x056a0,
+    0x096d0, 0x04dd5, 0x04ad0, 0x0a4d0, 0x0d4d4, 0x0d250, 0x0d558, 0x0b540, 0x0b6a0, 0x195a6,
+    0x095b0, 0x049b0, 0x0a974, 0x0a4b0, 0x0b27a, 0x06a50, 0x06d40, 0x0af46, 0x0ab60, 0x09570,
+    0x04af5, 0x04970, 0x064b0, 0x074a3, 0x0ea50, 0x06b58, 0x05ac0, 0x0ab60, 0x096d5, 0x092e0,
+    0x0c960, 0x0d954, 0x0d4a0, 0x0da50, 0x07552, 0x056a0, 0x0abb7, 0x025d0, 0x092d0, 0x0cab5,
+    0x0a950, 0x0b4a0, 0x0baa4, 0x0ad50, 0x055d9, 0x04ba0, 0x0a5b0, 0x15176, 0x052b0, 0x0a930,
+    0x07954, 0x06aa0, 0x0ad50, 0x05b52, 0x04b60, 0x0a6e6, 0x0a4e0, 0x0d260, 0x0ea65, 0x0d530,
+    0x05aa0, 0x076a3, 0x096d0, 0x04afb, 0x04ad0, 0x0a4d0, 0x1d0b6, 0x0d250, 0x0d520, 0x0dd45,
+    0x0b5a0, 0x056d0, 0x055b2, 0x049b0, 0x0a577, 0x0a4b0, 0x0aa50, 0x1b255, 0x06d20, 0x0ada0,
+    0x14b63, 0x09370, 0x049f8, 0x04970, 0x064b0, 0x168a6, 0x0ea50, 0x06aa0, 0x1a6c4, 0x0aae0,
+    0x092e0, 0x0d2e3, 0x0c960, 0x0d557, 0x0d4a0, 0x0da50, 0x05d55, 0x056a0, 0x0a6d0, 0x055d4,
+    0x052d0, 0x0a9b8, 0x0a950, 0x0b4a0, 0x0b6a6, 0x0ad50, 0x055a0, 0x0aba4, 0x0a5b0, 0x052b0,
+    0x0b273, 0x06930, 0x07337, 0x06aa0, 0x0ad50, 0x14b55, 0x04b60, 0x0a570, 0x054e4, 0x0d160,
+    0x0e968, 0x0d520, 0x0daa0, 0x16aa6, 0x056d0, 0x04ae0, 0x0a9d4, 0x0a2d0, 0x0d150, 0x0f252,
+    0x0d520
+];
+const LUNAR_MONTH_NAMES = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月'];
+const LUNAR_DAY_DIGITS = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const LUNAR_GAN = '甲乙丙丁戊己庚辛壬癸';
+const LUNAR_ZHI = '子丑寅卯辰巳午未申酉戌亥';
+const LUNAR_ZODIAC = '鼠牛虎兔龙蛇马羊猴鸡狗猪';
+// 某农历年的闰月月份（0 表示无闰月）
+function lunarLeapMonth(year) { return LUNAR_INFO[year - 1900] & 0xf; }
+// 闰月天数（29 或 30）
+function lunarLeapDays(year) { return lunarLeapMonth(year) ? ((LUNAR_INFO[year - 1900] & 0x10000) ? 30 : 29) : 0; }
+// 某农历年某月（非闰月）的天数
+function lunarMonthDays(year, month) { return (LUNAR_INFO[year - 1900] & (0x10000 >> month)) ? 30 : 29; }
+// 某农历年的总天数
+function lunarYearDays(year) {
+    let sum = 348;
+    for (let i = 0x8000; i > 0x8; i >>= 1) { sum += (LUNAR_INFO[year - 1900] & i) ? 1 : 0; }
+    return sum + lunarLeapDays(year);
+}
+// 农历日名：初一…初十、十一…十九、二十、廿一…廿九、三十
+function lunarDayName(day) {
+    if (day === 10) return '初十';
+    if (day === 20) return '二十';
+    if (day === 30) return '三十';
+    if (day < 10) return '初' + LUNAR_DAY_DIGITS[day];
+    if (day < 20) return '十' + LUNAR_DAY_DIGITS[day - 10];
+    return '廿' + LUNAR_DAY_DIGITS[day - 20];
+}
+// 公历 → 农历；超出 1900-01-31 ~ 2100 年范围返回 null
+function solarToLunar(y, m, d) {
+    const baseUTC = Date.UTC(1900, 0, 31);  // 1900-01-31 为农历 1900 年正月初一
+    let offset = Math.floor((Date.UTC(y, m - 1, d) - baseUTC) / 86400000);
+    if (offset < 0) return null;
+    let i, temp = 0;
+    for (i = 1900; i < 2101 && offset > 0; i++) { temp = lunarYearDays(i); offset -= temp; }
+    if (offset < 0) { offset += temp; i--; }
+    const lunarYear = i;
+    const leap = lunarLeapMonth(lunarYear);
+    let isLeap = false;
+    for (i = 1; i < 13 && offset > 0; i++) {
+        if (leap > 0 && i === leap + 1 && !isLeap) { --i; isLeap = true; temp = lunarLeapDays(lunarYear); }
+        else { temp = lunarMonthDays(lunarYear, i); }
+        if (isLeap && i === leap + 1) isLeap = false;
+        offset -= temp;
+    }
+    if (offset === 0 && leap > 0 && i === leap + 1) {
+        if (isLeap) { isLeap = false; } else { isLeap = true; --i; }
+    }
+    if (offset < 0) { offset += temp; --i; }
+    const lunarMonth = i;
+    const lunarDay = offset + 1;
+    if (lunarYear > 2100) return null;
+    return {
+        year: lunarYear,
+        month: lunarMonth,
+        day: lunarDay,
+        isLeap: isLeap,
+        // 初一显示月份名（闰月加「闰」），其余显示日名
+        dayText: (lunarDay === 1 ? (isLeap ? '闰' : '') + LUNAR_MONTH_NAMES[lunarMonth - 1] : lunarDayName(lunarDay)),
+        ganZhi: LUNAR_GAN[(lunarYear - 4) % 10] + LUNAR_ZHI[(lunarYear - 4) % 12],
+        zodiac: LUNAR_ZODIAC[(lunarYear - 4) % 12]
+    };
+}
+/* ========== 自写农历日历弹层（替换原生日期控件） ========== */
+let lunarPickerState = { inputId: null, year: 0, month: 0 };
+// 把输入框的 YYYY-MM-DD 解析成 Date
+function parseDateValue(value) {
+    const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    return new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+}
+// Date → YYYY-MM-DD
+function formatDateValue(date) {
+    return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+}
+// 给两个日期框挂上日历弹层（只绑一次）
+function initLunarPickers() {
+    ['reportDate', 'dateFilter'].forEach(function (id) {
+        const input = document.getElementById(id);
+        if (!input || input._lunarBound) return;
+        input._lunarBound = true;
+        input.addEventListener('click', function () { openLunarPicker(this); });
+        input.addEventListener('focus', function () { openLunarPicker(this); });
+    });
+    if (!document._lunarGlobalBound) {
+        document._lunarGlobalBound = true;
+        document.addEventListener('mousedown', function (e) {
+            const picker = document.getElementById('lunarPicker');
+            if (!picker || !picker.classList.contains('show')) return;
+            if (picker.contains(e.target)) return;
+            if (lunarPickerState.inputId && document.getElementById(lunarPickerState.inputId) === e.target) return;
+            closeLunarPicker();
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLunarPicker(); });
+        window.addEventListener('resize', closeLunarPicker);
+    }
+}
+function openLunarPicker(input) {
+    const picker = document.getElementById('lunarPicker');
+    if (!picker || !input) return;
+    lunarPickerState.inputId = input.id;
+    const base = parseDateValue(input.value) || new Date();
+    lunarPickerState.year = base.getFullYear();
+    lunarPickerState.month = base.getMonth() + 1;
+    renderLunarPicker();
+    picker.classList.add('show');
+    positionLunarPicker(input);
+}
+// 把弹层定位到输入框下方；下方空间不足时向上弹出
+function positionLunarPicker(input) {
+    const picker = document.getElementById('lunarPicker');
+    if (!picker || !input) return;
+    const rect = input.getBoundingClientRect();
+    const pw = picker.offsetWidth || 306;
+    const ph = picker.offsetHeight || 300;
+    let left = rect.left;
+    let top = rect.bottom + 4;
+    if (left + pw > window.innerWidth - 8) left = Math.max(8, window.innerWidth - pw - 8);
+    if (top + ph > window.innerHeight - 8) top = Math.max(8, rect.top - ph - 4);
+    picker.style.left = left + 'px';
+    picker.style.top = top + 'px';
+}
+function closeLunarPicker() {
+    const picker = document.getElementById('lunarPicker');
+    if (picker) picker.classList.remove('show');
+}
+function renderLunarPicker() {
+    const picker = document.getElementById('lunarPicker');
+    if (!picker) return;
+    const y = lunarPickerState.year, mo = lunarPickerState.month;
+    const input = lunarPickerState.inputId ? document.getElementById(lunarPickerState.inputId) : null;
+    const selectedValue = input ? input.value : '';
+    const todayStr = getChinaToday();
+    const first = new Date(y, mo - 1, 1);
+    const startOffset = (first.getDay() + 6) % 7;  // 周一为一周第一天（与桌面版一致）
+    const start = new Date(y, mo - 1, 1 - startOffset);
+    const midLunar = solarToLunar(y, mo, 15);
+    const lunarHead = midLunar ? (midLunar.ganZhi + midLunar.zodiac + '年') : '';
+    let html = `<div class="lunar-picker-head">
+        <button class="lunar-nav-btn" type="button" onclick="lunarShiftYear(-1)">&laquo;</button>
+        <button class="lunar-nav-btn" type="button" onclick="lunarShiftMonth(-1)">&lsaquo;</button>
+        <div class="lunar-picker-title">${y} 年 ${mo} 月<small>${lunarHead}</small></div>
+        <button class="lunar-nav-btn" type="button" onclick="lunarShiftMonth(1)">&rsaquo;</button>
+        <button class="lunar-nav-btn" type="button" onclick="lunarShiftYear(1)">&raquo;</button>
+    </div>`;
+    html += '<div class="lunar-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div class="lunar-grid">';
+    for (let idx = 0; idx < 42; idx++) {
+        const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate() + idx);
+        const ds = formatDateValue(cur);
+        const inMonth = cur.getMonth() === mo - 1 && cur.getFullYear() === y;
+        const cls = ['lunar-cell'];
+        if (!inMonth) cls.push('out-month');
+        if (ds === todayStr) cls.push('today');
+        if (ds === selectedValue) cls.push('selected');
+        const info = solarToLunar(cur.getFullYear(), cur.getMonth() + 1, cur.getDate());
+        const sub = info ? info.dayText : '';
+        html += `<div class="${cls.join(' ')}" data-date="${ds}" onclick="pickLunarDate('${ds}')"><span class="lunar-day">${cur.getDate()}</span><span class="lunar-sub">${sub}</span></div>`;
+    }
+    html += '</div>';
+    picker.innerHTML = html;
+}
+function lunarShiftMonth(delta) {
+    let y = lunarPickerState.year, m = lunarPickerState.month + delta;
+    if (m < 1) { m = 12; y--; } else if (m > 12) { m = 1; y++; }
+    if (y < 1900) { y = 1900; }
+    if (y > 2100) { y = 2100; }
+    lunarPickerState.year = y;
+    lunarPickerState.month = m;
+    renderLunarPicker();
+    positionLunarPicker(document.getElementById(lunarPickerState.inputId));
+}
+function lunarShiftYear(delta) {
+    let y = lunarPickerState.year + delta;
+    if (y < 1900) y = 1900;
+    if (y > 2100) y = 2100;
+    lunarPickerState.year = y;
+    renderLunarPicker();
+    positionLunarPicker(document.getElementById(lunarPickerState.inputId));
+}
+// 选中日期：回填输入框并触发原有 change 逻辑（筛选/录入）
+function pickLunarDate(dateStr) {
+    const input = lunarPickerState.inputId ? document.getElementById(lunarPickerState.inputId) : null;
+    if (input) {
+        input.value = dateStr;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    closeLunarPicker();
+    if (input) input.blur();
 }
 function updateHistoryUserFilter() {
     const filterDate = document.getElementById('dateFilter').value;
@@ -829,12 +1326,15 @@ function populateFilterOptions() {
     [...new Set(historyRecords.map(r => r.applicant))].sort().forEach(u => { const opt = document.createElement('option'); opt.value = u; opt.textContent = u; userFilter.appendChild(opt); });
     updateHistoryUserFilter();
 }
-function showToast(msg, type = 'success') { const toast = document.createElement('div'); toast.className = `toast ${type}`; toast.innerHTML = `<i class="fas fa-${type==='success'?'check-circle':type==='error'?'exclamation-circle':'exclamation-triangle'}"></i><span>${msg}</span>`; document.getElementById('toastContainer').appendChild(toast); setTimeout(() => toast.classList.add('show'), 10); setTimeout(() => { toast.classList.remove('show'); toast.remove(); }, 3000); }
-function showConfirmDialog(message, onConfirm, title = '确认') {
+function showToast(msg, type = 'success') { const toast = document.createElement('div'); toast.className = `toast ${type}`; toast.innerHTML = `<i class="fas fa-${type==='success'?'check-circle':type==='error'?'exclamation-circle':'exclamation-triangle'}"></i><span>${msg}</span>`; document.getElementById('toastContainer').appendChild(toast); setTimeout(() => toast.classList.add('show'), 10); /* 提示停留 3.2 秒，对齐桌面版状态栏 showMessage(3200) */ setTimeout(() => { toast.classList.remove('show'); toast.remove(); }, 3200); }
+function showConfirmDialog(message, onConfirm, title = '确认', danger = false) {
     document.getElementById('confirmTitle').textContent = title;
     document.getElementById('confirmMessage').textContent = message;
+    // 危险操作（删除/清空）确认按钮改红色，普通确认用主色蓝
+    const yesBtn = document.getElementById('confirmYesBtn');
+    yesBtn.classList.toggle('danger', !!danger);
     document.getElementById('confirmDialog').classList.add('show');
-    document.getElementById('confirmYesBtn').onclick = () => {
+    yesBtn.onclick = () => {
         hideConfirmDialog();
         if (onConfirm) onConfirm();
     };
@@ -908,6 +1408,7 @@ async function saveMultipleRecords(blocks, dateInput) {
     const errorMsg = document.getElementById('errorMsg'), successMsg = document.getElementById('successMsg'), saveBtn = document.getElementById('saveBtn');
     const selectedDate = dateInput.value || getChinaToday();
     let saved = 0, firstCategory = null; const dups = [], errs = [];
+    const newRecords = []; // 按粘贴顺序收集，循环结束后一次性插入，避免卡片顺序颠倒
     for (let i = 0; i < blocks.length; i++) {
         const block = blocks[i];
         try {
@@ -923,13 +1424,15 @@ async function saveMultipleRecords(blocks, dateInput) {
             const category = detectCategoryFromText(block) || selectedCategory;
             if (!firstCategory) firstCategory = category;
             if (checkDuplicate(selectedDate, applicant, block)) { dups.push(applicant); continue; }
-            const record = { id: Date.now() + i / 1000, timestamp: selectedDate, category, applicant, originalData: block, tableHTML: createDynamicTableHTML(orderData, orderData.length, true), compensationCardHTML: createCompensationCardHTML(block, category), dataCount: orderData.length, extractedData: extractOrderData(block, applicant), customTag: customTagValue, createdAt: new Date().toISOString() };
+            const record = { id: Date.now() + i, timestamp: selectedDate, category, applicant, originalData: block, tableHTML: createDynamicTableHTML(orderData, orderData.length, true), compensationCardHTML: createCompensationCardHTML(block, category), dataCount: orderData.length, extractedData: extractOrderData(block, applicant), customTag: customTagValue, createdAt: new Date().toISOString() };
             const recordCheck = DataValidator.validateRecord(record); if (!recordCheck.valid) throw new Error(recordCheck.message);
-            historyRecords.unshift(record);
+            newRecords.push(record);
             try { await saveToDatabase(STORE_NAME, record); } catch (e) {}
             saved++;
         } catch (e) { errs.push('第 ' + (i + 1) + ' 单：' + (e && e.message ? e.message : e)); }
     }
+    // 一次性插入，保持与粘贴顺序一致（第一单显示在最上面）
+    if (newRecords.length) historyRecords.unshift(...newRecords);
     if (firstCategory) applyCategory(firstCategory);
     try { updateSummaryCache(); updateHistoryDisplay(); updateUserCardsDisplay(); updateSummaryDisplay(); updateMyAccountCards(); } catch (e) {}
     try { populateFilterOptions(); } catch (e) {}
@@ -951,59 +1454,83 @@ async function saveMultipleRecords(blocks, dateInput) {
 }
 function createDynamicTableHTML(data, count, showAll = false) {
     const isMobile = window.innerWidth <= 768, isSmall = window.innerWidth <= 480;
-    let maxRows = showAll ? count : 10; if (!showAll) { if (count > 20) maxRows = 15; if (count > 50) maxRows = 20; }
     let cols; if (isSmall) { cols = count <= 3 ? 1 : count <= 6 ? 2 : count <= 9 ? 3 : count <= 12 ? 4 : 4; } else if (isMobile) { cols = count <= 4 ? 1 : count <= 8 ? 2 : count <= 12 ? 3 : count <= 16 ? 4 : 4; } else { cols = count <= 5 ? 1 : count <= 12 ? 2 : count <= 24 ? 3 : count <= 40 ? 4 : count <= 60 ? 5 : count <= 84 ? 6 : count <= 112 ? 7 : 8; }
-    const dispRows = showAll ? Math.ceil(count / cols) : Math.min(maxRows, Math.ceil(count / cols));
-    const dispCount = showAll ? count : Math.min(count, dispRows * cols);
+    // 与桌面版一致：不截断，全部金额一次显示完
+    const dispRows = Math.ceil(count / cols);
+    const dispCount = count;
     let html = `<div class="dynamic-table-container"><table class="dynamic-table"><thead><tr>`; for (let i = 0; i < cols; i++) html += `<th>序</th><th>下单</th>`; html += `</tr></thead><tbody>`;
-    for (let r = 0; r < dispRows; r++) { html += '<tr>'; for (let c = 0; c < cols; c++) { const idx = r + c * dispRows; if (idx < dispCount) { const amt = data[idx], str = amt.toString(); const cls = str.length > 6 ? ' class="small-font"' : ''; html += `<td><span class="serial-number">${idx+1}</span></td><td${cls}><span class="order-amount">${amt}</span></td>`; } else html += `<td></td><td></td>`; } html += '</tr>'; }
-    if (!showAll && count > dispCount) { html += `<tr><td colspan="${cols*2}" style="text-align:center;color:#7f8c8d;font-style:italic;padding:8px;">还有 ${count - dispCount} 条记录未显示（共 ${count} 条）<br><button class="btn btn-secondary" style="margin-top:5px;" onclick="showFullTable(${count})">显示全部 ${count} 条记录</button></td></tr>`; }
-    html += `</tbody></table></div><div style="margin-top:10px;font-size:0.9rem;color:#7f8c8d;text-align:right;">显示 ${dispCount} 条记录，按 ${cols} 列 × ${dispRows} 行显示${!showAll && count > dispCount ? `(共 ${count} 条记录)` : ''}</div>`;
+    for (let r = 0; r < dispRows; r++) { html += '<tr>'; for (let c = 0; c < cols; c++) { const idx = r + c * dispRows; if (idx < dispCount) { const amt = data[idx], str = amt.toString(); const cls = str.length > 6 ? ' class="small-font"' : ''; html += `<td class="cell-seq"><span class="serial-number">${idx+1}</span></td><td class="cell-amt${str.length > 6 ? ' small-font' : ''}"><span class="order-amount">${amt}</span></td>`; } else html += `<td class="cell-seq"></td><td class="cell-amt"></td>`; } html += '</tr>'; }
+    html += `</tbody></table></div>`;
     return html;
 }
-function showFullTable(count) { showToast(`已切换到显示全部 ${count} 条记录模式`, 'info'); }
 function createCompensationCardHTML(input, category) {
     if (!input) return '';
     const filterRegex = /订单金额明细：.*?\(共计\d+条\)/s;
     let content = input.replace(filterRegex, '').trim().split('\n');
     let processed = [];
     content.forEach(line => {
+        // 与桌面版一致：空行与纯分隔线（= - — 等）整行丢弃
+        const trimmed = line.trim();
+        if (!trimmed || /^[=\-_—－─━]+$/.test(trimmed)) return;
+        // 中奖行（如「平特一肖 中:1000」）先归一类型，保证各卡片显示一致
+        const winMatch = line.match(/^(.+?)(\s+中[:：].*)$/);
+        if (winMatch && !line.includes('盈亏情况：')) { line = normalizeWinningType(winMatch[1]) + winMatch[2]; }
         if (line.includes('盈亏情况：')) {
             const match = line.match(/盈亏情况：([\d.-]+)/);
-            if (match) { let amt = match[1], num = parseFloat(amt); if (!isNaN(num)) amt = Math.trunc(num).toString(); const cls = num >= 0 ? 'profit-positive' : 'profit-negative'; const sign = ''; let tag = ''; if (category.includes('下家')) tag = num > 0 ? '<span class="profit-tag pay-me">付我</span>' : num < 0 ? '<span class="profit-tag pay-you">付你</span>' : ''; else tag = num > 0 ? '<span class="profit-tag pay-you">付你</span>' : num < 0 ? '<span class="profit-tag pay-me">付我</span>' : ''; const cleanedLine = line.replace(/\s*[（(]?\s*(付我|付你)\s*[)）]?/g, ''); processed.push(cleanedLine.replace(/(盈亏情况：)([\d.-]+)/, `$1<span class="${cls}">${sign}${amt}</span>${tag}`)); }
+            if (match) { let amt = match[1], num = parseFloat(amt); if (!isNaN(num)) amt = Math.trunc(num).toString(); const cls = num >= 0 ? 'profit-positive' : 'profit-negative'; const sign = ''; let tag = ''; if (category.includes('下家')) tag = num > 0 ? '<span class="profit-tag pay-me">付我</span>' : num < 0 ? '<span class="profit-tag pay-you">付你</span>' : ''; else tag = num > 0 ? '<span class="profit-tag pay-you">付你</span>' : num < 0 ? '<span class="profit-tag pay-me">付我</span>' : ''; const cleanedLine = line.replace(/\s*[（(]?\s*(付我|付你)\s*[)）]?/g, ''); processed.push(cleanedLine.replace(/(盈亏情况：)([\d.-]+)/, `$1<span class="${cls}">${sign}${amt}</span>${tag ? '&nbsp;&nbsp;&nbsp;' + tag : ''}`)); }
             else processed.push(line);
         } else { let newLine = line.replace(/(赔:)([\d.]+)/g, (m, p1, p2) => { const num = parseFloat(p2); return p1 + `<span class="compensation-amount">${isNaN(num)?p2:Math.trunc(num)}</span>`; }); newLine = newLine.replace(/(\d+\.\d+)/g, m => { const num = parseFloat(m); return isNaN(num)?m:Math.trunc(num); }).replace(/(-\d+\.\d+)/g, m => { const num = parseFloat(m); return isNaN(num)?m:Math.trunc(num); }); processed.push(newLine); }
     });
-    return `<div class="compensation-card"><div class="compensation-header">赔付明细</div><div class="compensation-content">${processed.join('\n') || '无过滤后内容'}</div></div>`;
+    return `<div class="compensation-card"><div class="compensation-content">${processed.join('\n') || '无过滤后内容'}</div></div>`;
 }
 function parseOrderData(str) { return str.split('+').map(s => { const num = parseFloat(s.trim()); if (isNaN(num)) throw new Error(`无效数字：${s}`); return num; }); }
+// 历史卡片的序/下单表格：按原始数据实时重建，避免旧记录沿用旧版表格样式
+function tableHTMLFor(record) {
+    try {
+        const text = record.originalData || '';
+        const start = text.indexOf('订单金额明细：');
+        if (start === -1) return record.tableHTML || '';
+        const end = text.indexOf('=', start);
+        if (end === -1) return record.tableHTML || '';
+        const detail = text.slice(start + '订单金额明细：'.length, end)
+            .replace(/[（(]?\s*共计\s*\d+\s*条\s*[)）]?/g, '')
+            .replace(/[^0-9+]/g, '');
+        if (!detail) return record.tableHTML || '';
+        const amounts = parseOrderData(detail);
+        if (!amounts.length) return record.tableHTML || '';
+        return createDynamicTableHTML(amounts, amounts.length, true);
+    } catch (e) {
+        return record.tableHTML || '';
+    }
+}
 function updateHistoryDisplay() {
     const container = document.getElementById('historyContainer'), counter = document.getElementById('recordCounter');
     const filterUser = document.getElementById('historyUserFilter').value;
     let records = getHistoryFilteredRecords(); if (filterUser) records = records.filter(r => r.applicant === filterUser);
     counter.textContent = records.length;
-    if (records.length === 0) { container.innerHTML = `<div class="empty-history"><i class="fas fa-clock" style="font-size: 2.5rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>暂无记录</p></div>`; return; }
+    if (records.length === 0) { container.innerHTML = `<div class="empty-history">暂无记录</div>`; return; }
     let html = '';
-    records.forEach((r, i) => {
+    records.forEach((r) => {
         const sel = selectedHistoryIds.has(r.id);
         const cardId = 'historycard-' + r.id;
+        // 赔付明细按原始数据重新生成，中奖类型随之归一显示
+        const compHtml = r.originalData ? createCompensationCardHTML(r.originalData, r.category) : (r.compensationCardHTML || '');
+        // 卡片头：勾选框 + 申报人胶囊 + 分类标签 + 日期 + 复制/删除文字按钮（对齐桌面版 HistoryCard）
         html += `<div class="history-card" data-id="${r.id}" id="${cardId}">
-            <div class="history-card-select"><input type="checkbox" class="history-checkbox" ${sel?'checked':''} onchange="toggleHistorySelection(${r.id},this.checked)"></div>
             <div class="history-header">
-                <div>
-                    <span class="category-tag highlight-applicant"><i class="fas fa-user"></i> ${r.applicant}</span>
-                    <span>订单报表 #${i+1}</span>
+                <div class="history-header-left">
+                    <input type="checkbox" class="history-checkbox" ${sel?'checked':''} onchange="toggleHistorySelection(${r.id},this.checked)">
+                    <span class="category-tag highlight-applicant">申报人：${r.applicant}</span>
                     <span class="category-tag ${getCategoryClass(r.category)} highlight-category">${r.category}</span>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;">
+                <div class="history-actions">
                     <span class="history-time">${r.timestamp}</span>
-                    <button class="screenshot-btn" onclick="screenshotHistoryCard('${cardId}')" title="截图复制到剪贴板">
-                        <i class="fas fa-camera"></i>
-                    </button>
-                    <button class="delete-btn" onclick="showDeleteConfirm(${r.id})"><i class="fas fa-trash"></i></button>
+                    <button class="screenshot-btn" onclick="screenshotHistoryCard('${cardId}')" title="截图复制到剪贴板">复制</button>
+                    <button class="delete-btn" onclick="showDeleteConfirm(${r.id})">删除</button>
                 </div>
             </div>
-            <div class="history-body"><div class="history-content">${r.tableHTML}${r.compensationCardHTML}</div></div>
+            <div class="history-body"><div class="history-content">${tableHTMLFor(r)}${compHtml}</div></div>
+            ${r.customTag ? `<div class="history-tag">开奖号码：${r.customTag}</div>` : ''}
         </div>`;
     });
     container.innerHTML = html;
@@ -1036,32 +1563,32 @@ function screenshotHistoryCard(cardId) {
         showToast('截图失败，请重试', 'error');
     });
 }
-function showDeleteConfirm(id) { currentDeleteId = id; showConfirmDialog('确定要删除这条订单报表吗？此操作将移至回收站。', () => moveToRecycleBin(id), '确认删除'); }
+function showDeleteConfirm(id) { currentDeleteId = id; showConfirmDialog('确定要删除这条订单报表吗？此操作将移至回收站。', () => moveToRecycleBin(id), '确认删除', true); }
 async function moveToRecycleBin(id) { const idx = historyRecords.findIndex(r => r.id === id); if (idx === -1) return; const [rec] = historyRecords.splice(idx, 1); rec.deletedAt = new Date().toISOString(); try { await saveToDatabase(RECYCLE_STORE_NAME, rec); await deleteFromDatabase(STORE_NAME, id); recycleBin.unshift(rec); selectedHistoryIds.delete(id); updateSummaryCache(); updateHistoryDisplay(); updateUserCardsDisplay(); updateSummaryDisplay(); updateMyAccountCards(); updateRecycleBadge(); try { populateFilterOptions(); } catch(e) {} updateStorageIndicator(); showToast('已移至回收站', 'warning'); } catch(e) { showToast('移至回收站失败', 'error'); } }
-async function restoreFromRecycleBin(id) { const idx = recycleBin.findIndex(r => r.id === id); if (idx === -1) return; const [rec] = recycleBin.splice(idx, 1); delete rec.deletedAt; try { await saveToDatabase(STORE_NAME, rec); await deleteFromDatabase(RECYCLE_STORE_NAME, id); historyRecords.unshift(rec); selectedRecycleIds.delete(id); updateSummaryCache(); updateHistoryDisplay(); updateUserCardsDisplay(); updateSummaryDisplay(); updateMyAccountCards(); updateRecycleBadge(); try { populateFilterOptions(); } catch(e) {} toggleRecyclePanel(); updateStorageIndicator(); showToast('已恢复至原位置', 'success'); } catch(e) { showToast('恢复失败', 'error'); } }
+async function restoreFromRecycleBin(id) { const idx = recycleBin.findIndex(r => r.id === id); if (idx === -1) return; const [rec] = recycleBin.splice(idx, 1); delete rec.deletedAt; try { await saveToDatabase(STORE_NAME, rec); await deleteFromDatabase(RECYCLE_STORE_NAME, id); historyRecords.unshift(rec); selectedRecycleIds.delete(id); updateSummaryCache(); updateHistoryDisplay(); updateUserCardsDisplay(); updateSummaryDisplay(); updateMyAccountCards(); updateRecycleBadge(); try { populateFilterOptions(); } catch(e) {} /* 恢复后留在回收站窗口内刷新（对齐桌面版 refresh()），不再整窗关闭 */ renderRecycleItems(); updateStorageIndicator(); showToast('已恢复至原位置', 'success'); } catch(e) { showToast('恢复失败', 'error'); } }
 async function deletePermanently(id) { try { await deleteFromDatabase(RECYCLE_STORE_NAME, id); recycleBin = recycleBin.filter(r => r.id !== id); selectedRecycleIds.delete(id); updateRecycleBadge(); renderRecycleItems(); updateBatchOperationsVisibility(); updateStorageIndicator(); showToast('已永久删除', 'error'); } catch(e) { showToast('永久删除失败', 'error'); } }
-function updateRecycleBadge() { document.getElementById('recycleBadge').textContent = recycleBin.length; }
+// 导航「回收站」按钮文字带数量，对齐桌面版：回收站（N）/ 回收站
+function updateRecycleBadge() { const btn = document.getElementById('recycleNavBtn'); if (btn) btn.textContent = recycleBin.length ? '回收站（' + recycleBin.length + '）' : '回收站'; }
 function toggleRecyclePanel() { const panel = document.getElementById('recyclePanel'); panel.classList.toggle('open'); if (panel.classList.contains('open')) renderRecycleItems(); }
-function renderRecycleItems() { const container = document.getElementById('recycleItemsContainer'); if (recycleBin.length === 0) { container.innerHTML = `<div class="empty-history"><i class="fas fa-trash" style="font-size: 2rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>回收站为空</p></div>`; return; } let html = ''; recycleBin.forEach(r => { const sel = selectedRecycleIds.has(r.id); html += `<div class="recycle-item" data-id="${r.id}"><div class="recycle-item-header"><div style="display:flex;align-items:center;"><input type="checkbox" class="recycle-checkbox recycle-item-select" ${sel?'checked':''} onchange="toggleRecycleSelection(${r.id},this.checked)"><div><strong class="highlight-applicant">${r.applicant}</strong> - ${r.timestamp}<span class="category-tag ${getCategoryClass(r.category)} highlight-category">${r.category}</span></div></div><div><button class="restore-btn" onclick="restoreFromRecycleBin(${r.id})"><i class="fas fa-undo"></i> 恢复</button><button class="delete-permanently-btn" onclick="deletePermanently(${r.id})"><i class="fas fa-trash"></i> 删除</button></div></div><div class="recycle-item-content">${r.compensationCardHTML}</div></div>`; }); container.innerHTML = html; updateBatchOperationsVisibility(); }
+function renderRecycleItems() { const container = document.getElementById('recycleItemsContainer'); const countEl = document.getElementById('recycleCount'); if (countEl) countEl.textContent = '共 ' + recycleBin.length + ' 条'; if (recycleBin.length === 0) { container.innerHTML = `<div class="empty-history">回收站为空</div>`; return; } let html = ''; recycleBin.forEach(r => { const sel = selectedRecycleIds.has(r.id); html += `<div class="recycle-item" data-id="${r.id}"><div class="recycle-item-header"><div class="recycle-item-info"><input type="checkbox" class="recycle-checkbox recycle-item-select" ${sel?'checked':''} onchange="toggleRecycleSelection(${r.id},this.checked)"><span class="recycle-item-name">${r.applicant}</span><span class="category-tag ${getCategoryClass(r.category)} highlight-category">${r.category}</span><span>${r.timestamp}</span><span class="recycle-item-deleted">删除于 ${r.deletedAt || ''}</span></div><div class="recycle-item-actions"><button class="btn btn-secondary" onclick="restoreFromRecycleBin(${r.id})">恢复</button><button class="btn btn-danger" onclick="deletePermanently(${r.id})">永久删除</button></div></div><div class="recycle-item-content">${r.compensationCardHTML}</div></div>`; }); container.innerHTML = html; updateBatchOperationsVisibility(); }
 function toggleHistorySelection(id, sel) { sel ? selectedHistoryIds.add(id) : selectedHistoryIds.delete(id); updateBatchOperationsVisibility(); }
 function toggleRecycleSelection(id, sel) { sel ? selectedRecycleIds.add(id) : selectedRecycleIds.delete(id); updateBatchOperationsVisibility(); }
 function toggleSelectAll(type) { if (type === 'history') { const chk = document.getElementById('selectAllHistory').checked; document.querySelectorAll('.history-checkbox').forEach(cb => { cb.checked = chk; toggleHistorySelection(parseInt(cb.closest('.history-card').dataset.id), chk); }); } else if (type === 'recycle') { const chk = document.getElementById('selectAllRecycle').checked; document.querySelectorAll('.recycle-checkbox').forEach(cb => { cb.checked = chk; toggleRecycleSelection(parseInt(cb.closest('.recycle-item').dataset.id), chk); }); } }
 function updateBatchOperationsVisibility() { const histOps = document.getElementById('historyBatchOperations'), recOps = document.getElementById('recycleBatchOperations'), histSel = document.getElementById('selectedCount'), recSel = document.getElementById('recycleSelectedCount'); histOps.classList.toggle('show', selectedHistoryIds.size > 0); histSel.textContent = selectedHistoryIds.size; recOps.classList.toggle('show', selectedRecycleIds.size > 0); recSel.textContent = selectedRecycleIds.size; const histChk = document.getElementById('selectAllHistory'); if (histChk) histChk.checked = selectedHistoryIds.size === historyRecords.length && historyRecords.length > 0; const recChk = document.getElementById('selectAllRecycle'); if (recChk) recChk.checked = selectedRecycleIds.size === recycleBin.length && recycleBin.length > 0; }
-function batchDelete(type) { if (type === 'history' && selectedHistoryIds.size > 0) { showConfirmDialog(`确定删除选中的 ${selectedHistoryIds.size} 条记录吗？`, async () => { const ids = [...selectedHistoryIds]; for (const id of ids) await moveToRecycleBin(id); selectedHistoryIds.clear(); updateBatchOperationsVisibility(); }, '确认删除'); } }
-function batchMoveToRecycle(type) { if (type === 'history' && selectedHistoryIds.size > 0) { showConfirmDialog(`确定将选中的 ${selectedHistoryIds.size} 条记录移至回收站吗？`, async () => { const ids = [...selectedHistoryIds]; for (const id of ids) await moveToRecycleBin(id); selectedHistoryIds.clear(); updateBatchOperationsVisibility(); }, '确认移动'); } }
+function batchDelete(type) { if (type === 'history' && selectedHistoryIds.size > 0) { showConfirmDialog(`确定删除选中的 ${selectedHistoryIds.size} 条记录吗？`, async () => { const ids = [...selectedHistoryIds]; for (const id of ids) await moveToRecycleBin(id); selectedHistoryIds.clear(); updateBatchOperationsVisibility(); }, '确认删除', true); } }
+function batchMoveToRecycle(type) { if (type === 'history' && selectedHistoryIds.size > 0) { showConfirmDialog(`确定将选中的 ${selectedHistoryIds.size} 条记录移至回收站吗？`, async () => { const ids = [...selectedHistoryIds]; for (const id of ids) await moveToRecycleBin(id); selectedHistoryIds.clear(); updateBatchOperationsVisibility(); }, '确认移动', true); } }
 function batchRestore(type) { if (type === 'recycle' && selectedRecycleIds.size > 0) { showConfirmDialog(`确定恢复选中的 ${selectedRecycleIds.size} 条记录吗？`, async () => { const ids = [...selectedRecycleIds]; for (const id of ids) await restoreFromRecycleBin(id); selectedRecycleIds.clear(); updateBatchOperationsVisibility(); }, '确认恢复'); } }
-function batchDeletePermanent(type) { if (type === 'recycle' && selectedRecycleIds.size > 0) { showConfirmDialog(`确定永久删除选中的 ${selectedRecycleIds.size} 条记录吗？`, async () => { const ids = [...selectedRecycleIds]; for (const id of ids) await deletePermanently(id); selectedRecycleIds.clear(); updateBatchOperationsVisibility(); }, '确认删除'); } }
+function batchDeletePermanent(type) { if (type === 'recycle' && selectedRecycleIds.size > 0) { showConfirmDialog(`确定永久删除选中的 ${selectedRecycleIds.size} 条记录吗？`, async () => { const ids = [...selectedRecycleIds]; for (const id of ids) await deletePermanently(id); selectedRecycleIds.clear(); updateBatchOperationsVisibility(); }, '确认删除', true); } }
 function updateUserCardsDisplay() {
     const container = document.getElementById('userCardsContainer');
     const records = getFilteredRecords();
-    if (records.length === 0) { container.innerHTML = `<div class="empty-history"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>没有找到匹配的用户</p></div>`; return; }
+    if (records.length === 0) { container.innerHTML = `<div class="empty-history">没有找到匹配的用户</div>`; return; }
     let html = '';
     records.forEach(r => {
         const data = r.extractedData;
         const total = Math.trunc(parseFloat(data.totalAmount || 0));
         const profit = Math.trunc(parseFloat(data.profitLoss || 0));
         const cls = profit >= 0 ? 'profit-positive' : 'profit-negative';
-        const icon = profit >= 0 ? 'fa-arrow-up' : 'fa-arrow-down';
         const catCls = getCategoryClass(r.category);
         const period = getPeriodFromDate(r.timestamp);
         const tagText = r.customTag || '';
@@ -1071,10 +1598,15 @@ function updateUserCardsDisplay() {
         if (tagText) { html += `<span class="user-card-tag">${tagText}</span>`; } else { html += `<span></span>`; }
         html += `</div>`;
         html += `<div class="user-card-row"><span class="user-card-date">${r.timestamp}</span></div>`;
-        html += `<div class="user-info-row"><span class="info-label">订单总额:</span><span class="info-value">${total}</span></div>`;
-        html += `<div class="winning-section"><div class="winning-title"><i class="fas fa-trophy"></i> 中奖情况</div>`;
-        Object.entries(data.winnings).forEach(([type, amt]) => { html += `<div class="winning-item"><span class="winning-type">${type}:</span><span class="winning-amount">${Math.trunc(parseFloat(amt||0))}</span></div>`; });
-        html += `</div><div class="profit-loss ${cls}"><i class="fas ${icon}"></i> 盈亏: ${profit}</div></div>`;
+        html += `<div class="user-info-row"><span class="info-label">订单总额</span><span class="info-value">${total}</span></div>`;
+        // 中奖情况：面板只在有中奖记录时出现（对齐桌面版 if winnings 判断）
+        const winEntries = Object.entries(sortWinnings(data.winnings));
+        if (winEntries.length > 0) {
+            html += `<div class="winning-section"><div class="winning-title">中奖情况</div>`;
+            winEntries.forEach(([type, amt]) => { html += `<div class="winning-item"><span class="winning-type">${type}:</span><span class="winning-amount">${Math.trunc(parseFloat(amt||0))}</span></div>`; });
+            html += `</div>`;
+        }
+        html += `<div class="profit-loss ${cls}">盈亏 ${profit}</div></div>`;
     });
     container.innerHTML = html;
 }
@@ -1082,7 +1614,7 @@ function updateSummaryCache() { summaryCache = { lastUpdated: Date.now(), data: 
 function updateSummaryDisplay() {
     const container = document.getElementById('summaryContainer');
     const records = getFilteredRecords();
-    if (records.length === 0) { container.innerHTML = `<div class="empty-history"><i class="fas fa-chart-pie" style="font-size: 2rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>暂无汇总数据</p></div>`; return; }
+    if (records.length === 0) { container.innerHTML = `<div class="empty-history">暂无汇总数据</div>`; return; }
     const cats = [{ id: '澳门上家', name: '澳门上家', icon: 'fas fa-arrow-up', color: '#3498db' }, { id: '澳门下家', name: '澳门下家', icon: 'fas fa-arrow-down', color: '#2ecc71' }, { id: '粤港上家', name: '粤港上家', icon: 'fas fa-arrow-up', color: '#9b59b6' }, { id: '粤港下家', name: '粤港下家', icon: 'fas fa-arrow-down', color: '#f1c40f' }];
     let html = '<div class="summary-container">';
     cats.forEach(cat => {
@@ -1093,8 +1625,10 @@ function updateSummaryDisplay() {
         const sign = '';
         const currentDate = document.getElementById('dateFilter').value || getChinaToday();
         const currentPeriod = getPeriodFromDate(currentDate);
-        html += `<div class="summary-card"><div class="summary-header"><i class="${cat.icon}" style="color:${cat.color};"></i><div class="summary-title">${cat.name} - ${currentPeriod}</div></div><table class="summary-table"><tr><th>订单总额</th><td class="summary-value">${totalAmount}</td></tr></table><div class="winning-summary"><div class="winning-summary-title"><i class="fas fa-trophy"></i> 中奖情况统计</div>`;
-        if (Object.keys(winnings).length > 0) { Object.entries(winnings).forEach(([t, a]) => { html += `<div class="winning-summary-item"><span class="winning-summary-type">${t}:</span><span class="winning-summary-amount">${a}</span></div>`; }); } else html += `<div class="winning-summary-item"><span class="winning-summary-type">无中奖记录</span></div>`;
+        // 中奖类型归一 + 固定顺序 + 同类型金额相加
+        const orderedWinnings = sortWinnings(winnings);
+        html += `<div class="summary-card"><div class="summary-header"><div class="summary-title">${cat.name} - ${currentPeriod}</div></div><table class="summary-table"><tr><th>订单总额</th><td class="summary-value">${totalAmount}</td></tr></table><div class="winning-summary"><div class="winning-summary-title">中奖情况统计</div>`;
+        Object.entries(orderedWinnings).forEach(([t, a]) => { html += `<div class="winning-summary-item"><span class="winning-summary-type">${t}:</span><span class="winning-summary-amount">${a}</span></div>`; });
         html += `</div><div class="summary-profit-row"><span class="summary-profit-label">盈亏总额</span><span class="summary-profit-value ${cls}">${sign}${totalProfit}</span></div></div>`;
     });
     html += '</div>'; container.innerHTML = html;
@@ -1102,34 +1636,34 @@ function updateSummaryDisplay() {
 function updateMyAccountCards() {
     const container = document.getElementById('myAccountContainer');
     const records = getFilteredRecords();
-    if (records.length === 0) { container.innerHTML = `<div class="empty-history"><i class="fas fa-coins" style="font-size: 2rem; margin-bottom: 10px; color: #bdc3c7;"></i><p>暂无账户数据</p></div>`; return; }
+    if (records.length === 0) { container.innerHTML = `<div class="empty-history">暂无账户数据</div>`; return; }
     const sumData = { '澳门上家': { totalAmount: 0, totalProfit: 0, winnings: {} }, '澳门下家': { totalAmount: 0, totalProfit: 0, winnings: {} }, '粤港上家': { totalAmount: 0, totalProfit: 0, winnings: {} }, '粤港下家': { totalAmount: 0, totalProfit: 0, winnings: {} } };
-    records.forEach(r => { const cat = r.category; if (!sumData[cat]) return; const d = r.extractedData; sumData[cat].totalAmount += Math.trunc(parseFloat(d.totalAmount || 0)); sumData[cat].totalProfit += Math.trunc(parseFloat(d.profitLoss || 0)); Object.entries(d.winnings).forEach(([t, a]) => { const amt = Math.trunc(parseFloat(a || 0)); sumData[cat].winnings[t] = (sumData[cat].winnings[t] || 0) + amt; }); });
+    records.forEach(r => { const cat = r.category; if (!sumData[cat]) return; const d = r.extractedData; sumData[cat].totalAmount += Math.trunc(parseFloat(d.totalAmount || 0)); sumData[cat].totalProfit += Math.trunc(parseFloat(d.profitLoss || 0)); Object.entries(d.winnings).forEach(([t, a]) => { const key = normalizeWinningType(t); const amt = Math.trunc(parseFloat(a || 0)); sumData[cat].winnings[key] = (sumData[cat].winnings[key] || 0) + amt; }); });
     const myMacau = { totalAmount: sumData['澳门下家'].totalAmount - sumData['澳门上家'].totalAmount, totalProfit: sumData['澳门下家'].totalProfit - sumData['澳门上家'].totalProfit, winnings: {} };
     const macauAwards = new Set([...Object.keys(sumData['澳门下家'].winnings), ...Object.keys(sumData['澳门上家'].winnings)]); macauAwards.forEach(t => { myMacau.winnings[t] = (sumData['澳门下家'].winnings[t] || 0) - (sumData['澳门上家'].winnings[t] || 0); });
     const myGd = { totalAmount: sumData['粤港下家'].totalAmount - sumData['粤港上家'].totalAmount, totalProfit: sumData['粤港下家'].totalProfit - sumData['粤港上家'].totalProfit, winnings: {} };
     const gdAwards = new Set([...Object.keys(sumData['粤港下家'].winnings), ...Object.keys(sumData['粤港上家'].winnings)]); gdAwards.forEach(t => { myGd.winnings[t] = (sumData['粤港下家'].winnings[t] || 0) - (sumData['粤港上家'].winnings[t] || 0); });
     const currentDate = document.getElementById('dateFilter').value || getChinaToday();
     const currentPeriod = getPeriodFromDate(currentDate);
-    const filteredMacauWinnings = {}; Object.entries(myMacau.winnings).forEach(([t, a]) => { if (a !== 0) filteredMacauWinnings[t] = a; });
-    const filteredGdWinnings = {}; Object.entries(myGd.winnings).forEach(([t, a]) => { if (a !== 0) filteredGdWinnings[t] = a; });
+    const filteredMacauWinnings = {}; Object.entries(sortWinnings(myMacau.winnings)).forEach(([t, a]) => { if (a !== 0) filteredMacauWinnings[t] = a; });
+    const filteredGdWinnings = {}; Object.entries(sortWinnings(myGd.winnings)).forEach(([t, a]) => { if (a !== 0) filteredGdWinnings[t] = a; });
     const macauCls = myMacau.totalProfit >= 0 ? 'summary-profit-positive' : 'summary-profit-negative';
     const macauSign = '';
     const gdCls = myGd.totalProfit >= 0 ? 'summary-profit-positive' : 'summary-profit-negative';
     const gdSign = '';
-    let html = `<div class="summary-card"><div class="summary-header"><i class="fas fa-arrow-down" style="color:#2ecc71;"></i><div class="summary-title">我的澳门 - ${currentPeriod}</div></div><table class="summary-table"><tr><th>订单总额</th><td class="summary-value">${myMacau.totalAmount}</td></tr></table><div class="winning-summary"><div class="winning-summary-title"><i class="fas fa-trophy"></i> 中奖情况统计</div>`;
-    if (Object.keys(filteredMacauWinnings).length > 0) { Object.entries(filteredMacauWinnings).forEach(([t, a]) => { html += `<div class="winning-summary-item"><span class="winning-summary-type">${t}:</span><span class="winning-summary-amount">${a}</span></div>`; }); } else html += `<div class="winning-summary-item"><span class="winning-summary-type">无中奖记录</span></div>`;
+    let html = `<div class="summary-card"><div class="summary-header"><div class="summary-title">我的澳门 - ${currentPeriod}</div></div><table class="summary-table"><tr><th>订单总额</th><td class="summary-value">${myMacau.totalAmount}</td></tr></table><div class="winning-summary"><div class="winning-summary-title">中奖情况统计</div>`;
+    if (Object.keys(filteredMacauWinnings).length > 0) { Object.entries(filteredMacauWinnings).forEach(([t, a]) => { html += `<div class="winning-summary-item"><span class="winning-summary-type">${t}:</span><span class="winning-summary-amount">${a}</span></div>`; }); }
     html += `</div><div class="summary-profit-row"><span class="summary-profit-label">盈亏总额</span><span class="summary-profit-value ${macauCls}">${macauSign}${myMacau.totalProfit}</span></div></div>`;
-    html += `<div class="summary-card"><div class="summary-header"><i class="fas fa-arrow-down" style="color:#f1c40f;"></i><div class="summary-title">我的粤港 - ${currentPeriod}</div></div><table class="summary-table"><tr><th>订单总额</th><td class="summary-value">${myGd.totalAmount}</td></tr></table><div class="winning-summary"><div class="winning-summary-title"><i class="fas fa-trophy"></i> 中奖情况统计</div>`;
-    if (Object.keys(filteredGdWinnings).length > 0) { Object.entries(filteredGdWinnings).forEach(([t, a]) => { html += `<div class="winning-summary-item"><span class="winning-summary-type">${t}:</span><span class="winning-summary-amount">${a}</span></div>`; }); } else html += `<div class="winning-summary-item"><span class="winning-summary-type">无中奖记录</span></div>`;
+    html += `<div class="summary-card"><div class="summary-header"><div class="summary-title">我的粤港 - ${currentPeriod}</div></div><table class="summary-table"><tr><th>订单总额</th><td class="summary-value">${myGd.totalAmount}</td></tr></table><div class="winning-summary"><div class="winning-summary-title">中奖情况统计</div>`;
+    if (Object.keys(filteredGdWinnings).length > 0) { Object.entries(filteredGdWinnings).forEach(([t, a]) => { html += `<div class="winning-summary-item"><span class="winning-summary-type">${t}:</span><span class="winning-summary-amount">${a}</span></div>`; }); }
     html += `</div><div class="summary-profit-row"><span class="summary-profit-label">盈亏总额</span><span class="summary-profit-value ${gdCls}">${gdSign}${myGd.totalProfit}</span></div></div>`;
     container.innerHTML = html;
 }
 function getCategoryClass(cat) { switch(cat) { case '澳门上家': return 'category-macau-up'; case '澳门下家': return 'category-macau-down'; case '粤港上家': return 'category-guangdong-up'; case '粤港下家': return 'category-guangdong-down'; default: return ''; } }
 function clearInput() { document.getElementById('orderData').value = ''; document.getElementById('errorMsg').style.display = 'none'; document.getElementById('successMsg').style.display = 'none'; }
-function showClearConfirm() { showConfirmDialog('确定要清空所有历史记录和当前数据吗？此操作不可恢复！', async () => { await clearAllData(); hideConfirmDialog(); }, '确认清空数据'); }
+function showClearConfirm() { showConfirmDialog('确定要清空所有历史记录和当前数据吗？此操作不可恢复！', async () => { await clearAllData(); hideConfirmDialog(); }, '确认清空数据', true); }
 async function clearAllData() { try { await clearDatabase(STORE_NAME); await clearDatabase(RECYCLE_STORE_NAME); historyRecords = []; recycleBin = []; selectedHistoryIds.clear(); selectedRecycleIds.clear(); updateHistoryDisplay(); updateUserCardsDisplay(); updateSummaryDisplay(); updateMyAccountCards(); updateRecycleBadge(); try { populateFilterOptions(); } catch(e) {} document.getElementById('orderData').value = ''; document.getElementById('customTag').value = ''; customTagValue = ''; initDatePickers(); updateStorageIndicator(); showToast('所有数据已清空！', 'success'); } catch(e) { showToast('清空失败', 'error'); } }
-function importData(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => { try { const content = ev.target.result; const ext = file.name.split('.').pop().toLowerCase(); if (ext === 'json') { const data = JSON.parse(content); prepareImportPreview(data); } else { document.getElementById('orderData').value = content; showToast('数据已导入到输入框，请手动保存', 'info'); } } catch(e) { showToast(`导入失败: ${e.message}`, 'error'); } }; reader.readAsText(file); e.target.value = ''; }
+function importData(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => { try { const content = ev.target.result; const ext = file.name.split('.').pop().toLowerCase(); if (ext === 'json') { const data = JSON.parse(content); prepareImportPreview(data); } else { /* 文本类文件：打开录入弹窗并填入原文（对齐桌面版 open_input + set_text） */ document.getElementById('orderData').value = content; openInputDialog(); showToast('数据已导入到输入框，请手动保存', 'info'); } } catch(e) { showToast(`导入失败: ${e.message}`, 'error'); } }; reader.readAsText(file); e.target.value = ''; }
 function prepareImportPreview(data) { if (!Array.isArray(data)) { showToast("导入失败: 数据不是有效数组", 'error'); return; } const newRecs = [], dups = []; data.forEach(item => { if (item.originalData && item.timestamp && item.applicant) { const dup = historyRecords.some(r => r.timestamp === item.timestamp && r.applicant === item.applicant && extractAmountDetail(r.originalData) === extractAmountDetail(item.originalData)); dup ? dups.push(item) : newRecs.push(item); } }); pendingImportRecords = newRecs; showImportPreview(newRecs.length, dups.length, data); }
 function showImportPreview(newCnt, dupCnt, all) { const dialog = document.getElementById('importPreviewDialog'); document.getElementById('totalImportCount').textContent = newCnt + dupCnt; document.getElementById('newImportCount').textContent = newCnt; document.getElementById('duplicateImportCount').textContent = dupCnt; const list = document.getElementById('importList'); list.innerHTML = ''; all.slice(0, 10).forEach(r => { const dup = historyRecords.some(ex => ex.timestamp === r.timestamp && ex.applicant === r.applicant && extractAmountDetail(ex.originalData) === extractAmountDetail(r.originalData)); const div = document.createElement('div'); div.className = 'import-item'; div.innerHTML = `<div class="import-item-info"><div><strong>${r.applicant}</strong> - ${r.timestamp}</div><div class="category-tag ${getCategoryClass(r.category || '未知分类')}">${r.category || '未知分类'}</div></div><div class="import-item-status ${dup?'status-duplicate':'status-new'}">${dup?'重复':'新记录'}</div>`; list.appendChild(div); }); if (all.length > 10) { const more = document.createElement('div'); more.className = 'import-item'; more.innerHTML = `<div class="import-item-info">...还有 ${all.length - 10} 条记录未显示</div>`; list.appendChild(more); } dialog.style.display = 'flex'; }
 function closeImportPreview() { document.getElementById('importPreviewDialog').style.display = 'none'; pendingImportRecords = []; }
@@ -1159,7 +1693,11 @@ function loadTable1Data() {
 }
 function saveTable1DataToStorage() {
     const key = 'paymentTable1Data_' + getCurrentDate();
-    localStorage.setItem(key, JSON.stringify(paymentTable1Data.map(row => { const { accumulate, ...rest } = row; return rest; })));
+    // 每条记录写全（含累计），locked 一律写 false（已取消锁定）
+    localStorage.setItem(key, JSON.stringify(paymentTable1Data.map(row => ({
+        index: row.index, nick: row.nick, accumulate: row.accumulate || '', receivePay: row.receivePay || '', locked: false
+    }))));
+    // 兼容旧版：累计同时写全局表，旧数据仍可读到
     const accData = paymentTable1Data.filter(row => row.nick).map(row => ({ nick: row.nick, index: row.index, accumulate: row.accumulate || '' }));
     localStorage.setItem('paymentTable1AccumulateGlobal', JSON.stringify(accData));
     globalAccumulate = accData;
@@ -1184,7 +1722,7 @@ function setAllTable1Data(dataObj) {
         localStorage.setItem('paymentTable1Data_' + date, JSON.stringify(data));
     }
 }
-function openPaymentDialog() { const dialog = document.getElementById('paymentDialog'); dialog.classList.add('active'); initPaymentTables(); updateTableButtons(); }
+function openPaymentDialog() { const dialog = document.getElementById('paymentDialog'); dialog.classList.add('active'); /* 标题带当前筛选日期，对齐桌面版「收付明细表 - 2026-12-26」 */ const titleEl = document.getElementById('paymentDialogTitle'); if (titleEl) titleEl.textContent = '收付明细表 - ' + getCurrentDate(); initPaymentTables(); }
 function closePaymentDialog() { document.getElementById('paymentDialog').classList.remove('active'); }
 function toggleFullscreenPayment() {
     const dialog = document.getElementById('paymentDialog');
@@ -1205,27 +1743,102 @@ resizeHandle.addEventListener('mousedown', (e) => { if (window.innerWidth <= 768
 document.addEventListener('mousemove', (e) => { if (!isResizing) return; dialogElement.style.width = Math.max(400, initialWidth + e.clientX - resizeStartX) + 'px'; dialogElement.style.height = Math.max(300, initialHeight + e.clientY - resizeStartY) + 'px'; });
 document.addEventListener('mouseup', () => { isResizing = false; });
 
-// 通用回车跳下一行函数 - 事件委托方式
-function setupTableEnterNavigation() {
-    const table1Body = document.getElementById('table1Body');
-    if (!table1Body || table1Body._enterBound) return;
-    table1Body._enterBound = true;
-    table1Body.addEventListener('keydown', function(e) {
-        if (e.key !== 'Enter') return;
-        const target = e.target;
-        if (target.tagName !== 'INPUT') return;
-        if (target.classList.contains('col-total') || target.classList.contains('col-balance') || target.classList.contains('col-profit')) return;
-        if (target.classList.contains('col-receive-pay')) return;
-        if (target.hasAttribute('readonly')) return;
-        e.preventDefault();
-        const currentRow = target.closest('tr');
-        let nextRow = currentRow.nextElementSibling;
-        while (nextRow && nextRow.classList.contains('payment-blank-row')) nextRow = nextRow.nextElementSibling;
-        if (!nextRow) return;
-        const colClass = Array.from(target.classList).find(c => c.startsWith('col-'));
-        if (!colClass) return;
-        const nextInput = nextRow.querySelector('.' + colClass);
-        if (nextInput && !nextInput.hasAttribute('readonly')) { nextInput.focus(); nextInput.select(); }
+/* ===== 收付表：选中/双击编辑/自动保存/撤销/截图 ===== */
+let table1UndoStack = [];  // 撤销栈：{ nick, column, oldValue }，最多 20 条
+
+// 当前时间（HH:MM:SS），用于保存/撤销状态提示
+function nowTimeText() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0');
+}
+// 显示「已保存 HH:MM:SS」（绿色）
+function showSavedStatus() {
+    const save = document.getElementById('paymentSaveStatus');
+    const undo = document.getElementById('paymentUndoStatus');
+    if (undo) undo.textContent = '';
+    if (save) { save.style.color = '#27ae60'; save.textContent = '已保存 ' + nowTimeText(); }
+}
+// 单元格选中高亮（浅蓝底）
+function selectTable1Cell(td) {
+    document.querySelectorAll('#table1Body td.cell-selected').forEach(c => c.classList.remove('cell-selected'));
+    if (td) td.classList.add('cell-selected');
+}
+// 清空选中：同时清掉自定义高亮与浏览器原生拖选
+function clearTable1Selection() {
+    document.querySelectorAll('#table1Body td.cell-selected').forEach(c => c.classList.remove('cell-selected'));
+    if (window.getSelection) { const sel = window.getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges(); }
+}
+// 记录一次修改，供撤销使用
+function pushTable1Undo(nick, column, oldValue) {
+    table1UndoStack.push({ nick: nick, column: column, oldValue: oldValue || '' });
+    if (table1UndoStack.length > 20) table1UndoStack.shift();
+    const btn = document.getElementById('btnUndoTable1');
+    if (btn) btn.disabled = table1UndoStack.length === 0;
+}
+// 回车后跳到下一行累计并进入编辑
+function focusNextAccumulate(input) {
+    const row = input.closest('tr');
+    if (!row) return;
+    let next = row.nextElementSibling;
+    while (next && next.classList.contains('payment-blank-row')) next = next.nextElementSibling;
+    if (!next) return;
+    const nextInput = next.querySelector('.col-accumulate');
+    if (nextInput) { nextInput.setAttribute('data-editing', '1'); nextInput.focus(); nextInput.select(); }
+}
+// 累计编辑完成：写库 + 刷新合计/结余 + 更新撤销栈
+function commitAccumulate(input) {
+    const row = input.closest('tr');
+    if (!row) return;
+    input.setAttribute('data-editing', '0');
+    const nick = (row.querySelector('.col-nick')?.textContent || '').trim();
+    const newValue = (input.value || '').trim();
+    const oldValue = (input.getAttribute('data-old') || '').trim();
+    input.value = newValue;
+    updateProfitColor(input);
+    updateRowCalculations(row);
+    if (newValue === oldValue) return;
+    input.setAttribute('data-old', newValue);
+    pushTable1Undo(nick, 3, oldValue);
+    persistTable1Rows();
+    showSavedStatus();
+}
+// 收付表事件绑定（只绑定一次，后续重渲染仍生效）
+function bindTable1Events() {
+    const body1 = document.getElementById('table1Body');
+    if (!body1 || body1._payBound) return;
+    body1._payBound = true;
+    // 单击：只做选中；累计输入框在非编辑态下拦下默认聚焦
+    body1.addEventListener('mousedown', function (e) {
+        const blank = e.target.closest('.payment-blank-row');
+        if (blank) { clearTable1Selection(); return; }
+        const acc = e.target.closest('.col-accumulate');
+        if (acc && acc.getAttribute('data-editing') !== '1') {
+            e.preventDefault();
+            selectTable1Cell(acc.closest('td'));
+            return;
+        }
+        const td = e.target.closest('td');
+        if (td) selectTable1Cell(td);
+    });
+    // 双击：累计进入编辑（收付由 div 上的 ondblclick 处理）
+    body1.addEventListener('dblclick', function (e) {
+        const acc = e.target.closest('.col-accumulate');
+        if (!acc) return;
+        acc.setAttribute('data-editing', '1');
+        acc.focus();
+        acc.select();
+    });
+    // 累计失焦即提交（blur 不冒泡，用捕获阶段监听）
+    body1.addEventListener('blur', function (e) {
+        const acc = e.target && e.target.closest ? e.target.closest('.col-accumulate') : null;
+        if (acc) commitAccumulate(acc);
+    }, true);
+    // 回车提交并跳到下一行累计；Esc 放弃编辑
+    body1.addEventListener('keydown', function (e) {
+        const acc = e.target.closest('.col-accumulate');
+        if (!acc) return;
+        if (e.key === 'Enter') { e.preventDefault(); acc.blur(); focusNextAccumulate(acc); }
+        else if (e.key === 'Escape') { e.preventDefault(); acc.blur(); }
     });
 }
 
@@ -1257,8 +1870,8 @@ function initPaymentTables() {
     globalAccumulate = JSON.parse(localStorage.getItem('paymentTable1AccumulateGlobal') || '[]');
     const head1 = document.getElementById('table1Head');
     const body1 = document.getElementById('table1Body');
-    head1.innerHTML = `<tr class="section-title-row"><th colspan="7">收付明细表 <button class="btn-small" id="btnEditTable1" onclick="setTable1Editable()">修改</button> <button class="btn-small" id="btnSaveTable1" onclick="saveTable1Data()">保存</button></th></tr>
-        <tr><th>序号</th><th>昵称</th><th>盈亏</th><th>累计</th><th class="col-receive-pay">收付</th><th>收付合计</th><th>结余</th></tr>`;
+    // 表头只保留列名（「收付明细表」标题行与「修改/保存」按钮已删除）
+    head1.innerHTML = `<tr><th>序号</th><th>昵称</th><th>盈亏</th><th>累计</th><th class="col-receive-pay">收付</th><th>收付合计</th><th>结余</th></tr>`;
     const plan = buildPaymentRowPlan();
     let seq = 0, html = '';
     plan.forEach(item => {
@@ -1267,49 +1880,53 @@ function initPaymentTables() {
         const accData = globalAccumulate.find(a => a.nick === item.nick);
         const accValue = accData ? accData.accumulate : (saved.accumulate || '');
         const color = PAY_CATEGORY_COLORS[item.category] || '#2c3e50';
-        const locked = saved.locked || false;
-        const ro = locked ? 'readonly' : '';
         const profitCls = item.profit > 0 ? 'profit-color-positive' : (item.profit < 0 ? 'profit-color-negative' : '');
         seq++;
+        // 累计与收付始终可编辑（无 locked、无 readonly 锁定）：单击选中，双击进入编辑
         html += `<tr>
             <td class="col-seq">${seq}</td>
             <td><span class="col-nick" data-category="${escapeHtml(item.category)}" title="${escapeHtml(item.nick)}" style="color:${color};">${escapeHtml(item.nick)}</span></td>
             <td><input type="text" class="col-profit ${profitCls}" value="${item.profit}" readonly></td>
-            <td><input type="text" class="col-accumulate" value="${escapeHtml(accValue)}" ${ro}></td>
+            <td><input type="text" class="col-accumulate" data-editing="0" data-old="${escapeHtml(accValue)}" value="${escapeHtml(accValue)}"></td>
             <td class="col-receive-pay-cell">
-                <div class="col-receive-pay-display" data-raw="${escapeHtml(saved.receivePay || '')}" ${locked ? '' : 'onclick="editReceivePay(this)"'}>${formatReceivePay(saved.receivePay || '')}</div>
+                <div class="col-receive-pay-display" data-raw="${escapeHtml(saved.receivePay || '')}" ondblclick="editReceivePay(this)">${formatReceivePay(saved.receivePay || '')}</div>
             </td>
             <td><input type="text" class="col-total" value="" readonly></td>
             <td><input type="text" class="col-balance" value="" readonly></td>
         </tr>`;
     });
     body1.innerHTML = html;
-    body1._enterBound = false;
-    setupTableEnterNavigation();
+    bindTable1Events();
     document.querySelectorAll('#table1Body tr').forEach(row => updateRowCalculations(row));
     document.querySelectorAll('#table1Body .col-accumulate').forEach(inp => updateProfitColor(inp));
-    updateTableButtons();
+    // 重新载入表格时清空撤销栈与状态文字
+    table1UndoStack = [];
+    const undoBtn = document.getElementById('btnUndoTable1');
+    if (undoBtn) undoBtn.disabled = true;
+    const saveStatus = document.getElementById('paymentSaveStatus');
+    const undoStatus = document.getElementById('paymentUndoStatus');
+    if (saveStatus) saveStatus.textContent = '';
+    if (undoStatus) undoStatus.textContent = '';
 }
+// 收付单元格文本：原样显示（整格按合计正负着色，对齐桌面版 pay_item.setForeground）
 function formatReceivePay(raw) {
     if (!raw) return '';
-    return raw.replace(/(-?\d+)/g, (match) => {
-        const num = parseInt(match);
-        if (isNaN(num)) return `<span style="color: #3498db;">${match}</span>`;
-        if (num > 0) return `<span style="color: #27ae60;">${match}</span>`;
-        else if (num < 0) return `<span style="color: #e74c3c;">${match}</span>`;
-        return `<span style="color: #3498db;">${match}</span>`;
-    });
+    return escapeHtml(raw);
 }
+// 收付单元格双击进入内联编辑，编辑完成立即自动保存
 function editReceivePay(div) {
     if (div.getAttribute('data-editing') === '1') return;
     const cell = div.closest('td');
     if (!cell) return;
+    const row = div.closest('tr');
+    const nick = (row.querySelector('.col-nick')?.textContent || '').trim();
+    const oldRaw = div.getAttribute('data-raw') || '';
     div.setAttribute('data-editing', '1');
     div.style.visibility = 'hidden';
     const input = document.createElement('input');
     input.type = 'text';
     input.className = 'col-receive-pay col-receive-pay-edit';
-    input.value = div.getAttribute('data-raw') || '';
+    input.value = oldRaw;
     input.addEventListener('blur', function() {
         const newRaw = this.value;
         div.setAttribute('data-raw', newRaw);
@@ -1318,21 +1935,39 @@ function editReceivePay(div) {
         div.removeAttribute('data-editing');
         if (this.parentNode) this.parentNode.removeChild(this);
         updateRowCalculations(div.closest('tr'));
+        if ((newRaw || '').trim() !== (oldRaw || '').trim()) {
+            pushTable1Undo(nick, 4, oldRaw);
+            persistTable1Rows();
+            showSavedStatus();
+        }
     });
     input.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === 'Escape') this.blur(); });
     cell.appendChild(input);
     input.focus();
     input.select();
 }
+// 全角数字/符号转半角，便于收付合计算数（支持正负混写）
+function normalizePayNumbers(text) {
+    return String(text == null ? '' : text)
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[－—–−]/g, '-')
+        .replace(/＋/g, '+');
+}
 function updateRowCalculations(row) {
     const receivePayDiv = row.querySelector('.col-receive-pay-display');
-    const raw = receivePayDiv ? receivePayDiv.getAttribute('data-raw') || '' : '';
+    const raw = normalizePayNumbers(receivePayDiv ? receivePayDiv.getAttribute('data-raw') || '' : '');
     const totalInput = row.querySelector('.col-total');
     const profitInput = row.querySelector('.col-profit');
     const balanceInput = row.querySelector('.col-balance');
     let sum = 0;
     const matches = raw.match(/-?\d+/g);
     if (matches) sum = matches.reduce((acc, val) => acc + parseInt(val, 10), 0);
+    // 收付列整格着色：合计 >0 绿、<0 红、=0 默认色（对齐桌面版 pay_item.setForeground）
+    if (receivePayDiv) {
+        receivePayDiv.classList.remove('profit-color-positive', 'profit-color-negative');
+        if (sum > 0) receivePayDiv.classList.add('profit-color-positive');
+        else if (sum < 0) receivePayDiv.classList.add('profit-color-negative');
+    }
     if (totalInput) {
         totalInput.value = sum === 0 ? '' : sum;
         totalInput.classList.remove('profit-color-positive', 'profit-color-negative');
@@ -1369,45 +2004,126 @@ function updateProfitColor(input) {
     if (num > 0) input.classList.add('profit-color-positive');
     else if (num < 0) input.classList.add('profit-color-negative');
 }
-function saveTable1Data() {
+// 把当前表格内容写入对应日期的 localStorage（locked 一律 false）
+function persistTable1Rows() {
     const rows = document.querySelectorAll('#table1Body tr:not(.payment-blank-row)');
     const data = [];
-    let anyFilled = false;
     rows.forEach((row, i) => {
         const nick = (row.querySelector('.col-nick')?.textContent || '').trim();
+        if (!nick) return;
         const accumulate = row.querySelector('.col-accumulate')?.value || '';
         const receivePayDiv = row.querySelector('.col-receive-pay-display');
         const receivePay = receivePayDiv ? receivePayDiv.getAttribute('data-raw') || '' : '';
-        if (accumulate || receivePay) {
-            anyFilled = true;
-            const acc = row.querySelector('.col-accumulate');
-            if (acc) acc.setAttribute('readonly', 'readonly');
-            if (receivePayDiv) receivePayDiv.onclick = null;
-        }
-        data.push({ index: i, nick, accumulate, receivePay, locked: !!(accumulate || receivePay) });
+        data.push({ index: i, nick: nick, accumulate: accumulate, receivePay: receivePay, locked: false });
     });
     paymentTable1Data = data;
     saveTable1DataToStorage();
-    updateTableButtons();
-    showToast(anyFilled ? '收付明细表已保存' : '没有需要保存的数据', anyFilled ? 'success' : 'warning');
 }
-function setTable1Editable() {
+// 撤销上次修改：恢复旧值并重新写库
+function undoLastTable1Edit() {
+    if (!table1UndoStack.length) return;
+    const last = table1UndoStack.pop();
+    const btn = document.getElementById('btnUndoTable1');
+    if (btn) btn.disabled = table1UndoStack.length === 0;
+    let targetRow = null;
     document.querySelectorAll('#table1Body tr:not(.payment-blank-row)').forEach(row => {
-        const acc = row.querySelector('.col-accumulate');
-        if (acc) acc.removeAttribute('readonly');
-        const div = row.querySelector('.col-receive-pay-display');
-        if (div) div.onclick = function() { editReceivePay(this); };
+        if (targetRow) return;
+        const nick = (row.querySelector('.col-nick')?.textContent || '').trim();
+        if (nick === last.nick) targetRow = row;
     });
-    paymentTable1Data = paymentTable1Data.map(r => ({ ...r, locked: false }));
-    saveTable1DataToStorage();
-    updateTableButtons();
+    if (!targetRow) return;
+    if (last.column === 3) {
+        const input = targetRow.querySelector('.col-accumulate');
+        if (!input) return;
+        input.value = last.oldValue;
+        input.setAttribute('data-old', last.oldValue);
+        updateProfitColor(input);
+        updateRowCalculations(targetRow);
+    } else {
+        const div = targetRow.querySelector('.col-receive-pay-display');
+        if (!div) return;
+        div.setAttribute('data-raw', last.oldValue);
+        div.innerHTML = formatReceivePay(last.oldValue);
+        updateRowCalculations(targetRow);
+    }
+    persistTable1Rows();
+    const save = document.getElementById('paymentSaveStatus');
+    const undo = document.getElementById('paymentUndoStatus');
+    if (save) save.textContent = '';
+    if (undo) { undo.style.color = '#e67e22'; undo.textContent = '已撤销 ' + nowTimeText(); }
 }
-function updateTableButtons() {
-    const anyLocked1 = document.querySelector('#table1Body .col-accumulate[readonly]') !== null;
-    const btnEdit1 = document.getElementById('btnEditTable1');
-    const btnSave1 = document.getElementById('btnSaveTable1');
-    if (btnEdit1) btnEdit1.style.display = anyLocked1 ? 'inline-block' : 'none';
-    if (btnSave1) btnSave1.style.display = 'inline-block';
+// 整表截图：把表格含滚动区外的所有行截成一张长图复制到剪贴板
+function screenshotPaymentTable() {
+    const table = document.getElementById('paymentTable1');
+    const wrapper = document.getElementById('mergedTableWrapper');
+    const save = document.getElementById('paymentSaveStatus');
+    const undo = document.getElementById('paymentUndoStatus');
+    if (!table || !table.querySelector('#table1Body tr:not(.payment-blank-row)')) {
+        if (undo) { undo.style.color = '#e74c3c'; undo.textContent = '没有可截图的数据'; }
+        return;
+    }
+    // 记录原样式，截图后还原
+    const prevStyle = wrapper ? { overflow: wrapper.style.overflow, height: wrapper.style.height, maxHeight: wrapper.style.maxHeight, scrollTop: wrapper.scrollTop } : null;
+    if (wrapper) {
+        wrapper.style.overflow = 'visible';
+        wrapper.style.height = 'auto';
+        wrapper.style.maxHeight = 'none';
+        wrapper.scrollTop = 0;
+    }
+    const shotBtn = document.getElementById('btnShotTable1');
+    if (shotBtn) shotBtn.disabled = true;
+    html2canvas(table, {
+        backgroundColor: '#ffffff',
+        scale: 2,
+        width: table.scrollWidth,
+        height: table.scrollHeight,
+        windowWidth: document.documentElement.scrollWidth,
+        windowHeight: document.documentElement.scrollHeight,
+        // 克隆文档时同样放开容器，并取消表头 sticky，保证整表完整截入
+        onclone: function (doc) {
+            const w = doc.getElementById('mergedTableWrapper');
+            if (w) { w.style.overflow = 'visible'; w.style.height = 'auto'; w.style.maxHeight = 'none'; }
+            doc.querySelectorAll('#paymentTable1 thead th').forEach(function (th) {
+                th.style.position = 'static';
+                th.style.top = 'auto';
+            });
+        }
+    }).then(canvas => {
+        canvas.toBlob(blob => {
+            const restore = () => {
+                if (wrapper && prevStyle) {
+                    wrapper.style.overflow = prevStyle.overflow;
+                    wrapper.style.height = prevStyle.height;
+                    wrapper.style.maxHeight = prevStyle.maxHeight;
+                    wrapper.scrollTop = prevStyle.scrollTop;
+                }
+                if (shotBtn) shotBtn.disabled = false;
+            };
+            if (!blob) { restore(); if (undo) { undo.style.color = '#e74c3c'; undo.textContent = '截图生成失败'; } return; }
+            try {
+                navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(() => {
+                    restore();
+                    if (undo) undo.textContent = '';
+                    if (save) { save.style.color = '#27ae60'; save.textContent = '整表截图已复制到剪贴板'; }
+                }).catch(() => {
+                    restore();
+                    if (undo) { undo.style.color = '#e74c3c'; undo.textContent = '复制失败，请重试'; }
+                });
+            } catch (err) {
+                restore();
+                if (undo) { undo.style.color = '#e74c3c'; undo.textContent = '复制失败，浏览器可能不支持'; }
+            }
+        }, 'image/png');
+    }).catch(() => {
+        if (wrapper && prevStyle) {
+            wrapper.style.overflow = prevStyle.overflow;
+            wrapper.style.height = prevStyle.height;
+            wrapper.style.maxHeight = prevStyle.maxHeight;
+            wrapper.scrollTop = prevStyle.scrollTop;
+        }
+        if (shotBtn) shotBtn.disabled = false;
+        if (undo) { undo.style.color = '#e74c3c'; undo.textContent = '截图失败，请重试'; }
+    });
 }
 function escapeHtml(text) { const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'}; return String(text).replace(/[&<>"']/g, m => map[m]); }
 function getPaymentData() {
